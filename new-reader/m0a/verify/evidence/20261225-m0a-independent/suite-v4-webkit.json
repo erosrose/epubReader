@@ -1,0 +1,33 @@
+{
+  "suite": "v4",
+  "browser": "webkit",
+  "version": "26.4",
+  "checks": [
+    {
+      "name": "reader-transform-vs-truth",
+      "pass": true,
+      "detail": "err=0.00px matrix=[1,0,0,1,0,0] border=0 host={\"space\":\"host-client\",\"left\":0,\"top\":87.675048828125,\"right\":144,\"bottom\":110.074951171875,\"width\":144,\"height\":22.39990234375} truth={\"left\":0,\"top\":87.675048828125,\"right\":144,\"bottom\":110.074951171875}"
+    },
+    {
+      "name": "transform-inverse-roundtrip",
+      "pass": true,
+      "detail": "err=0"
+    },
+    {
+      "name": "setDirection-applies-rtl",
+      "pass": false,
+      "detail": "computed direction after setDirection('rtl')=ltr (content without dir attr stays ltr; not applied to document)"
+    },
+    {
+      "name": "selection-context-exists",
+      "pass": true,
+      "detail": "keys=events,setEnabled,isOpen,open,close,dispose"
+    },
+    {
+      "name": "selection-registerAction-contract",
+      "pass": false,
+      "detail": "hasRegisterAction=undefined (drift vs interface draft v1.2: expected registerAction)"
+    }
+  ],
+  "pageErrors": []
+}

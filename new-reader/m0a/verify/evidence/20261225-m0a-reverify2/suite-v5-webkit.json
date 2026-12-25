@@ -1,0 +1,53 @@
+{
+  "suite": "v5",
+  "browser": "webkit",
+  "version": "26.4",
+  "checks": [
+    {
+      "name": "cfi-from-range",
+      "pass": true,
+      "detail": "A=cfi-lite:/2/2|0:0 B=cfi-lite:/2/2|0:4"
+    },
+    {
+      "name": "annotations-add-interface-draft-shape",
+      "pass": true,
+      "detail": "accepted id=ann-64b38b85 listed=true ranges=1 type=highlight cfiRange=cfi-lite:/2/2|0:0 domTextUnchanged=true"
+    },
+    {
+      "name": "annotations-interface-shape-registry",
+      "pass": true,
+      "detail": "hasM0a-ann-64b38b85=true"
+    },
+    {
+      "name": "annotations-interface-shape-remove",
+      "pass": true,
+      "detail": "removed=true nodes=2"
+    },
+    {
+      "name": "add-annotations-prototype-shape",
+      "pass": true,
+      "detail": "ids=hl-a,hl-b renderer=css-highlight"
+    },
+    {
+      "name": "css-highlight-registry",
+      "pass": true,
+      "detail": "hasA=true hasB=true styleEls=2"
+    },
+    {
+      "name": "dom-text-unchanged-after-add",
+      "pass": true,
+      "detail": "ids=2 textNodes 2->2 joinedEqual=true"
+    },
+    {
+      "name": "remove-one-keeps-other",
+      "pass": true,
+      "detail": "remaining=hl-b hasA=false hasB=true nodes=2"
+    },
+    {
+      "name": "hit-test",
+      "pass": true,
+      "detail": "inside=hl-b outside=null"
+    }
+  ],
+  "pageErrors": []
+}

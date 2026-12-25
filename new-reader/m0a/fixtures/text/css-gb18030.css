@@ -1,0 +1,3 @@
+@charset "gb18030";
+/* 中文标题：编码测试 𠀀 */
+body { font-family: "中文标题：编码测试 𠀀"; color: #333; }

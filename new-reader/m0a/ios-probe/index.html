@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>M0a iOS V6 probe</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: -apple-system-body; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; margin: 0; padding: 12px; padding-top: calc(12px + env(safe-area-inset-top)); line-height: 1.45; }
+    h1 { font-size: 18px; margin: 4px 0 8px; }
+    h2 { font-size: 14px; margin: 14px 0 4px; }
+    .card { border: 1px solid #9994; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+    button { font-size: 16px; padding: 10px 14px; border-radius: 10px; border: 1px solid #888; background: #f2f2f7; color: #111; margin: 4px 4px 4px 0; }
+    button:disabled { opacity: 0.5; }
+    #status { font-size: 13px; color: #555; word-break: break-word; }
+    #live-scale { font: 600 16px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+    #highlight-target { padding: 4px; }
+    #geometry-host { margin: 6px 0; }
+    #render-host { margin: 6px 0; }
+    .hint { font-size: 13px; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>M0a V6 real-device probe</h1>
+  <div id="status">loading...</div>
+
+  <div class="card">
+    <h2>1) TextDecoder / CSS.highlights / V2 render / encoded EPUBs</h2>
+    <p class="hint">点“运行本机探针”执行全部测试项（约 2–4 秒），完成后点“提交结果”回传 Mac；auto 模式（<code>?auto=1</code>）会自动执行并提交一次。</p>
+    <button id="run-items" type="button">运行本机探针</button>
+    <button id="submit" type="button">提交结果</button>
+  </div>
+
+  <div class="card">
+    <h2>2) 双指 pinch（人工）</h2>
+    <p class="hint">缩放前 scale：<strong id="pinch-before-scale">n/a</strong>。请用双指放大画面，下面数字应变化；保持缩放后点“提交结果”，将记录缩放前后的 visualViewport / transform / 选区矩形。</p>
+    <div id="live-scale">visualViewport.scale = ...</div>
+  </div>
+
+  <div class="card">
+    <h2>3) CSS Highlight 目标</h2>
+    <p id="highlight-target">Highlight target paragraph for the M0a device probe.</p>
+  </div>
+
+  <div class="card">
+    <h2>4) 几何参照（reflow-zh 滚动阅读器）</h2>
+    <div id="geometry-host"></div>
+  </div>
+
+  <div class="card">
+    <h2>5) V2 渲染目标（render.epub）</h2>
+    <div id="render-host"></div>
+  </div>
+
+  <h2>Summary</h2>
+  <pre id="summary">(not run yet)</pre>
+
+  <script type="module" src="./v6-probe.mjs"></script>
+</body>
+</html>

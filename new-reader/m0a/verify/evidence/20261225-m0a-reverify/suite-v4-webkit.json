@@ -1,0 +1,38 @@
+{
+  "suite": "v4",
+  "browser": "webkit",
+  "version": "26.4",
+  "checks": [
+    {
+      "name": "reader-transform-vs-truth",
+      "pass": true,
+      "detail": "err=0.00px matrix=[1,0,0,1,0,0] border=0 host={\"space\":\"host-client\",\"left\":0,\"top\":87.675048828125,\"right\":144,\"bottom\":110.074951171875,\"width\":144,\"height\":22.39990234375} truth={\"left\":0,\"top\":87.675048828125,\"right\":144,\"bottom\":110.074951171875}"
+    },
+    {
+      "name": "transform-inverse-roundtrip",
+      "pass": true,
+      "detail": "err=0"
+    },
+    {
+      "name": "setDirection-applies-rtl",
+      "pass": true,
+      "detail": "computed direction after setDirection('rtl')=rtl"
+    },
+    {
+      "name": "setDirection-restores-ltr",
+      "pass": true,
+      "detail": "computed direction after setDirection('ltr')=ltr"
+    },
+    {
+      "name": "selection-context-exists",
+      "pass": true,
+      "detail": "keys=events,setEnabled,isOpen,open,close,registerAction,unregisterAction,listActions,dispose"
+    },
+    {
+      "name": "selection-registerAction-contract",
+      "pass": true,
+      "detail": "hasRegisterAction=function registerAction=function unregisterAction=function listActions=function"
+    }
+  ],
+  "pageErrors": []
+}

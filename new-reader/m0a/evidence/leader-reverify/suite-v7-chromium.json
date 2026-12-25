@@ -1,0 +1,83 @@
+{
+  "suite": "v7",
+  "browser": "chromium",
+  "version": "147.0.7727.15",
+  "checks": [
+    {
+      "name": "selection-surface",
+      "pass": true,
+      "detail": "keys=close,context,dispose,events,invoke,isOpen,listActions,open,registerAction,setEnabled,unregisterAction contextGetter=undefined"
+    },
+    {
+      "name": "selection-context-created-with-fields",
+      "pass": true,
+      "detail": "{\"ctx\":{\"id\":\"sel-0-1\",\"revision\":1,\"text\":\"第05段\",\"cfiRange\":\"cfi-lite:/2/6|0:0..cfi-lite:/2/6|0:4\",\"signalIsAbortSignal\":true,\"aborted\":false,\"isAlive\":true,\"rangeIsRange\":true,\"rangeText\":\"第05段\",\"anchor\":{\"startCfi\":\"cfi-lite:/2/6|0:0\",\"endCfi\":\"cfi-lite:/2/6|0:4\",\"href\":\"OEBPS/chapter1.xhtml\",\"sectionIndex\":\"spine-0\",\"spansPages\":false},\"flow\":\"paginated\",\"layout\":\"reflowable\",\"hasHitTestAt\":true,\"hasClear\":true},\"want\":{\"text\":\"第05段\",\"cfiStart\":true,\"anchorHref\":true,\"anchorSection\":true,\"flow\":true,\"layout\":true}}"
+    },
+    {
+      "name": "invalidate-on-page-turn-signal-and-stale-ctx",
+      "pass": true,
+      "detail": "{\"abortCount\":1,\"aborted\":true,\"isAlive\":false,\"rangeAfter\":null,\"invalidation\":[{\"id\":\"sel-0-1\",\"reason\":\"page-change\"}],\"selectionContextAfter\":null,\"hitTestAtAfter\":null,\"clearAfterNoThrow\":true,\"invokeAfterAbort\":{\"code\":\"ABORTED\",\"message\":\"selection.invoke: no live selection context\"},\"abortCountStable\":true}"
+    },
+    {
+      "name": "invalidate-on-reflow",
+      "pass": true,
+      "detail": "{\"signalAborted\":true,\"isAlive\":false,\"event\":{\"id\":\"sel-0-2\",\"reason\":\"page-change\"},\"contextAfter\":null}"
+    },
+    {
+      "name": "invalidate-on-native-selection-clear",
+      "pass": true,
+      "detail": "{\"signalAborted\":true,\"isAlive\":false,\"event\":{\"id\":\"sel-0-3\",\"reason\":\"selection-clear\"},\"contextAfter\":null}"
+    },
+    {
+      "name": "replaced-selection-invalidates-old",
+      "pass": true,
+      "detail": "{\"oldAborted\":true,\"oldAlive\":false,\"event\":{\"id\":\"sel-0-4\",\"reason\":\"selection-clear\"},\"newCtx\":{\"id\":\"sel-0-5\",\"revision\":5,\"text\":\"第12段\",\"alive\":true},\"revisionIncreased\":true,\"nativeKept\":true}"
+    },
+    {
+      "name": "registerAction-replace-unregister-listActions",
+      "pass": true,
+      "detail": "{\"afterUnregisterProbe\":[],\"handleHasDispose\":true,\"list1\":[{\"id\":\"a1\",\"label\":\"A1\",\"sameObject\":true}],\"errors\":{\"nullAction\":\"UNSUPPORTED_FORMAT\",\"emptyId\":\"UNSUPPORTED_FORMAT\",\"noLabel\":\"UNSUPPORTED_FORMAT\",\"numericLabel\":\"UNSUPPORTED_FORMAT\",\"duplicate\":\"UNSUPPORTED_FORMAT\"},\"afterErrors\":[\"a1\"],\"replace\":{\"replaceErr\":null,\"ids\":[\"a1\"],\"entryIsNew\":true},\"oldHandleDisposeKeepsReplacement\":true,\"afterUnregister\":[],\"order\":[\"b1\",\"b2\"],\"afterHandleDispose\":[\"b2\"],\"unknownUnregisterErr\":null}"
+    },
+    {
+      "name": "invoke-runs-with-live-context",
+      "pass": true,
+      "detail": "{\"open\":true,\"isOpen\":true,\"unknownAction\":{\"code\":\"UNSUPPORTED_FORMAT\",\"message\":\"selection.invoke: unknown action id does-not-exist\"},\"calls\":[{\"same\":true,\"text\":\"第09段\",\"cfiRange\":\"cfi-lite:/2/10|0:0..cfi-lite:/2/10|0:4\",\"id\":\"sel-0-6\",\"signalAborted\":false,\"alive\":true,\"flow\":\"paginated\",\"layout\":\"reflowable\",\"rangeText\":\"第09段\",\"props\":[\"anchor\",\"anchorPoint\",\"boundingBox\",\"cfiRange\",\"clear\",\"direction\",\"flow\",\"hitTestAt\",\"id\",\"isAlive\",\"isCollapsed\",\"layout\",\"pointerType\",\"range\",\"rects\",\"revision\",\"signal\",\"text\",\"transform\"]}],\"actionEvents\":[{\"seq\":32,\"t\":1525,\"bus\":\"selection\",\"i\":17,\"type\":\"selection:action:invoke\",\"reason\":null,\"source\":null,\"actionId\":\"sync-act\",\"ctxId\":\"sel-0-6\",\"errorMsg\":null,\"actions\":null}],\"isOpenAfter\":false,\"menuEvents\":[{\"seq\":31,\"t\":1524,\"bus\":\"selection\",\"i\":16,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-6\",\"errorMsg\":null,\"actions\":[\"sync-act\"]},{\"seq\":33,\"t\":1525,\"bus\":\"selection\",\"i\":18,\"type\":\"selection:menu:close\",\"reason\":\"action\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}]}"
+    },
+    {
+      "name": "async-action-invalidated-by-navigation",
+      "pass": true,
+      "detail": "{\"trace\":{\"nOpen\":1,\"nInvoke\":1,\"nBeforeNext\":1,\"ctxBeforeNext\":\"sel-0-7\",\"nextRet\":true,\"nAfterNext\":0},\"mut\":[{\"seq\":41,\"t\":1607,\"rc\":1,\"txt\":\"第10段\",\"docScrollLeft\":0},{\"seq\":45,\"t\":1633,\"rc\":0,\"txt\":\"\",\"docScrollLeft\":360}],\"opened\":true,\"rec\":{\"called\":1,\"same\":true,\"aliveStart\":true,\"abortedStart\":false,\"aliveEnd\":false,\"abortedEnd\":true,\"abortedDuring\":true},\"events\":[{\"seq\":34,\"t\":1606,\"bus\":\"selection\",\"i\":19,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-6\",\"errorMsg\":null,\"actions\":[\"sync-act\",\"slow-nav\"]},{\"seq\":35,\"t\":1606,\"bus\":\"selection\",\"i\":20,\"type\":\"selection:action:invoke\",\"reason\":null,\"source\":null,\"actionId\":\"slow-nav\",\"ctxId\":\"sel-0-6\",\"errorMsg\":null,\"actions\":null},{\"seq\":36,\"t\":1606,\"bus\":\"selection\",\"i\":21,\"type\":\"selection:clear\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":37,\"t\":1606,\"bus\":\"reader\",\"type\":\"selection:invalidated\",\"reason\":\"selection-clear\",\"ctxId\":\"sel-0-6\"},{\"seq\":38,\"t\":1606,\"bus\":\"selection\",\"i\":22,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":39,\"t\":1606,\"bus\":\"selection\",\"i\":23,\"type\":\"selection:menu:close\",\"reason\":\"selection-clear\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":40,\"t\":1607,\"bus\":\"selection\",\"i\":24,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":42,\"t\":1633,\"bus\":\"selection\",\"i\":25,\"type\":\"selection:clear\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":43,\"t\":1633,\"bus\":\"reader\",\"type\":\"selection:invalidated\",\"reason\":\"page-change\",\"ctxId\":\"sel-0-7\"},{\"seq\":44,\"t\":1633,\"bus\":\"selection\",\"i\":26,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}],\"afterInvalidationEvents\":[{\"seq\":38,\"t\":1606,\"bus\":\"selection\",\"i\":22,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":39,\"t\":1606,\"bus\":\"selection\",\"i\":23,\"type\":\"selection:menu:close\",\"reason\":\"selection-clear\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":40,\"t\":1607,\"bus\":\"selection\",\"i\":24,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":42,\"t\":1633,\"bus\":\"selection\",\"i\":25,\"type\":\"selection:clear\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":43,\"t\":1633,\"bus\":\"reader\",\"type\":\"selection:invalidated\",\"reason\":\"page-change\",\"ctxId\":\"sel-0-7\"},{\"seq\":44,\"t\":1633,\"bus\":\"selection\",\"i\":26,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}],\"isOpenAfter\":false,\"contextAfter\":null}"
+    },
+    {
+      "name": "async-action-invalidated-by-navigation-deterministic",
+      "pass": true,
+      "detail": "{\"ctxId\":\"sel-0-8\",\"opened\":true,\"rec\":{\"called\":1,\"same\":true,\"aliveStart\":true,\"abortedStart\":false,\"aliveEnd\":false,\"abortedEnd\":true,\"abortedDuring\":true},\"trace\":{\"nHeldBefore\":1,\"nBeforeNext\":1,\"ctxBeforeNext\":\"sel-0-8\",\"nextRet\":true,\"invReasonAtReturnOfNext\":\"page-change\",\"nAfterNext\":0},\"events\":[{\"seq\":48,\"t\":2121,\"bus\":\"selection\",\"i\":28,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-8\",\"errorMsg\":null,\"actions\":[\"sync-act\",\"slow-nav2\"]},{\"seq\":49,\"t\":2121,\"bus\":\"selection\",\"i\":29,\"type\":\"selection:action:invoke\",\"reason\":null,\"source\":null,\"actionId\":\"slow-nav2\",\"ctxId\":\"sel-0-8\",\"errorMsg\":null,\"actions\":null},{\"seq\":50,\"t\":2147,\"bus\":\"selection\",\"i\":30,\"type\":\"selection:clear\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":51,\"t\":2147,\"bus\":\"reader\",\"type\":\"selection:invalidated\",\"reason\":\"page-change\",\"ctxId\":\"sel-0-8\"},{\"seq\":52,\"t\":2147,\"bus\":\"selection\",\"i\":31,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":53,\"t\":2147,\"bus\":\"selection\",\"i\":32,\"type\":\"selection:menu:close\",\"reason\":\"page-change\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}],\"afterInvalidationEvents\":[{\"seq\":52,\"t\":2147,\"bus\":\"selection\",\"i\":31,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":53,\"t\":2147,\"bus\":\"selection\",\"i\":32,\"type\":\"selection:menu:close\",\"reason\":\"page-change\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}],\"mut\":[{\"seq\":54,\"t\":2147,\"rc\":0,\"txt\":\"\",\"docScrollLeft\":360}],\"isOpenAfter\":false,\"contextAfter\":null}"
+    },
+    {
+      "name": "async-action-navigation-unbarriered-no-action-menu",
+      "pass": true,
+      "detail": "{\"ctxId\":\"sel-0-9\",\"opened\":true,\"rec\":{\"called\":1,\"same\":true,\"abortedDuring\":true,\"abortedEnd\":true,\"aliveEnd\":false},\"nBeforeNext\":1,\"nextRet\":true,\"invalidations\":[{\"seq\":60,\"t\":2532,\"bus\":\"reader\",\"type\":\"selection:invalidated\",\"reason\":\"page-change\",\"ctxId\":\"sel-0-9\"}],\"events\":[{\"seq\":57,\"t\":2505,\"bus\":\"selection\",\"i\":34,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-9\",\"errorMsg\":null,\"actions\":[\"sync-act\",\"slow-nav3\"]},{\"seq\":58,\"t\":2505,\"bus\":\"selection\",\"i\":35,\"type\":\"selection:action:invoke\",\"reason\":null,\"source\":null,\"actionId\":\"slow-nav3\",\"ctxId\":\"sel-0-9\",\"errorMsg\":null,\"actions\":null},{\"seq\":59,\"t\":2532,\"bus\":\"selection\",\"i\":36,\"type\":\"selection:clear\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":60,\"t\":2532,\"bus\":\"reader\",\"type\":\"selection:invalidated\",\"reason\":\"page-change\",\"ctxId\":\"sel-0-9\"},{\"seq\":61,\"t\":2533,\"bus\":\"selection\",\"i\":37,\"type\":\"selection:change\",\"reason\":null,\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null},{\"seq\":62,\"t\":2533,\"bus\":\"selection\",\"i\":38,\"type\":\"selection:menu:close\",\"reason\":\"page-change\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}],\"mut\":[{\"seq\":63,\"t\":2533,\"rc\":0,\"txt\":\"\",\"docScrollLeft\":360}],\"isOpenAfter\":false,\"contextAfter\":null}"
+    },
+    {
+      "name": "async-action-alive-runs-to-completion",
+      "pass": true,
+      "detail": "{\"aliveAfterRun\":true,\"isOpenAfter\":true,\"menuEvents\":[{\"seq\":66,\"t\":2889,\"bus\":\"selection\",\"i\":40,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-10\",\"errorMsg\":null,\"actions\":[\"sync-act\",\"slow-keep\"]},{\"seq\":68,\"t\":3011,\"bus\":\"selection\",\"i\":42,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-10\",\"errorMsg\":null,\"actions\":[\"sync-act\",\"slow-keep\"]}]}"
+    },
+    {
+      "name": "action-error-is-reported-not-thrown",
+      "pass": true,
+      "detail": "{\"threw\":null,\"errs\":[{\"seq\":71,\"t\":3073,\"bus\":\"selection\",\"i\":45,\"type\":\"selection:action:error\",\"reason\":null,\"source\":null,\"actionId\":\"boom\",\"ctxId\":null,\"errorMsg\":\"boom-err\",\"actions\":null}],\"isOpenAfter\":false,\"menuEvents\":[],\"threw2\":null,\"errs2\":1,\"isOpenAfter2\":false,\"menuAfterErr\":[{\"seq\":72,\"t\":3124,\"bus\":\"selection\",\"i\":46,\"type\":\"selection:menu:open\",\"reason\":null,\"source\":\"selection\",\"actionId\":null,\"ctxId\":\"sel-0-10\",\"errorMsg\":null,\"actions\":[\"sync-act\",\"slow-keep\",\"boom\"]},{\"seq\":75,\"t\":3124,\"bus\":\"selection\",\"i\":49,\"type\":\"selection:menu:close\",\"reason\":\"action\",\"source\":null,\"actionId\":null,\"ctxId\":null,\"errorMsg\":null,\"actions\":null}]}"
+    },
+    {
+      "name": "no-selection-open-false-invoke-aborted",
+      "pass": true,
+      "detail": "{\"contextNull\":true,\"open\":false,\"invoke\":{\"code\":\"ABORTED\",\"message\":\"selection.invoke: no live selection context\"}}"
+    },
+    {
+      "name": "dispose-invalidates-context-and-clears-actions",
+      "pass": true,
+      "detail": "{\"actionsBefore\":[\"sync-act\",\"slow-keep\"],\"signalAborted\":true,\"isAlive\":false,\"event\":{\"id\":\"sel-0-12\",\"reason\":\"dispose\"},\"contextAfter\":null,\"actionsAfter\":[]}"
+    }
+  ],
+  "pageErrors": []
+}

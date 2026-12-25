@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-25T09:59:14.413Z",
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "147.0.7727.15",
+      "suite": "scrolled-slowpath",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failedNames": [],
+      "error": null,
+      "pageErrors": 0
+    },
+    {
+      "browser": "chromium",
+      "version": "147.0.7727.15",
+      "suite": "probe-smoke",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failedNames": [],
+      "error": null,
+      "pageErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "version": "26.4",
+      "suite": "scrolled-slowpath",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failedNames": [],
+      "error": null,
+      "pageErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "version": "26.4",
+      "suite": "probe-smoke",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "failedNames": [],
+      "error": null,
+      "pageErrors": 0
+    }
+  ]
+}

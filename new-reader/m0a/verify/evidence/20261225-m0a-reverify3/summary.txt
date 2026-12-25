@@ -1,0 +1,46 @@
+PASS    enc-utf8 [default] ok
+PASS    enc-utf8-bom [default] ok
+PASS    enc-utf16le-bom [default] ok
+PASS    enc-utf16be-bom [default] ok
+PASS    enc-gbk [default] ok
+PASS    enc-gb18030 [default] ok
+PASS    enc-big5 [default] ok
+PASS    enc-shift-jis [default] ok
+PASS    enc-euc-jp [default] ok
+PASS    enc-euc-kr [default] ok
+PASS    enc-iso-8859-1 [default] ok
+PASS    enc-iso-c1 [default] ok
+PASS    enc-windows-1252 [default] ok
+PASS    html-meta-charset [default] ok
+PASS    html-meta-http-equiv [default] ok
+PASS    conflict-bom-utf8-decl-gbk [default] ok
+PASS    conflict-bom-utf16le-decl-gbk [default] ok
+PASS    nodecl-utf8 [default] ok
+PASS    nodecl-gbk [default-strict] rejected
+PASS    nodecl-gbk [defaultEncoding-gbk] ok
+PASS    utf32le-bom [default] rejected with expected code class
+PASS    utf32be-bom [default] rejected with expected code class
+PASS    invalid-gbk [strict] rejected
+PASS    invalid-gbk [lenient] ok
+PASS    invalid-utf8 [strict] rejected
+PASS    invalid-utf8 [lenient] ok
+PASS    decl-utf8-actually-gbk [strict] rejected
+PASS    decl-utf8-actually-gbk [lenient] ok
+PASS    decl-utf8-gbk-bytes [strict] rejected
+PASS    decl-utf8-gbk-bytes [lenient] ok
+PASS    decl-unknown-label [default] rejected with expected code class
+PASS    override-priority [override-opf-only] ok
+PASS    override-beats-bom [override-windows-1252] ok
+PASS    css-late-charset [default] ok
+PASS    css-bom-utf8 [default] ok
+PASS    zip-bit11 [default] ok
+PASS    zip-7075-valid [default] ok
+PASS    zip-7075-badcrc [default] rejected with expected code class
+PASS    zip-cp437-legacy [default] ok
+PASS    zip-gbk-legacy [default-cp437] rejected with expected code class
+PASS    zip-gbk-legacy [fallback-gbk] ok
+PASS    zip-utf8-nobit11 [default] rejected with expected code class
+INFO    surface [-] exported API surface of dist
+PASS    factory-methods [-] open=true openBook=true
+PASS    eventbus-readonly [-] event bus members: on,once,off,onAny,size,constructor,__defineGetter__,__defineSetter__,hasOwnProperty,__lookupGetter__,__lookupSetter__,isPrototypeOf,propertyIsEnumerable,toString,valueOf,__proto__,toLocaleString
+PASS    dispose-idempotent [-] dispose twice concurrently

@@ -1,0 +1,1041 @@
+{
+  "suite": "v5",
+  "checks": [
+    {
+      "id": "capability.recorded",
+      "pass": true,
+      "detail": {
+        "cssHighlightsSupported": true,
+        "hasHighlightCtor": true,
+        "hasCssHighlightsRegistry": true,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36"
+      }
+    },
+    {
+      "id": "fixture.hl1Present",
+      "pass": true,
+      "detail": {
+        "length": 146
+      }
+    },
+    {
+      "id": "ranges.overlapExists",
+      "pass": true,
+      "detail": {
+        "a": [
+          0,
+          8
+        ],
+        "b": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "id": "cfi.extracted",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "css.setBoth",
+      "pass": true,
+      "detail": {
+        "okA": true,
+        "okB": true,
+        "hasAB": true,
+        "styleCount": 2
+      }
+    },
+    {
+      "id": "css.hitTest.bothOverlapHitsOne",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 108,
+          "y": 81.859375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 128.046875
+          }
+        }
+      }
+    },
+    {
+      "id": "css.removeA_keepsB",
+      "pass": true,
+      "detail": {
+        "hasAB2": true,
+        "hitAfterRemove": "B",
+        "point": {
+          "x": 108,
+          "y": 81.859375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 128.046875
+          }
+        }
+      }
+    },
+    {
+      "id": "overlay.rendersAB",
+      "pass": true,
+      "detail": {
+        "countBoth": 2,
+        "rectsBoth": 2,
+        "countOnlyB": 1,
+        "rectsOnlyB": 1,
+        "sameDigest": true
+      }
+    },
+    {
+      "id": "overlay.removeA_keepsB",
+      "pass": true,
+      "detail": {
+        "countBoth": 2,
+        "rectsBoth": 2,
+        "countOnlyB": 1,
+        "rectsOnlyB": 1,
+        "sameDigest": true
+      }
+    },
+    {
+      "id": "overlay.noDomMutation",
+      "pass": true,
+      "detail": {
+        "digest": {
+          "nodeCount": 11,
+          "elementCount": 6,
+          "textNodeCount": 5,
+          "textLength": 146,
+          "textHash": "6e824dae3ce5f732",
+          "structureHash": "4001d962cd0384f4",
+          "textSample": "M0A 高亮 A/B高亮重叠测试文本用于验证不修改正文 DOM 节点数与文本内容。M0A_HL_ANCHOR第二段包含嵌套范围：高亮重叠测试与更多普通文本，供选区和高亮命中分析使用。第三段用于主题切换与重排验证，保持文本内容稳定。第四段用于"
+        }
+      }
+    },
+    {
+      "id": "hitTest.aOnlyHitsA",
+      "pass": true,
+      "detail": {
+        "hit": "A",
+        "point": {
+          "x": 36,
+          "y": 81.859375
+        }
+      }
+    },
+    {
+      "id": "hitTest.bOnlyHitsB",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 180,
+          "y": 81.859375
+        }
+      }
+    },
+    {
+      "id": "hitTest.overlapHitsEither",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 108,
+          "y": 81.859375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 128.046875
+          }
+        }
+      }
+    },
+    {
+      "id": "reflow.themes.select(sepia).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732",
+        "structureHash": "4001d962cd0384f4"
+      }
+    },
+    {
+      "id": "reflow.themes.select(sepia).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "reflow.themes.select(sepia).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 108,
+          "y": 81.859375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 128.046875
+          }
+        }
+      }
+    },
+    {
+      "id": "reflow.themes.setFontSize(20).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732",
+        "structureHash": "4001d962cd0384f4"
+      }
+    },
+    {
+      "id": "reflow.themes.setFontSize(20).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "reflow.themes.setFontSize(20).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 120,
+          "y": 83.359375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 134.859375
+          }
+        }
+      }
+    },
+    {
+      "id": "reflow.setFlow(scrolled).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732",
+        "structureHash": "4001d962cd0384f4"
+      }
+    },
+    {
+      "id": "reflow.setFlow(scrolled).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "reflow.setFlow(scrolled).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 128,
+          "y": 83.359375,
+          "hostRect": {
+            "left": 8,
+            "top": 66.859375,
+            "right": 632,
+            "bottom": 134.859375
+          }
+        }
+      }
+    },
+    {
+      "id": "reflow.setFlow(paginated).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732",
+        "structureHash": "4001d962cd0384f4"
+      }
+    },
+    {
+      "id": "reflow.setFlow(paginated).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "reflow.setFlow(paginated).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 120,
+          "y": 83.359375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 134.859375
+          }
+        }
+      }
+    },
+    {
+      "id": "reflow.themes.select(default).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732",
+        "structureHash": "4001d962cd0384f4"
+      }
+    },
+    {
+      "id": "reflow.themes.select(default).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "reflow.themes.select(default).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 120,
+          "y": 83.359375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 134.859375
+          }
+        }
+      }
+    },
+    {
+      "id": "reflow.themes.setFontSize(16).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732",
+        "structureHash": "4001d962cd0384f4"
+      }
+    },
+    {
+      "id": "reflow.themes.setFontSize(16).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "reflow.themes.setFontSize(16).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "B",
+        "point": {
+          "x": 96,
+          "y": 79.859375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 94.046875
+          }
+        }
+      }
+    },
+    {
+      "id": "dom.noElementAdded",
+      "pass": true,
+      "detail": {
+        "before": 12,
+        "after": 12
+      }
+    },
+    {
+      "id": "annotations.addedBoth",
+      "pass": true,
+      "detail": {
+        "renderer": "css-highlight",
+        "cssSupported": true,
+        "ids": {
+          "annA": "ann-A",
+          "annB": "ann-B"
+        },
+        "listBoth": [
+          "ann-A",
+          "ann-B"
+        ],
+        "registryHas": {
+          "a": true,
+          "b": true
+        },
+        "backdropRemoved": true,
+        "overlayLayerCount": 1,
+        "overlayElementsAfterRemoveA": 0,
+        "overlayIdsAfterRemoveA": [],
+        "hits": {
+          "aOnly": "ann-A",
+          "bOnly": "ann-B",
+          "overlap": "ann-B"
+        },
+        "afterRemoveA": {
+          "list": [
+            "ann-B"
+          ],
+          "hitOverlap": "ann-B",
+          "hitAOnly": null,
+          "registry": {
+            "a": false,
+            "b": true
+          },
+          "overlayIds": []
+        },
+        "digestSame": true
+      }
+    },
+    {
+      "id": "annotations.hitOwnRanges",
+      "pass": true,
+      "detail": {
+        "aOnly": "ann-A",
+        "bOnly": "ann-B",
+        "overlap": "ann-B"
+      }
+    },
+    {
+      "id": "annotations.removeA_keepsB",
+      "pass": true,
+      "detail": {
+        "list": [
+          "ann-B"
+        ],
+        "hitOverlap": "ann-B",
+        "hitAOnly": null,
+        "registry": {
+          "a": false,
+          "b": true
+        },
+        "overlayIds": []
+      }
+    },
+    {
+      "id": "annotations.noDomMutation",
+      "pass": true,
+      "detail": {
+        "renderer": "css-highlight"
+      }
+    },
+    {
+      "id": "overlayFallback.rendererIsOverlay",
+      "pass": true,
+      "detail": {
+        "renderer": "overlay",
+        "cssSupportedEngine": true
+      }
+    },
+    {
+      "id": "overlayFallback.addedBoth",
+      "pass": true,
+      "detail": {
+        "listAB": [
+          "ov-A",
+          "ov-B"
+        ],
+        "annA": true,
+        "annB": true
+      }
+    },
+    {
+      "id": "overlayFallback.overlayRendered",
+      "pass": true,
+      "detail": {
+        "overlayLayerCount": 1,
+        "overlayIdsAB": [
+          "ov-A",
+          "ov-B"
+        ],
+        "overlayDivs": 2
+      }
+    },
+    {
+      "id": "overlayFallback.noCssHighlightUsed",
+      "pass": true,
+      "detail": {
+        "registryAB": [],
+        "cssStyleCount": 0
+      }
+    },
+    {
+      "id": "overlayFallback.divsTrackTextRects",
+      "pass": true,
+      "detail": {
+        "rectsCoverA": true,
+        "rectsCoverB": true,
+        "hostA": 1,
+        "hostB": 1
+      }
+    },
+    {
+      "id": "overlayFallback.hitTestAB",
+      "pass": true,
+      "detail": {
+        "aOnly": "ov-A",
+        "bOnly": "ov-B",
+        "overlap": "ov-B"
+      }
+    },
+    {
+      "id": "overlayFallback.removeA_keepsB",
+      "pass": true,
+      "detail": {
+        "divs": 1,
+        "ids": [
+          "ov-B"
+        ],
+        "hitAOnly": null,
+        "hitBOnly": "ov-B",
+        "hitOverlap": "ov-B"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.select(sepia).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.select(sepia).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.select(sepia).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "ov-B",
+        "overlayDivs": 1
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.setFontSize(20).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.setFontSize(20).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.setFontSize(20).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "ov-B",
+        "overlayDivs": 1
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.setFontSize(16).digestUnchanged",
+      "pass": true,
+      "detail": {
+        "nodeCount": 11,
+        "textNodeCount": 5,
+        "textHash": "6e824dae3ce5f732"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.setFontSize(16).cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "cfiA": "cfi-lite:/2/2|0:0",
+        "cfiB": "cfi-lite:/2/2|0:4",
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.themes.setFontSize(16).hitStillWorks",
+      "pass": true,
+      "detail": {
+        "hit": "ov-B",
+        "overlayDivs": 1
+      }
+    },
+    {
+      "id": "overlayFallback.reflow.setFlowRoundTrip",
+      "pass": true,
+      "detail": {
+        "midDivs": 1,
+        "afterFlowDivs": 1,
+        "hit": "ov-B"
+      }
+    },
+    {
+      "id": "overlayFallback.noDomMutation",
+      "pass": true,
+      "detail": {
+        "bodyElementsBefore": 5,
+        "bodyElementsAfter": 5,
+        "textNodesBefore": 5,
+        "textNodesAfter": 5,
+        "digestSame": true,
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiAAfter": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4",
+        "cfiBAfter": "cfi-lite:/2/2|0:4"
+      }
+    },
+    {
+      "id": "overlayFallback.cfiUnchanged",
+      "pass": true,
+      "detail": {
+        "bodyElementsBefore": 5,
+        "bodyElementsAfter": 5,
+        "textNodesBefore": 5,
+        "textNodesAfter": 5,
+        "digestSame": true,
+        "cfiABefore": "cfi-lite:/2/2|0:0",
+        "cfiAAfter": "cfi-lite:/2/2|0:0",
+        "cfiBBefore": "cfi-lite:/2/2|0:4",
+        "cfiBAfter": "cfi-lite:/2/2|0:4"
+      }
+    }
+  ],
+  "passed": 55,
+  "failed": 0,
+  "capability": {
+    "cssHighlightsSupported": true,
+    "hasHighlightCtor": true,
+    "hasCssHighlightsRegistry": true,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36"
+  },
+  "cssPath": {
+    "supported": true,
+    "steps": [
+      {
+        "step": "setA+B",
+        "okA": true,
+        "okB": true,
+        "hasAB": true,
+        "styleCount": 2
+      },
+      {
+        "step": "hitTest.both",
+        "point": {
+          "x": 108,
+          "y": 81.859375,
+          "hostRect": {
+            "left": 0,
+            "top": 66.859375,
+            "right": 640,
+            "bottom": 128.046875
+          }
+        },
+        "hit": "B"
+      },
+      {
+        "step": "removeA",
+        "hasAB2": true,
+        "hitAfterRemove": "B",
+        "hitOnlyB": "B"
+      }
+    ]
+  },
+  "overlay": {
+    "countBoth": 2,
+    "rectsBoth": 2,
+    "countOnlyB": 1,
+    "rectsOnlyB": 1,
+    "sameDigest": true
+  },
+  "transitions": [
+    {
+      "step": "themes.select(sepia)",
+      "sameDigest": true,
+      "cfiA": true,
+      "cfiB": true,
+      "hit": "B",
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAValue": "cfi-lite:/2/2|0:0",
+      "cfiBValue": "cfi-lite:/2/2|0:4",
+      "point": {
+        "x": 108,
+        "y": 81.859375,
+        "hostRect": {
+          "left": 0,
+          "top": 66.859375,
+          "right": 640,
+          "bottom": 128.046875
+        }
+      },
+      "rectA": {
+        "x": 0,
+        "y": 70.859375,
+        "width": 144,
+        "height": 22,
+        "top": 70.859375,
+        "right": 144,
+        "bottom": 92.859375,
+        "left": 0
+      },
+      "rectB": {
+        "x": 72,
+        "y": 70.859375,
+        "width": 144,
+        "height": 22,
+        "top": 70.859375,
+        "right": 216,
+        "bottom": 92.859375,
+        "left": 72
+      }
+    },
+    {
+      "step": "themes.setFontSize(20)",
+      "sameDigest": true,
+      "cfiA": true,
+      "cfiB": true,
+      "hit": "B",
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAValue": "cfi-lite:/2/2|0:0",
+      "cfiBValue": "cfi-lite:/2/2|0:4",
+      "point": {
+        "x": 120,
+        "y": 83.359375,
+        "hostRect": {
+          "left": 0,
+          "top": 66.859375,
+          "right": 640,
+          "bottom": 134.859375
+        }
+      },
+      "rectA": {
+        "x": 0,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 160,
+        "bottom": 94.859375,
+        "left": 0
+      },
+      "rectB": {
+        "x": 80,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 240,
+        "bottom": 94.859375,
+        "left": 80
+      }
+    },
+    {
+      "step": "setFlow(scrolled)",
+      "sameDigest": true,
+      "cfiA": true,
+      "cfiB": true,
+      "hit": "B",
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAValue": "cfi-lite:/2/2|0:0",
+      "cfiBValue": "cfi-lite:/2/2|0:4",
+      "point": {
+        "x": 128,
+        "y": 83.359375,
+        "hostRect": {
+          "left": 8,
+          "top": 66.859375,
+          "right": 632,
+          "bottom": 134.859375
+        }
+      },
+      "rectA": {
+        "x": 8,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 168,
+        "bottom": 94.859375,
+        "left": 8
+      },
+      "rectB": {
+        "x": 88,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 248,
+        "bottom": 94.859375,
+        "left": 88
+      }
+    },
+    {
+      "step": "setFlow(paginated)",
+      "sameDigest": true,
+      "cfiA": true,
+      "cfiB": true,
+      "hit": "B",
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAValue": "cfi-lite:/2/2|0:0",
+      "cfiBValue": "cfi-lite:/2/2|0:4",
+      "point": {
+        "x": 120,
+        "y": 83.359375,
+        "hostRect": {
+          "left": 0,
+          "top": 66.859375,
+          "right": 640,
+          "bottom": 134.859375
+        }
+      },
+      "rectA": {
+        "x": 0,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 160,
+        "bottom": 94.859375,
+        "left": 0
+      },
+      "rectB": {
+        "x": 80,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 240,
+        "bottom": 94.859375,
+        "left": 80
+      }
+    },
+    {
+      "step": "themes.select(default)",
+      "sameDigest": true,
+      "cfiA": true,
+      "cfiB": true,
+      "hit": "B",
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAValue": "cfi-lite:/2/2|0:0",
+      "cfiBValue": "cfi-lite:/2/2|0:4",
+      "point": {
+        "x": 120,
+        "y": 83.359375,
+        "hostRect": {
+          "left": 0,
+          "top": 66.859375,
+          "right": 640,
+          "bottom": 134.859375
+        }
+      },
+      "rectA": {
+        "x": 0,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 160,
+        "bottom": 94.859375,
+        "left": 0
+      },
+      "rectB": {
+        "x": 80,
+        "y": 71.859375,
+        "width": 160,
+        "height": 23,
+        "top": 71.859375,
+        "right": 240,
+        "bottom": 94.859375,
+        "left": 80
+      }
+    },
+    {
+      "step": "themes.setFontSize(16)",
+      "sameDigest": true,
+      "cfiA": true,
+      "cfiB": true,
+      "hit": "B",
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAValue": "cfi-lite:/2/2|0:0",
+      "cfiBValue": "cfi-lite:/2/2|0:4",
+      "point": {
+        "x": 96,
+        "y": 79.859375,
+        "hostRect": {
+          "left": 0,
+          "top": 66.859375,
+          "right": 640,
+          "bottom": 94.046875
+        }
+      },
+      "rectA": {
+        "x": 0,
+        "y": 70.859375,
+        "width": 128,
+        "height": 18,
+        "top": 70.859375,
+        "right": 128,
+        "bottom": 88.859375,
+        "left": 0
+      },
+      "rectB": {
+        "x": 64,
+        "y": 70.859375,
+        "width": 128,
+        "height": 18,
+        "top": 70.859375,
+        "right": 192,
+        "bottom": 88.859375,
+        "left": 64
+      }
+    }
+  ],
+  "annotations": {
+    "renderer": "css-highlight",
+    "cssSupported": true,
+    "ids": {
+      "annA": "ann-A",
+      "annB": "ann-B"
+    },
+    "listBoth": [
+      "ann-A",
+      "ann-B"
+    ],
+    "registryHas": {
+      "a": true,
+      "b": true
+    },
+    "backdropRemoved": true,
+    "overlayLayerCount": 1,
+    "overlayElementsAfterRemoveA": 0,
+    "overlayIdsAfterRemoveA": [],
+    "hits": {
+      "aOnly": "ann-A",
+      "bOnly": "ann-B",
+      "overlap": "ann-B"
+    },
+    "afterRemoveA": {
+      "list": [
+        "ann-B"
+      ],
+      "hitOverlap": "ann-B",
+      "hitAOnly": null,
+      "registry": {
+        "a": false,
+        "b": true
+      },
+      "overlayIds": []
+    },
+    "digestSame": true
+  },
+  "overlayFallback": {
+    "cssSupportedEngine": true,
+    "hook": "window.__m0aDisableCssHighlights",
+    "renderer": "overlay",
+    "listAB": [
+      "ov-A",
+      "ov-B"
+    ],
+    "overlayLayerCount": 1,
+    "overlayDivsAB": 2,
+    "overlayIdsAB": [
+      "ov-A",
+      "ov-B"
+    ],
+    "registryAB": [],
+    "cssStyleCount": 0,
+    "rectsCover": {
+      "rectsCoverA": true,
+      "rectsCoverB": true,
+      "hostA": 1,
+      "hostB": 1
+    },
+    "hitsAB": {
+      "aOnly": "ov-A",
+      "bOnly": "ov-B",
+      "overlap": "ov-B"
+    },
+    "afterRemoveA": {
+      "divs": 1,
+      "ids": [
+        "ov-B"
+      ],
+      "hitAOnly": null,
+      "hitBOnly": "ov-B",
+      "hitOverlap": "ov-B"
+    },
+    "flow": {
+      "midDivs": 1,
+      "afterFlowDivs": 1,
+      "hit": "ov-B"
+    },
+    "dom": {
+      "bodyElementsBefore": 5,
+      "bodyElementsAfter": 5,
+      "textNodesBefore": 5,
+      "textNodesAfter": 5,
+      "digestSame": true,
+      "cfiABefore": "cfi-lite:/2/2|0:0",
+      "cfiAAfter": "cfi-lite:/2/2|0:0",
+      "cfiBBefore": "cfi-lite:/2/2|0:4",
+      "cfiBAfter": "cfi-lite:/2/2|0:4"
+    }
+  }
+}

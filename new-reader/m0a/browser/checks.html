@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>M0a Coder browser checks</title>
+<style>body{font-family:system-ui;padding:16px}#reader{width:600px;height:400px;border:1px solid #ccc}</style>
+<h1>M0a Coder browser checks</h1>
+<pre id="out">running…</pre>
+<div id="reader"></div>
+<script type="module">
+import * as api from '/dist/index.js';
+
+const LABELS = ['utf-8', 'utf-16le', 'utf-16be', 'gbk', 'gb18030', 'big5', 'shift_jis', 'euc-jp', 'euc-kr',
+                'iso-8859-1', 'windows-1252', 'cp437', 'cp932', 'eucjp', 'x-unknown-enc'];
+
+function probeTextDecoder() {
+  const rows = [];
+  for (const label of LABELS) {
+    let native = false;
+    try { new TextDecoder(label, { fatal: true }); native = true; } catch {}
+    let resolved = null;
+    let error = null;
+    try { resolved = api.resolveLabel(label); } catch (e) { error = String(e?.message ?? e); }
+    rows.push({ label, native, resolved, error });
+  }
+  return rows;
+}
+
+async function probeOpenBook() {
+  const res = await fetch('/fixtures/epub/reflow-zh.epub');
+  const ab = await res.arrayBuffer();
+  const book = await api.openBook({ type: 'arrayBuffer', data: ab });
+  try {
+    const href = book.summary.spine[0].href;
+    const text = new TextDecoder().decode(await book.load(href));
+    return {
+      key: book.key,
+      title: book.summary.metadata.title,
+      toc: book.navigation.toc.map((t) => t.label),
+      chapterLength: text.length,
+      hasFFFD: text.includes('�')
+    };
+  } finally {
+    await book.dispose();
+  }
+}
+
+async function probeReaderFactory() {
+  let reader = null;
+  try {
+    const res = await fetch('/fixtures/epub/reflow-zh.epub');
+    const ab = await res.arrayBuffer();
+    const container = document.getElementById('reader');
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('readerFactory.open timeout 8000ms')), 8000));
+    reader = await Promise.race([api.readerFactory.open({ source: { type: 'arrayBuffer', data: ab }, container }), timeout]);
+    await new Promise((r) => setTimeout(r, 200));
+    const loc = reader.lastLocation;
+    const contents = reader.contents();
+    const textLength = contents[0]?.root?.body?.textContent?.length ?? 0;
+    return {
+      ok: true,
+      effectiveLayout: reader.effectiveLayout,
+      declaredLayout: reader.declaredLayout,
+      flow: reader.flow,
+      hasColumns: reader.hasColumns,
+      href: loc?.href ?? null,
+      textLength
+    };
+  } catch (e) {
+    return { ok: false, error: String(e?.message ?? e), code: e?.code ?? null };
+  } finally {
+    if (reader) { try { await reader.dispose(); } catch {} }
+  }
+}
+
+const out = {
+  schema: 'm0a-coder-browser-checks/v1',
+  userAgent: navigator.userAgent,
+  textDecoder: probeTextDecoder(),
+  openBook: null,
+  readerFactory: null
+};
+try { out.openBook = await probeOpenBook(); } catch (e) { out.openBook = { ok: false, error: String(e?.message ?? e), code: e?.code ?? null }; }
+try { out.readerFactory = await probeReaderFactory(); } catch (e) { out.readerFactory = { ok: false, error: String(e) }; }
+window.__m0aBrowserChecks = out;
+document.getElementById('out').textContent = JSON.stringify(out, null, 2);
+</script>

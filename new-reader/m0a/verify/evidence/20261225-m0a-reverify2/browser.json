@@ -1,0 +1,1847 @@
+{
+  "schema": "m0a-independent-browser/v1",
+  "timestamp": "2026-12-25T09:26:34.917Z",
+  "node": "v26.15.1",
+  "port": 62388,
+  "tolerancePx": 2,
+  "browsers": {
+    "chromium": {
+      "name": "chromium",
+      "launched": true,
+      "error": null,
+      "version": "147.0.7727.15",
+      "textDecoder": [
+        {
+          "label": "utf-8",
+          "supported": true,
+          "fatal": true,
+          "sample": "中",
+          "throws": null
+        },
+        {
+          "label": "utf-16le",
+          "supported": true,
+          "fatal": true,
+          "sample": "A",
+          "throws": null
+        },
+        {
+          "label": "utf-16be",
+          "supported": true,
+          "fatal": true,
+          "sample": "A",
+          "throws": null
+        },
+        {
+          "label": "gbk",
+          "supported": true,
+          "fatal": true,
+          "sample": "书名",
+          "throws": null
+        },
+        {
+          "label": "gb18030",
+          "supported": true,
+          "fatal": true,
+          "sample": "𝄞",
+          "throws": null
+        },
+        {
+          "label": "big5",
+          "supported": true,
+          "fatal": true,
+          "sample": "書名",
+          "throws": null
+        },
+        {
+          "label": "shift_jis",
+          "supported": true,
+          "fatal": true,
+          "sample": "書名",
+          "throws": null
+        },
+        {
+          "label": "euc-jp",
+          "supported": true,
+          "fatal": true,
+          "sample": "書名",
+          "throws": null
+        },
+        {
+          "label": "euc-kr",
+          "supported": true,
+          "fatal": true,
+          "sample": "제목",
+          "throws": null
+        },
+        {
+          "label": "iso-8859-1",
+          "supported": true,
+          "fatal": true,
+          "sample": "€Ÿ",
+          "throws": null
+        },
+        {
+          "label": "windows-1252",
+          "supported": true,
+          "fatal": true,
+          "sample": "€Ÿ",
+          "throws": null
+        },
+        {
+          "label": "windows-1251",
+          "supported": true,
+          "fatal": true,
+          "sample": "Аа",
+          "throws": null
+        },
+        {
+          "label": "x-unknown-enc",
+          "supported": false,
+          "fatal": true,
+          "sample": null,
+          "throws": "RangeError: Failed to construct 'TextDecoder': The encoding label provided ('x-unknown-enc') is invalid."
+        }
+      ],
+      "highlight": {
+        "cssHighlights": true,
+        "highlightCtor": true,
+        "highlightRegistry": true
+      },
+      "geometry": [
+        {
+          "name": "baseline",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 0,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 0,
+            "clientTop": 0,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "0px",
+            "borderTopWidth": "0px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 128.421875,
+              "bottom": 221,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 60,
+              "top": 283,
+              "right": 168.421875,
+              "bottom": 301
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60,
+              "top": 283,
+              "right": 168.421875,
+              "bottom": 301
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60,
+            "top": 283,
+            "right": 168.421875,
+            "bottom": 301,
+            "width": 108.421875,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "border-4",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 4,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 128.421875,
+              "bottom": 221,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 64,
+              "top": 287,
+              "right": 172.421875,
+              "bottom": 305
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 64,
+              "top": 287,
+              "right": 172.421875,
+              "bottom": 305
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 64,
+            "top": 287,
+            "right": 172.421875,
+            "bottom": 305,
+            "width": 108.421875,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "border-6-scale-1.5",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 6,
+            "scale": 1.5
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 340,
+            "bottom": 260,
+            "width": 300,
+            "height": 180
+          },
+          "iframeStyle": {
+            "clientLeft": 6,
+            "clientTop": 6,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "6px",
+            "borderTopWidth": "6px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 128.421875,
+              "bottom": 221,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 76,
+              "top": 390.5,
+              "right": 238.6328125,
+              "bottom": 417.5
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 79,
+              "top": 393.5,
+              "right": 241.6328125,
+              "bottom": 420.5
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 79,
+            "top": 393.5,
+            "right": 241.6328125,
+            "bottom": 420.5,
+            "width": 162.6328125,
+            "height": 27
+          },
+          "errorA_vs_truth_px": 3,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "border-4-scale-1.5",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 4,
+            "scale": 1.5
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 340,
+            "bottom": 260,
+            "width": 300,
+            "height": 180
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 128.421875,
+              "bottom": 221,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 74,
+              "top": 388.5,
+              "right": 236.6328125,
+              "bottom": 415.5
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 76,
+              "top": 390.5,
+              "right": 238.6328125,
+              "bottom": 417.5
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 76,
+            "top": 390.5,
+            "right": 238.6328125,
+            "bottom": 417.5,
+            "width": 162.6328125,
+            "height": 27
+          },
+          "errorA_vs_truth_px": 2,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "iframe-scroll-200",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 200,
+            "border": 0,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 0,
+            "clientTop": 0,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "0px",
+            "borderTopWidth": "0px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 128.421875,
+              "bottom": 21,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 60,
+              "top": 83,
+              "right": 168.421875,
+              "bottom": 101
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60,
+              "top": 83,
+              "right": 168.421875,
+              "bottom": 101
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60,
+            "top": 83,
+            "right": 168.421875,
+            "bottom": 101,
+            "width": 108.421875,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "iframe-scroll-border",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 200,
+            "border": 4,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 128.421875,
+              "bottom": 21,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 64,
+              "top": 87,
+              "right": 172.421875,
+              "bottom": 105
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 64,
+              "top": 87,
+              "right": 172.421875,
+              "bottom": 105
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 64,
+            "top": 87,
+            "right": 172.421875,
+            "bottom": 105,
+            "width": 108.421875,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "host-scroll-120",
+          "params": {
+            "hostScroll": 120,
+            "iframeScroll": 0,
+            "border": 0,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": -40,
+            "right": 240,
+            "bottom": 80,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 0,
+            "clientTop": 0,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "0px",
+            "borderTopWidth": "0px"
+          },
+          "hostScrollTopActual": 120,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 128.421875,
+              "bottom": 221,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 60,
+              "top": 163,
+              "right": 168.421875,
+              "bottom": 181
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60,
+              "top": 163,
+              "right": 168.421875,
+              "bottom": 181
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60,
+            "top": 163,
+            "right": 168.421875,
+            "bottom": 181,
+            "width": 108.421875,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "host+iframe-scroll",
+          "params": {
+            "hostScroll": 120,
+            "iframeScroll": 200,
+            "border": 4,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": -40,
+            "right": 240,
+            "bottom": 80,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 120,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 128.421875,
+              "bottom": 21,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 64,
+              "top": -33,
+              "right": 172.421875,
+              "bottom": -15
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 64,
+              "top": -33,
+              "right": 172.421875,
+              "bottom": -15
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 64,
+            "top": -33,
+            "right": 172.421875,
+            "bottom": -15,
+            "width": 108.421875,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "scale-0.85",
+          "params": {
+            "hostScroll": 120,
+            "iframeScroll": 200,
+            "border": 4,
+            "scale": 0.85
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": -40,
+            "right": 210,
+            "bottom": 62,
+            "width": 170,
+            "height": 102
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 120,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 128.421875,
+              "bottom": 21,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 61,
+              "top": -33.45,
+              "right": 153.15859375,
+              "bottom": -18.150000000000002
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60.4,
+              "top": -34.050000000000004,
+              "right": 152.55859375,
+              "bottom": -18.750000000000004
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60.400001525878906,
+            "top": -34.04999923706055,
+            "right": 152.55859375,
+            "bottom": -18.75,
+            "width": 92.1585922241211,
+            "height": 15.299999237060547
+          },
+          "errorA_vs_truth_px": 0.5999999999999979,
+          "errorB_vs_truth_px": 0.0000015258789076710855
+        },
+        {
+          "name": "scale-1.25-border-6",
+          "params": {
+            "hostScroll": 60,
+            "iframeScroll": 100,
+            "border": 6,
+            "scale": 1.25
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 20,
+            "right": 290,
+            "bottom": 170,
+            "width": 250,
+            "height": 150
+          },
+          "iframeStyle": {
+            "clientLeft": 6,
+            "clientTop": 6,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "6px",
+            "borderTopWidth": "6px"
+          },
+          "hostScrollTopActual": 60,
+          "iframeScrollTopActual": 100,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 103,
+              "right": 128.421875,
+              "bottom": 121,
+              "width": 108.421875,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 71,
+              "top": 154.75,
+              "right": 206.52734375,
+              "bottom": 177.25
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 72.5,
+              "top": 156.25,
+              "right": 208.02734375,
+              "bottom": 178.75
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 72.5,
+            "top": 156.25,
+            "right": 208.02734375,
+            "bottom": 178.75,
+            "width": 135.52734375,
+            "height": 22.5
+          },
+          "errorA_vs_truth_px": 1.5,
+          "errorB_vs_truth_px": 0
+        }
+      ],
+      "pageErrors": [],
+      "suites": {
+        "v2": {
+          "checks": [
+            {
+              "name": "open-text-nodes",
+              "pass": true,
+              "detail": "2 nodes"
+            },
+            {
+              "name": "text-preserved",
+              "pass": true,
+              "detail": "\"第一章第一段：测试文字。\""
+            },
+            {
+              "name": "flow-scrolled-digest",
+              "pass": true,
+              "detail": "2->2"
+            },
+            {
+              "name": "flow-paginated-digest",
+              "pass": true,
+              "detail": "2->2"
+            },
+            {
+              "name": "theme-digest",
+              "pass": true,
+              "detail": "2->2"
+            },
+            {
+              "name": "sandbox-allow-same-origin-only",
+              "pass": true,
+              "detail": "sandbox=allow-same-origin"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v3": {
+          "checks": [
+            {
+              "name": "multi-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":28,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":28,\"percentage\":0,\"columnWidth\":\"300px\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":true,\"firstTurnScrollLeft\":300,\"firstTurnScrollTop\":0,\"turns\":28,\"steps\":[\"cfi-lite:/2/2|0:36\",\"cfi-lite:/2/4|0:0\",\"cfi-lite:/2/5|0:36\",\"cfi-lite:/2/7|0:0\",\"cfi-lite:/2/8|0:36\",\"cfi-lite:/2/10|0:0\",\"cfi-lite:/2/11|0:36\",\"cfi-lite:/2/13|0:0\",\"cfi-lite:/2/14|0:36\",\"cfi-lite:/2/16|0:0\",\"cfi-lite:/2/17|0:36\",\"cfi-lite:/2/19|0:0\",\"cfi-lite:/2/20|0:36\",\"cfi-lite:/2/22|0:0\",\"cfi-lite:/2/23|0:36\",\"cfi-lite:/2/25|0:0\",\"cfi-lite:/2/26|0:36\",\"cfi-lite:/2/28|0:0\",\"cfi-lite:/2/29|0:36\",\"cfi-lite:/2/31|0:0\",\"cfi-lite:/2/32|0:36\",\"cfi-lite:/2/34|0:0\",\"cfi-lite:/2/35|0:36\",\"cfi-lite:/2/37|0:0\",\"cfi-lite:/2/38|0:36\",\"cfi-lite:/2/40|0:0\",\"cfi-lite:/2/41|0:36\"],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],\"roundTripCount\":27,\"roundTripAllOk\":true,\"roundTripFailures\":[],\"uniqueSteps\":27,\"prevBack\":{\"moved\":true,\"before\":27,\"after\":26}}"
+            },
+            {
+              "name": "multi-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":24,\\\"percentage\\\":0.007662835249042145}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":24,\"percentage\":0.007662835249042145,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":26},\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":176,\"turns\":24,\"steps\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":3393}}"
+            },
+            {
+              "name": "multi-rtl-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":28,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":28,\"percentage\":0,\"columnWidth\":\"300px\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"rtl\",\"hasColumns\":true,\"firstTurnScrollLeft\":-300,\"firstTurnScrollTop\":0,\"turns\":28,\"steps\":[\"cfi-lite:/2/2|0:36\",\"cfi-lite:/2/4|0:0\",\"cfi-lite:/2/5|0:36\",\"cfi-lite:/2/7|0:0\",\"cfi-lite:/2/8|0:36\",\"cfi-lite:/2/10|0:0\",\"cfi-lite:/2/11|0:36\",\"cfi-lite:/2/13|0:0\",\"cfi-lite:/2/14|0:36\",\"cfi-lite:/2/16|0:0\",\"cfi-lite:/2/17|0:36\",\"cfi-lite:/2/19|0:0\",\"cfi-lite:/2/20|0:36\",\"cfi-lite:/2/22|0:0\",\"cfi-lite:/2/23|0:36\",\"cfi-lite:/2/25|0:0\",\"cfi-lite:/2/26|0:36\",\"cfi-lite:/2/28|0:0\",\"cfi-lite:/2/29|0:36\",\"cfi-lite:/2/31|0:0\",\"cfi-lite:/2/32|0:36\",\"cfi-lite:/2/34|0:0\",\"cfi-lite:/2/35|0:36\",\"cfi-lite:/2/37|0:0\",\"cfi-lite:/2/38|0:36\",\"cfi-lite:/2/40|0:0\",\"cfi-lite:/2/41|0:36\"],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],\"roundTripCount\":27,\"roundTripAllOk\":true,\"roundTripFailures\":[],\"uniqueSteps\":27,\"prevBack\":{\"moved\":true,\"before\":27,\"after\":26}}"
+            },
+            {
+              "name": "multi-rtl-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":24,\\\"percentage\\\":0.007662835249042145}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":24,\"percentage\":0.007662835249042145,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"rtl\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":26},\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":176,\"turns\":24,\"steps\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":3393}}"
+            },
+            {
+              "name": "vertical-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":21,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":21,\"percentage\":0,\"columnWidth\":\"150px\",\"columnCount\":\"auto\",\"writingMode\":\"vertical-rl\",\"direction\":\"ltr\",\"hasColumns\":true,\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":150,\"turns\":21,\"steps\":[\"cfi-lite:/2/3|0:24\",\"cfi-lite:/2/5|0:24\",\"cfi-lite:/2/7|0:24\",\"cfi-lite:/2/9|0:24\",\"cfi-lite:/2/11|0:24\",\"cfi-lite:/2/13|0:24\",\"cfi-lite:/2/15|0:24\",\"cfi-lite:/2/17|0:24\",\"cfi-lite:/2/19|0:24\",\"cfi-lite:/2/21|0:24\",\"cfi-lite:/2/23|0:24\",\"cfi-lite:/2/25|0:24\",\"cfi-lite:/2/27|0:24\",\"cfi-lite:/2/29|0:24\",\"cfi-lite:/2/31|0:24\",\"cfi-lite:/2/33|0:24\",\"cfi-lite:/2/35|0:24\",\"cfi-lite:/2/37|0:24\",\"cfi-lite:/2/39|0:24\",\"cfi-lite:/2/41|0:24\"],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],\"roundTripCount\":20,\"roundTripAllOk\":true,\"roundTripFailures\":[],\"uniqueSteps\":20,\"prevBack\":{\"moved\":true,\"before\":20,\"after\":19}}"
+            },
+            {
+              "name": "vertical-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":1,\\\"totalPages\\\":21,\\\"percentage\\\":0.04008083529808016}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":1,\"totalPages\":21,\"percentage\":0.04008083529808016,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"vertical-rl\",\"direction\":\"ltr\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":6238,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":-238,\"scrollY\":0},\"firstTurnScrollLeft\":-538,\"firstTurnScrollTop\":0,\"turns\":20,\"steps\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":6238,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":-5938,\"scrollY\":0}}"
+            },
+            {
+              "name": "coder-rtl-ar-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":12,\\\"percentage\\\":0.02226588081204977}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":12,\"percentage\":0.02226588081204977,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"rtl\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":1677,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":34},\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":184,\"turns\":11,\"steps\":[null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":1677,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":1527}}"
+            },
+            {
+              "name": "reflow-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":1,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":1,\"percentage\":0,\"columnWidth\":\"300px\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":true,\"turns\":1,\"steps\":[],\"pageSeq\":[],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"note\":\"single page: page-turn round-trip not applicable\"}"
+            },
+            {
+              "name": "reflow-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":1,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":1,\"percentage\":0,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":0},\"turns\":1,\"steps\":[],\"pageSeq\":[],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":0}}"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v3fixed": {
+          "checks": [
+            {
+              "name": "fixed-no-columns",
+              "pass": true,
+              "detail": "{\"location\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/|0:0\",\"page\":0,\"totalPages\":1,\"percentage\":0},\"hasColumns\":false,\"direction\":\"ltr\",\"fixed\":{\"scale\":0.125,\"left\":100,\"top\":0,\"hostWidth\":300,\"hostHeight\":150,\"bookWidth\":800,\"bookHeight\":1200},\"iframeTransform\":\"matrix(0.125, 0, 0, 0.125, 0, 0)\",\"nextReturns\":false}"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v4": {
+          "checks": [
+            {
+              "name": "reader-transform-vs-truth",
+              "pass": true,
+              "detail": "err=0.00px matrix=[1,0,0,1,0,0] border=0 host={\"space\":\"host-client\",\"left\":0,\"top\":90.875,\"right\":144,\"bottom\":108.875,\"width\":144,\"height\":18} truth={\"left\":0,\"top\":90.875,\"right\":144,\"bottom\":108.875}"
+            },
+            {
+              "name": "transform-inverse-roundtrip",
+              "pass": true,
+              "detail": "err=0"
+            },
+            {
+              "name": "setDirection-applies-rtl",
+              "pass": true,
+              "detail": "computed direction after setDirection('rtl')=rtl"
+            },
+            {
+              "name": "setDirection-restores-ltr",
+              "pass": true,
+              "detail": "computed direction after setDirection('ltr')=ltr"
+            },
+            {
+              "name": "selection-context-exists",
+              "pass": true,
+              "detail": "keys=events,setEnabled,isOpen,context,open,close,registerAction,unregisterAction,listActions,invoke,dispose"
+            },
+            {
+              "name": "selection-registerAction-contract",
+              "pass": true,
+              "detail": "hasRegisterAction=function registerAction=function unregisterAction=function listActions=function"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v5": {
+          "checks": [
+            {
+              "name": "cfi-from-range",
+              "pass": true,
+              "detail": "A=cfi-lite:/2/2|0:0 B=cfi-lite:/2/2|0:4"
+            },
+            {
+              "name": "annotations-add-interface-draft-shape",
+              "pass": true,
+              "detail": "accepted id=ann-64b38b85 listed=true ranges=1 type=highlight cfiRange=cfi-lite:/2/2|0:0 domTextUnchanged=true"
+            },
+            {
+              "name": "annotations-interface-shape-registry",
+              "pass": true,
+              "detail": "hasM0a-ann-64b38b85=true"
+            },
+            {
+              "name": "annotations-interface-shape-remove",
+              "pass": true,
+              "detail": "removed=true nodes=2"
+            },
+            {
+              "name": "add-annotations-prototype-shape",
+              "pass": true,
+              "detail": "ids=hl-a,hl-b renderer=css-highlight"
+            },
+            {
+              "name": "css-highlight-registry",
+              "pass": true,
+              "detail": "hasA=true hasB=true styleEls=2"
+            },
+            {
+              "name": "dom-text-unchanged-after-add",
+              "pass": true,
+              "detail": "ids=2 textNodes 2->2 joinedEqual=true"
+            },
+            {
+              "name": "remove-one-keeps-other",
+              "pass": true,
+              "detail": "remaining=hl-b hasA=false hasB=true nodes=2"
+            },
+            {
+              "name": "hit-test",
+              "pass": true,
+              "detail": "inside=hl-b outside=null"
+            }
+          ],
+          "pageErrors": []
+        }
+      }
+    },
+    "webkit": {
+      "name": "webkit",
+      "launched": true,
+      "error": null,
+      "version": "26.4",
+      "textDecoder": [
+        {
+          "label": "utf-8",
+          "supported": true,
+          "fatal": true,
+          "sample": "中",
+          "throws": null
+        },
+        {
+          "label": "utf-16le",
+          "supported": true,
+          "fatal": true,
+          "sample": "A",
+          "throws": null
+        },
+        {
+          "label": "utf-16be",
+          "supported": true,
+          "fatal": true,
+          "sample": "A",
+          "throws": null
+        },
+        {
+          "label": "gbk",
+          "supported": true,
+          "fatal": true,
+          "sample": "书名",
+          "throws": null
+        },
+        {
+          "label": "gb18030",
+          "supported": true,
+          "fatal": true,
+          "sample": "𝄞",
+          "throws": null
+        },
+        {
+          "label": "big5",
+          "supported": true,
+          "fatal": true,
+          "sample": "書名",
+          "throws": null
+        },
+        {
+          "label": "shift_jis",
+          "supported": true,
+          "fatal": true,
+          "sample": "書名",
+          "throws": null
+        },
+        {
+          "label": "euc-jp",
+          "supported": true,
+          "fatal": true,
+          "sample": "書名",
+          "throws": null
+        },
+        {
+          "label": "euc-kr",
+          "supported": true,
+          "fatal": true,
+          "sample": "제목",
+          "throws": null
+        },
+        {
+          "label": "iso-8859-1",
+          "supported": true,
+          "fatal": true,
+          "sample": "€Ÿ",
+          "throws": null
+        },
+        {
+          "label": "windows-1252",
+          "supported": true,
+          "fatal": true,
+          "sample": "€Ÿ",
+          "throws": null
+        },
+        {
+          "label": "windows-1251",
+          "supported": true,
+          "fatal": true,
+          "sample": "Аа",
+          "throws": null
+        },
+        {
+          "label": "x-unknown-enc",
+          "supported": false,
+          "fatal": true,
+          "sample": null,
+          "throws": "RangeError: Bad value"
+        }
+      ],
+      "highlight": {
+        "cssHighlights": true,
+        "highlightCtor": true,
+        "highlightRegistry": true
+      },
+      "geometry": [
+        {
+          "name": "baseline",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 0,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 0,
+            "clientTop": 0,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "0px",
+            "borderTopWidth": "0px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 129,
+              "bottom": 221,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 60,
+              "top": 283,
+              "right": 169,
+              "bottom": 301
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60,
+              "top": 283,
+              "right": 169,
+              "bottom": 301
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60,
+            "top": 283,
+            "right": 169,
+            "bottom": 301,
+            "width": 109,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "border-4",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 4,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 129,
+              "bottom": 221,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 64,
+              "top": 287,
+              "right": 173,
+              "bottom": 305
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 64,
+              "top": 287,
+              "right": 173,
+              "bottom": 305
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 64,
+            "top": 287,
+            "right": 173,
+            "bottom": 305,
+            "width": 109,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "border-6-scale-1.5",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 6,
+            "scale": 1.5
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 340,
+            "bottom": 260,
+            "width": 300,
+            "height": 180
+          },
+          "iframeStyle": {
+            "clientLeft": 6,
+            "clientTop": 6,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "6px",
+            "borderTopWidth": "6px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 129,
+              "bottom": 221,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 76,
+              "top": 390.5,
+              "right": 239.5,
+              "bottom": 417.5
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 79,
+              "top": 393.5,
+              "right": 242.5,
+              "bottom": 420.5
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 79,
+            "top": 393.5,
+            "right": 242.5,
+            "bottom": 420.5,
+            "width": 163.5,
+            "height": 27
+          },
+          "errorA_vs_truth_px": 3,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "border-4-scale-1.5",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 0,
+            "border": 4,
+            "scale": 1.5
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 340,
+            "bottom": 260,
+            "width": 300,
+            "height": 180
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 129,
+              "bottom": 221,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 74,
+              "top": 388.5,
+              "right": 237.5,
+              "bottom": 415.5
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 76,
+              "top": 390.5,
+              "right": 239.5,
+              "bottom": 417.5
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 76,
+            "top": 390.5,
+            "right": 239.5,
+            "bottom": 417.5,
+            "width": 163.5,
+            "height": 27
+          },
+          "errorA_vs_truth_px": 2,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "iframe-scroll-200",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 200,
+            "border": 0,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 0,
+            "clientTop": 0,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "0px",
+            "borderTopWidth": "0px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 129,
+              "bottom": 21,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 60,
+              "top": 83,
+              "right": 169,
+              "bottom": 101
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60,
+              "top": 83,
+              "right": 169,
+              "bottom": 101
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60,
+            "top": 83,
+            "right": 169,
+            "bottom": 101,
+            "width": 109,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "iframe-scroll-border",
+          "params": {
+            "hostScroll": 0,
+            "iframeScroll": 200,
+            "border": 4,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 80,
+            "right": 240,
+            "bottom": 200,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 0,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 129,
+              "bottom": 21,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 64,
+              "top": 87,
+              "right": 173,
+              "bottom": 105
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 64,
+              "top": 87,
+              "right": 173,
+              "bottom": 105
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 64,
+            "top": 87,
+            "right": 173,
+            "bottom": 105,
+            "width": 109,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "host-scroll-120",
+          "params": {
+            "hostScroll": 120,
+            "iframeScroll": 0,
+            "border": 0,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": -40,
+            "right": 240,
+            "bottom": 80,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 0,
+            "clientTop": 0,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "0px",
+            "borderTopWidth": "0px"
+          },
+          "hostScrollTopActual": 120,
+          "iframeScrollTopActual": 0,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 203,
+              "right": 129,
+              "bottom": 221,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 60,
+              "top": 163,
+              "right": 169,
+              "bottom": 181
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60,
+              "top": 163,
+              "right": 169,
+              "bottom": 181
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60,
+            "top": 163,
+            "right": 169,
+            "bottom": 181,
+            "width": 109,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "host+iframe-scroll",
+          "params": {
+            "hostScroll": 120,
+            "iframeScroll": 200,
+            "border": 4,
+            "scale": 1
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": -40,
+            "right": 240,
+            "bottom": 80,
+            "width": 200,
+            "height": 120
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 120,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 129,
+              "bottom": 21,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 64,
+              "top": -33,
+              "right": 173,
+              "bottom": -15
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 64,
+              "top": -33,
+              "right": 173,
+              "bottom": -15
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 64,
+            "top": -33,
+            "right": 173,
+            "bottom": -15,
+            "width": 109,
+            "height": 18
+          },
+          "errorA_vs_truth_px": 0,
+          "errorB_vs_truth_px": 0
+        },
+        {
+          "name": "scale-0.85",
+          "params": {
+            "hostScroll": 120,
+            "iframeScroll": 200,
+            "border": 4,
+            "scale": 0.85
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": -40,
+            "right": 210,
+            "bottom": 62,
+            "width": 170,
+            "height": 102
+          },
+          "iframeStyle": {
+            "clientLeft": 4,
+            "clientTop": 4,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "4px",
+            "borderTopWidth": "4px"
+          },
+          "hostScrollTopActual": 120,
+          "iframeScrollTopActual": 200,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 3,
+              "right": 129,
+              "bottom": 21,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 61,
+              "top": -33.45,
+              "right": 153.64999999999998,
+              "bottom": -18.150000000000002
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 60.4,
+              "top": -34.050000000000004,
+              "right": 153.04999999999998,
+              "bottom": -18.750000000000004
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 60.400001525878906,
+            "top": -34.04999923706055,
+            "right": 153.0500030517578,
+            "bottom": -18.75,
+            "width": 92.6500015258789,
+            "height": 15.299999237060547
+          },
+          "errorA_vs_truth_px": 0.5999999999999979,
+          "errorB_vs_truth_px": 0.0000030517578295530257
+        },
+        {
+          "name": "scale-1.25-border-6",
+          "params": {
+            "hostScroll": 60,
+            "iframeScroll": 100,
+            "border": 6,
+            "scale": 1.25
+          },
+          "iframeRect": {
+            "left": 40,
+            "top": 20,
+            "right": 290,
+            "bottom": 170,
+            "width": 250,
+            "height": 150
+          },
+          "iframeStyle": {
+            "clientLeft": 6,
+            "clientTop": 6,
+            "paddingLeft": 0,
+            "paddingTop": 0,
+            "borderLeftWidth": "6px",
+            "borderTopWidth": "6px"
+          },
+          "hostScrollTopActual": 60,
+          "iframeScrollTopActual": 100,
+          "contentRects": [
+            {
+              "left": 20,
+              "top": 103,
+              "right": 129,
+              "bottom": 121,
+              "width": 109,
+              "height": 18
+            }
+          ],
+          "expectedA": [
+            {
+              "left": 71,
+              "top": 154.75,
+              "right": 207.25,
+              "bottom": 177.25
+            }
+          ],
+          "expectedB": [
+            {
+              "left": 72.5,
+              "top": 156.25,
+              "right": 208.75,
+              "bottom": 178.75
+            }
+          ],
+          "truthMirrorRect": {
+            "left": 72.5,
+            "top": 156.25,
+            "right": 208.75,
+            "bottom": 178.75,
+            "width": 136.25,
+            "height": 22.5
+          },
+          "errorA_vs_truth_px": 1.5,
+          "errorB_vs_truth_px": 0
+        }
+      ],
+      "pageErrors": [],
+      "suites": {
+        "v2": {
+          "checks": [
+            {
+              "name": "open-text-nodes",
+              "pass": true,
+              "detail": "2 nodes"
+            },
+            {
+              "name": "text-preserved",
+              "pass": true,
+              "detail": "\"第一章第一段：测试文字。\""
+            },
+            {
+              "name": "flow-scrolled-digest",
+              "pass": true,
+              "detail": "2->2"
+            },
+            {
+              "name": "flow-paginated-digest",
+              "pass": true,
+              "detail": "2->2"
+            },
+            {
+              "name": "theme-digest",
+              "pass": true,
+              "detail": "2->2"
+            },
+            {
+              "name": "sandbox-allow-same-origin-only",
+              "pass": true,
+              "detail": "sandbox=allow-same-origin"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v3": {
+          "checks": [
+            {
+              "name": "multi-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":25,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":25,\"percentage\":0,\"columnWidth\":\"300px\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":true,\"firstTurnScrollLeft\":300,\"firstTurnScrollTop\":0,\"turns\":25,\"steps\":[\"cfi-lite:/2/2|0:37\",\"cfi-lite:/2/4|0:20\",\"cfi-lite:/2/6|0:0\",\"cfi-lite:/2/7|0:37\",\"cfi-lite:/2/9|0:20\",\"cfi-lite:/2/11|0:0\",\"cfi-lite:/2/12|0:37\",\"cfi-lite:/2/14|0:20\",\"cfi-lite:/2/16|0:0\",\"cfi-lite:/2/17|0:37\",\"cfi-lite:/2/19|0:20\",\"cfi-lite:/2/21|0:0\",\"cfi-lite:/2/22|0:37\",\"cfi-lite:/2/24|0:20\",\"cfi-lite:/2/26|0:0\",\"cfi-lite:/2/27|0:37\",\"cfi-lite:/2/29|0:20\",\"cfi-lite:/2/31|0:0\",\"cfi-lite:/2/32|0:37\",\"cfi-lite:/2/34|0:20\",\"cfi-lite:/2/36|0:0\",\"cfi-lite:/2/37|0:37\",\"cfi-lite:/2/39|0:20\",\"cfi-lite:/2/41|0:0\"],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],\"roundTripCount\":24,\"roundTripAllOk\":true,\"roundTripFailures\":[],\"uniqueSteps\":24,\"prevBack\":{\"moved\":true,\"before\":24,\"after\":23}}"
+            },
+            {
+              "name": "multi-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":24,\\\"percentage\\\":0.007662835249042145}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":24,\"percentage\":0.007662835249042145,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":26},\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":176,\"turns\":24,\"steps\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":3393}}"
+            },
+            {
+              "name": "multi-rtl-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":25,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":25,\"percentage\":0,\"columnWidth\":\"300px\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"rtl\",\"hasColumns\":true,\"firstTurnScrollLeft\":-300,\"firstTurnScrollTop\":0,\"turns\":25,\"steps\":[\"cfi-lite:/2/2|0:36\",\"cfi-lite:/2/4|0:19\",\"cfi-lite:/2/6|0:0\",\"cfi-lite:/2/7|0:36\",\"cfi-lite:/2/9|0:19\",\"cfi-lite:/2/11|0:0\",\"cfi-lite:/2/12|0:36\",\"cfi-lite:/2/14|0:19\",\"cfi-lite:/2/16|0:0\",\"cfi-lite:/2/17|0:36\",\"cfi-lite:/2/19|0:19\",\"cfi-lite:/2/21|0:0\",\"cfi-lite:/2/22|0:36\",\"cfi-lite:/2/24|0:19\",\"cfi-lite:/2/26|0:0\",\"cfi-lite:/2/27|0:36\",\"cfi-lite:/2/29|0:19\",\"cfi-lite:/2/31|0:0\",\"cfi-lite:/2/32|0:36\",\"cfi-lite:/2/34|0:19\",\"cfi-lite:/2/36|0:0\",\"cfi-lite:/2/37|0:36\",\"cfi-lite:/2/39|0:19\",\"cfi-lite:/2/41|0:0\"],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],\"roundTripCount\":24,\"roundTripAllOk\":true,\"roundTripFailures\":[],\"uniqueSteps\":24,\"prevBack\":{\"moved\":true,\"before\":24,\"after\":23}}"
+            },
+            {
+              "name": "multi-rtl-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":24,\\\"percentage\\\":0.007662835249042145}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":24,\"percentage\":0.007662835249042145,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"rtl\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":26},\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":176,\"turns\":24,\"steps\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":3543,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":3393}}"
+            },
+            {
+              "name": "vertical-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":19,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":19,\"percentage\":0,\"columnWidth\":\"150px\",\"columnCount\":\"auto\",\"writingMode\":\"vertical-rl\",\"direction\":\"ltr\",\"hasColumns\":true,\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":150,\"turns\":19,\"steps\":[\"cfi-lite:/2/3|0:24\",\"cfi-lite:/2/5|0:32\",\"cfi-lite:/2/8|0:0\",\"cfi-lite:/2/10|0:9\",\"cfi-lite:/2/12|0:16\",\"cfi-lite:/2/14|0:24\",\"cfi-lite:/2/16|0:32\",\"cfi-lite:/2/19|0:0\",\"cfi-lite:/2/21|0:9\",\"cfi-lite:/2/23|0:16\",\"cfi-lite:/2/25|0:24\",\"cfi-lite:/2/27|0:32\",\"cfi-lite:/2/30|0:0\",\"cfi-lite:/2/32|0:9\",\"cfi-lite:/2/34|0:16\",\"cfi-lite:/2/36|0:24\",\"cfi-lite:/2/38|0:32\",\"cfi-lite:/2/41|0:0\"],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],\"roundTripCount\":18,\"roundTripAllOk\":true,\"roundTripFailures\":[],\"uniqueSteps\":18,\"prevBack\":{\"moved\":true,\"before\":18,\"after\":17}}"
+            },
+            {
+              "name": "vertical-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":1,\\\"totalPages\\\":21,\\\"percentage\\\":0.03991242842707982}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":1,\"totalPages\":21,\"percentage\":0.03991242842707982,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"vertical-rl\",\"direction\":\"ltr\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":6238,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":-237,\"scrollY\":0},\"firstTurnScrollLeft\":-537,\"firstTurnScrollTop\":0,\"turns\":20,\"steps\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":6238,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":-5938,\"scrollY\":0}}"
+            },
+            {
+              "name": "coder-rtl-ar-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":12,\\\"percentage\\\":0.02226588081204977}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":12,\"percentage\":0.02226588081204977,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"rtl\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":1677,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":34},\"firstTurnScrollLeft\":0,\"firstTurnScrollTop\":184,\"turns\":11,\"steps\":[null,null,null,null,null,null,null,null,null,null],\"pageSeq\":[1,2,3,4,5,6,7,8,9,10],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":1677,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":1527}}"
+            },
+            {
+              "name": "reflow-paginated",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":\\\"cfi-lite:/2/1|0:0\\\",\\\"page\\\":0,\\\"totalPages\\\":1,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":\"cfi-lite:/2/1|0:0\",\"page\":0,\"totalPages\":1,\"percentage\":0,\"columnWidth\":\"300px\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":true,\"turns\":1,\"steps\":[],\"pageSeq\":[],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"note\":\"single page: page-turn round-trip not applicable\"}"
+            },
+            {
+              "name": "reflow-scrolled",
+              "pass": true,
+              "detail": "{\"locationKeys\":[\"index\",\"href\",\"cfi\",\"page\",\"totalPages\",\"percentage\"],\"locationValue\":\"{\\\"index\\\":0,\\\"href\\\":\\\"OEBPS/chapter1.xhtml\\\",\\\"cfi\\\":null,\\\"page\\\":0,\\\"totalPages\\\":1,\\\"percentage\\\":0}\",\"hasNestedStart\":false,\"flatShape\":true,\"cfi\":null,\"page\":0,\"totalPages\":1,\"percentage\":0,\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"writingMode\":\"horizontal-tb\",\"direction\":\"ltr\",\"hasColumns\":false,\"scrollMetrics\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":0},\"turns\":1,\"steps\":[],\"pageSeq\":[],\"roundTripCount\":0,\"roundTripAllOk\":false,\"roundTripFailures\":[],\"uniqueSteps\":0,\"scrollMetricsAfter\":{\"scrollWidth\":300,\"clientWidth\":300,\"scrollHeight\":150,\"clientHeight\":150,\"scrollX\":0,\"scrollY\":0}}"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v3fixed": {
+          "checks": [
+            {
+              "name": "fixed-no-columns",
+              "pass": true,
+              "detail": "{\"location\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/|0:0\",\"page\":0,\"totalPages\":1,\"percentage\":0},\"hasColumns\":false,\"direction\":\"ltr\",\"fixed\":{\"scale\":0.125,\"left\":100,\"top\":0,\"hostWidth\":300,\"hostHeight\":150,\"bookWidth\":800,\"bookHeight\":1200},\"iframeTransform\":\"matrix(0.125, 0, 0, 0.125, 0, 0)\",\"nextReturns\":false}"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v4": {
+          "checks": [
+            {
+              "name": "reader-transform-vs-truth",
+              "pass": true,
+              "detail": "err=0.00px matrix=[1,0,0,1,0,0] border=0 host={\"space\":\"host-client\",\"left\":0,\"top\":87.675048828125,\"right\":144,\"bottom\":110.074951171875,\"width\":144,\"height\":22.39990234375} truth={\"left\":0,\"top\":87.675048828125,\"right\":144,\"bottom\":110.074951171875}"
+            },
+            {
+              "name": "transform-inverse-roundtrip",
+              "pass": true,
+              "detail": "err=0"
+            },
+            {
+              "name": "setDirection-applies-rtl",
+              "pass": true,
+              "detail": "computed direction after setDirection('rtl')=rtl"
+            },
+            {
+              "name": "setDirection-restores-ltr",
+              "pass": true,
+              "detail": "computed direction after setDirection('ltr')=ltr"
+            },
+            {
+              "name": "selection-context-exists",
+              "pass": true,
+              "detail": "keys=events,setEnabled,isOpen,context,open,close,registerAction,unregisterAction,listActions,invoke,dispose"
+            },
+            {
+              "name": "selection-registerAction-contract",
+              "pass": true,
+              "detail": "hasRegisterAction=function registerAction=function unregisterAction=function listActions=function"
+            }
+          ],
+          "pageErrors": []
+        },
+        "v5": {
+          "checks": [
+            {
+              "name": "cfi-from-range",
+              "pass": true,
+              "detail": "A=cfi-lite:/2/2|0:0 B=cfi-lite:/2/2|0:4"
+            },
+            {
+              "name": "annotations-add-interface-draft-shape",
+              "pass": true,
+              "detail": "accepted id=ann-64b38b85 listed=true ranges=1 type=highlight cfiRange=cfi-lite:/2/2|0:0 domTextUnchanged=true"
+            },
+            {
+              "name": "annotations-interface-shape-registry",
+              "pass": true,
+              "detail": "hasM0a-ann-64b38b85=true"
+            },
+            {
+              "name": "annotations-interface-shape-remove",
+              "pass": true,
+              "detail": "removed=true nodes=2"
+            },
+            {
+              "name": "add-annotations-prototype-shape",
+              "pass": true,
+              "detail": "ids=hl-a,hl-b renderer=css-highlight"
+            },
+            {
+              "name": "css-highlight-registry",
+              "pass": true,
+              "detail": "hasA=true hasB=true styleEls=2"
+            },
+            {
+              "name": "dom-text-unchanged-after-add",
+              "pass": true,
+              "detail": "ids=2 textNodes 2->2 joinedEqual=true"
+            },
+            {
+              "name": "remove-one-keeps-other",
+              "pass": true,
+              "detail": "remaining=hl-b hasA=false hasB=true nodes=2"
+            },
+            {
+              "name": "hit-test",
+              "pass": true,
+              "detail": "inside=hl-b outside=null"
+            }
+          ],
+          "pageErrors": []
+        }
+      }
+    }
+  }
+}

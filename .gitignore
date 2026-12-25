@@ -1,0 +1,13 @@
+# 只读参考仓库（不纳入版本控制）
+/epubjs/
+
+# 依赖与构建产物
+node_modules/
+new-reader/m0a/node_modules/
+new-reader/m0a/ios-probe/build/
+new-reader/m0a/build/
+
+# 系统/编辑器
+.DS_Store
+*.log.tmp
+paseo.json

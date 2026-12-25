@@ -1,0 +1,1448 @@
+{
+  "suite": "v4",
+  "checks": [
+    {
+      "id": "independent.0.0.0.1.rectError<=2+borderScaleTerm",
+      "pass": true,
+      "detail": {
+        "errorPx": 0,
+        "tolerancePx": 2.000000001,
+        "borderScaleTerm": 0,
+        "diff": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scaledBorderExpected": {
+          "left": 60,
+          "top": 283,
+          "right": 168.421875,
+          "bottom": 301,
+          "width": 108.421875,
+          "height": 18
+        }
+      }
+    },
+    {
+      "id": "independent.0.0.0.1.anchorError<=2+borderScaleTerm",
+      "pass": true,
+      "detail": {
+        "anchorErrorPx": 0,
+        "tolerancePx": 2.000000001,
+        "borderScaleTerm": 0,
+        "anchor": {
+          "x": 114.2109375,
+          "y": 301,
+          "space": "host-client"
+        },
+        "expectedAnchor": {
+          "x": 114.2109375,
+          "y": 301
+        }
+      }
+    },
+    {
+      "id": "independent.0.0.0.1.noDoubleScroll",
+      "pass": true,
+      "detail": {
+        "errorPx": 0,
+        "iframeScroll": 0,
+        "hostScroll": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "independent.120.200.4.0.85.rectError<=2+borderScaleTerm",
+      "pass": true,
+      "detail": {
+        "errorPx": 0.6000000000000014,
+        "tolerancePx": 2.600000001,
+        "borderScaleTerm": 0.6000000000000001,
+        "diff": {
+          "left": -0.6000000000000014,
+          "top": -0.6000000000000014,
+          "right": -0.5999999999999943,
+          "bottom": -0.6000000000000014,
+          "width": 0,
+          "height": 1.7763568394002505e-15
+        },
+        "scaledBorderExpected": {
+          "left": 60.4,
+          "top": -34.050000000000004,
+          "right": 152.55859375,
+          "bottom": -18.750000000000004,
+          "width": 92.15859375,
+          "height": 15.299999999999999
+        }
+      }
+    },
+    {
+      "id": "independent.120.200.4.0.85.anchorError<=2+borderScaleTerm",
+      "pass": true,
+      "detail": {
+        "anchorErrorPx": 0.6000000000000014,
+        "tolerancePx": 2.600000001,
+        "borderScaleTerm": 0.6000000000000001,
+        "anchor": {
+          "x": 106.479296875,
+          "y": -18.750000000000004,
+          "space": "host-client"
+        },
+        "expectedAnchor": {
+          "x": 107.079296875,
+          "y": -18.150000000000002
+        }
+      }
+    },
+    {
+      "id": "independent.120.200.4.0.85.noDoubleScroll",
+      "pass": true,
+      "detail": {
+        "errorPx": 0.6000000000000014,
+        "iframeScroll": 200,
+        "hostScroll": 120,
+        "scale": 0.85
+      }
+    },
+    {
+      "id": "independent.50.90.6.1.5.rectError<=2+borderScaleTerm",
+      "pass": true,
+      "detail": {
+        "errorPx": 3,
+        "tolerancePx": 5.000000001,
+        "borderScaleTerm": 3,
+        "diff": {
+          "left": 3,
+          "top": 3,
+          "right": 3,
+          "bottom": 3,
+          "width": 0,
+          "height": 0
+        },
+        "scaledBorderExpected": {
+          "left": 79,
+          "top": 208.5,
+          "right": 241.6328125,
+          "bottom": 235.5,
+          "width": 162.6328125,
+          "height": 27
+        }
+      }
+    },
+    {
+      "id": "independent.50.90.6.1.5.anchorError<=2+borderScaleTerm",
+      "pass": true,
+      "detail": {
+        "anchorErrorPx": 3,
+        "tolerancePx": 5.000000001,
+        "borderScaleTerm": 3,
+        "anchor": {
+          "x": 160.31640625,
+          "y": 235.5,
+          "space": "host-client"
+        },
+        "expectedAnchor": {
+          "x": 157.31640625,
+          "y": 232.5
+        }
+      }
+    },
+    {
+      "id": "independent.50.90.6.1.5.noDoubleScroll",
+      "pass": true,
+      "detail": {
+        "errorPx": 3,
+        "iframeScroll": 90,
+        "hostScroll": 50,
+        "scale": 1.5
+      }
+    },
+    {
+      "id": "visualViewport.synthetic.1",
+      "pass": true,
+      "detail": {
+        "roundTripError": 0
+      }
+    },
+    {
+      "id": "visualViewport.synthetic.1.5",
+      "pass": true,
+      "detail": {
+        "roundTripError": 0
+      }
+    },
+    {
+      "id": "visualViewport.synthetic.2",
+      "pass": true,
+      "detail": {
+        "roundTripError": 0
+      }
+    },
+    {
+      "id": "visualViewport.realHost.exists",
+      "pass": true,
+      "detail": {
+        "offsetLeft": 0,
+        "offsetTop": 0,
+        "scale": 1,
+        "width": 1024,
+        "height": 768,
+        "approximate": true,
+        "note": "desktop has no real pinch-zoom; synthetic cases above are approximate math checks only"
+      }
+    },
+    {
+      "id": "reader.render-paginated.selectionGeometry<=2",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ],
+        "iframeScroll": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "reader.render-paginated.anchorInsideHost",
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 424.4375,
+          "y": 535.140625,
+          "space": "host-client"
+        },
+        "bbox": {
+          "left": 369.765625,
+          "top": 517.140625,
+          "right": 479.109375,
+          "bottom": 535.140625
+        }
+      }
+    },
+    {
+      "id": "reader.rtl-ar-paginated.selectionGeometry<=2",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ],
+        "iframeScroll": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "reader.rtl-ar-paginated.anchorInsideHost",
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 591.4921875,
+          "y": 561.671875,
+          "space": "host-client"
+        },
+        "bbox": {
+          "left": 529.984375,
+          "top": 539.671875,
+          "right": 653,
+          "bottom": 561.671875
+        }
+      }
+    },
+    {
+      "id": "reader.rtl-ar-paginated.selectionStableAcrossPage",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ]
+      }
+    },
+    {
+      "id": "reader.reflow-zh-ltr-paginated.selectionGeometry<=2",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ],
+        "iframeScroll": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "reader.reflow-zh-ltr-paginated.anchorInsideHost",
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 74.5078125,
+          "y": 515.921875,
+          "space": "host-client"
+        },
+        "bbox": {
+          "left": 13,
+          "top": 493.921875,
+          "right": 136.015625,
+          "bottom": 515.921875
+        }
+      }
+    },
+    {
+      "id": "reader.reflow-zh-ltr-paginated.selectionStableAcrossPage",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ]
+      }
+    },
+    {
+      "id": "reader.vertical-zh-paginated.selectionGeometry<=2",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ],
+        "iframeScroll": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "reader.vertical-zh-paginated.anchorInsideHost",
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 523.984375,
+          "y": 549.28125,
+          "space": "host-client"
+        },
+        "bbox": {
+          "left": 512.984375,
+          "top": 426.265625,
+          "right": 534.984375,
+          "bottom": 549.28125
+        }
+      }
+    },
+    {
+      "id": "reader.vertical-zh-paginated.selectionStableAcrossPage",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ]
+      }
+    },
+    {
+      "id": "reader.reflow-zh-scrolled.selectionGeometry<=2",
+      "pass": true,
+      "detail": {
+        "errors": [
+          0
+        ],
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          13,
+          426.265625
+        ],
+        "iframeScroll": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": "reader.reflow-zh-scrolled.anchorInsideHost",
+      "pass": true,
+      "detail": {
+        "anchor": {
+          "x": 82.5078125,
+          "y": 515.921875,
+          "space": "host-client"
+        },
+        "bbox": {
+          "left": 21,
+          "top": 493.921875,
+          "right": 144.015625,
+          "bottom": 515.921875
+        }
+      }
+    },
+    {
+      "id": "reader.fixed.scaleReflected",
+      "pass": true,
+      "detail": {
+        "scale": 0.4,
+        "border": 0,
+        "matrix": [
+          0.4,
+          0,
+          0,
+          0.4,
+          173,
+          426.265625
+        ],
+        "iframeRect": {
+          "left": 173,
+          "top": 426.265625,
+          "width": 320,
+          "height": 480
+        },
+        "translateOk": true,
+        "errors": [
+          0
+        ],
+        "maxError": 0
+      }
+    }
+  ],
+  "passed": 27,
+  "failed": 0,
+  "independent": [
+    {
+      "params": {
+        "hostScroll": 0,
+        "iframeScroll": 0,
+        "border": 0,
+        "scale": 1
+      },
+      "iframeRect": {
+        "left": 40,
+        "top": 80,
+        "width": 200,
+        "height": 120
+      },
+      "hostScrollTopActual": 0,
+      "iframeScrollTopActual": 0,
+      "contentRect": {
+        "left": 20,
+        "top": 203,
+        "width": 108.421875,
+        "height": 18
+      },
+      "expectedHostRect": {
+        "left": 60,
+        "top": 283,
+        "right": 168.421875,
+        "bottom": 301,
+        "width": 108.421875,
+        "height": 18
+      },
+      "scaledBorderExpected": {
+        "left": 60,
+        "top": 283,
+        "right": 168.421875,
+        "bottom": 301,
+        "width": 108.421875,
+        "height": 18
+      },
+      "scaledBorderDiff": 0,
+      "actualHostRect": {
+        "space": "host-client",
+        "left": 60,
+        "top": 283,
+        "right": 168.421875,
+        "bottom": 301,
+        "width": 108.421875,
+        "height": 18
+      },
+      "transformMatrix": [
+        1,
+        0,
+        0,
+        1,
+        40,
+        80
+      ],
+      "errorPx": 0,
+      "rectDiff": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "bbox": {
+        "left": 60,
+        "top": 283,
+        "right": 168.421875,
+        "bottom": 301
+      },
+      "expectedBbox": {
+        "left": 60,
+        "top": 283,
+        "right": 168.421875,
+        "bottom": 301,
+        "width": 108.421875,
+        "height": 18
+      },
+      "anchor": {
+        "x": 114.2109375,
+        "y": 301,
+        "space": "host-client"
+      },
+      "expectedAnchor": {
+        "x": 114.2109375,
+        "y": 301
+      },
+      "anchorErrorPx": 0
+    },
+    {
+      "params": {
+        "hostScroll": 120,
+        "iframeScroll": 200,
+        "border": 4,
+        "scale": 0.85
+      },
+      "iframeRect": {
+        "left": 40,
+        "top": -40,
+        "width": 170,
+        "height": 102
+      },
+      "hostScrollTopActual": 120,
+      "iframeScrollTopActual": 200,
+      "contentRect": {
+        "left": 20,
+        "top": 3,
+        "width": 108.421875,
+        "height": 18
+      },
+      "expectedHostRect": {
+        "left": 61,
+        "top": -33.45,
+        "right": 153.15859375,
+        "bottom": -18.150000000000002,
+        "width": 92.15859375,
+        "height": 15.299999999999999
+      },
+      "scaledBorderExpected": {
+        "left": 60.4,
+        "top": -34.050000000000004,
+        "right": 152.55859375,
+        "bottom": -18.750000000000004,
+        "width": 92.15859375,
+        "height": 15.299999999999999
+      },
+      "scaledBorderDiff": 0.6000000000000014,
+      "actualHostRect": {
+        "space": "host-client",
+        "left": 60.4,
+        "top": -34.050000000000004,
+        "right": 152.55859375,
+        "bottom": -18.750000000000004,
+        "width": 92.15859375,
+        "height": 15.3
+      },
+      "transformMatrix": [
+        0.85,
+        0,
+        0,
+        0.85,
+        43.4,
+        -36.6
+      ],
+      "errorPx": 0.6000000000000014,
+      "rectDiff": {
+        "left": -0.6000000000000014,
+        "top": -0.6000000000000014,
+        "right": -0.5999999999999943,
+        "bottom": -0.6000000000000014,
+        "width": 0,
+        "height": 1.7763568394002505e-15
+      },
+      "bbox": {
+        "left": 60.4,
+        "top": -34.050000000000004,
+        "right": 152.55859375,
+        "bottom": -18.750000000000004
+      },
+      "expectedBbox": {
+        "left": 61,
+        "top": -33.45,
+        "right": 153.15859375,
+        "bottom": -18.150000000000002,
+        "width": 92.15859375,
+        "height": 15.299999999999999
+      },
+      "anchor": {
+        "x": 106.479296875,
+        "y": -18.750000000000004,
+        "space": "host-client"
+      },
+      "expectedAnchor": {
+        "x": 107.079296875,
+        "y": -18.150000000000002
+      },
+      "anchorErrorPx": 0.6000000000000014
+    },
+    {
+      "params": {
+        "hostScroll": 50,
+        "iframeScroll": 90,
+        "border": 6,
+        "scale": 1.5
+      },
+      "iframeRect": {
+        "left": 40,
+        "top": 30,
+        "width": 300,
+        "height": 180
+      },
+      "hostScrollTopActual": 50,
+      "iframeScrollTopActual": 90,
+      "contentRect": {
+        "left": 20,
+        "top": 113,
+        "width": 108.421875,
+        "height": 18
+      },
+      "expectedHostRect": {
+        "left": 76,
+        "top": 205.5,
+        "right": 238.6328125,
+        "bottom": 232.5,
+        "width": 162.6328125,
+        "height": 27
+      },
+      "scaledBorderExpected": {
+        "left": 79,
+        "top": 208.5,
+        "right": 241.6328125,
+        "bottom": 235.5,
+        "width": 162.6328125,
+        "height": 27
+      },
+      "scaledBorderDiff": 3,
+      "actualHostRect": {
+        "space": "host-client",
+        "left": 79,
+        "top": 208.5,
+        "right": 241.6328125,
+        "bottom": 235.5,
+        "width": 162.6328125,
+        "height": 27
+      },
+      "transformMatrix": [
+        1.5,
+        0,
+        0,
+        1.5,
+        49,
+        39
+      ],
+      "errorPx": 3,
+      "rectDiff": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3,
+        "width": 0,
+        "height": 0
+      },
+      "bbox": {
+        "left": 79,
+        "top": 208.5,
+        "right": 241.6328125,
+        "bottom": 235.5
+      },
+      "expectedBbox": {
+        "left": 76,
+        "top": 205.5,
+        "right": 238.6328125,
+        "bottom": 232.5,
+        "width": 162.6328125,
+        "height": 27
+      },
+      "anchor": {
+        "x": 160.31640625,
+        "y": 235.5,
+        "space": "host-client"
+      },
+      "expectedAnchor": {
+        "x": 157.31640625,
+        "y": 232.5
+      },
+      "anchorErrorPx": 3
+    }
+  ],
+  "vvResults": [
+    {
+      "vv": {
+        "offsetLeft": 0,
+        "offsetTop": 0,
+        "scale": 1,
+        "width": 1024,
+        "height": 768
+      },
+      "layoutPoint": {
+        "x": 100,
+        "y": 60
+      },
+      "visual": {
+        "x": 100,
+        "y": 60,
+        "scale": 1
+      },
+      "back": {
+        "x": 100,
+        "y": 60
+      },
+      "roundTripError": 0,
+      "visibleRect": {
+        "space": "host-client",
+        "left": 0,
+        "top": 0,
+        "right": 1024,
+        "bottom": 768,
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "vv": {
+        "offsetLeft": 37.5,
+        "offsetTop": 12.25,
+        "scale": 1.5,
+        "width": 682.67,
+        "height": 512
+      },
+      "layoutPoint": {
+        "x": 100,
+        "y": 60
+      },
+      "visual": {
+        "x": 93.75,
+        "y": 71.625,
+        "scale": 1.5
+      },
+      "back": {
+        "x": 100,
+        "y": 60
+      },
+      "roundTripError": 0,
+      "visibleRect": {
+        "space": "host-client",
+        "left": 37.5,
+        "top": 12.25,
+        "right": 720.17,
+        "bottom": 524.25,
+        "width": 682.67,
+        "height": 512
+      }
+    },
+    {
+      "vv": {
+        "offsetLeft": -20,
+        "offsetTop": 80,
+        "scale": 2,
+        "width": 512,
+        "height": 384
+      },
+      "layoutPoint": {
+        "x": 100,
+        "y": 60
+      },
+      "visual": {
+        "x": 240,
+        "y": -40,
+        "scale": 2
+      },
+      "back": {
+        "x": 100,
+        "y": 60
+      },
+      "roundTripError": 0,
+      "visibleRect": {
+        "space": "host-client",
+        "left": -20,
+        "top": 80,
+        "right": 492,
+        "bottom": 464,
+        "width": 512,
+        "height": 384
+      }
+    }
+  ],
+  "realVisualViewport": {
+    "offsetLeft": 0,
+    "offsetTop": 0,
+    "scale": 1,
+    "width": 1024,
+    "height": 768,
+    "approximate": true,
+    "note": "desktop has no real pinch-zoom; synthetic cases above are approximate math checks only"
+  },
+  "readers": [
+    {
+      "id": "render-paginated",
+      "needle": "M0A_ANCHOR",
+      "found": true,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        13,
+        426.265625
+      ],
+      "iframeRect": {
+        "left": 13,
+        "top": 426.265625,
+        "width": 640,
+        "height": 480
+      },
+      "iframeScroll": {
+        "x": 0,
+        "y": 0
+      },
+      "contentRects": [
+        {
+          "space": "content-client",
+          "left": 356.765625,
+          "top": 90.875,
+          "right": 466.109375,
+          "bottom": 108.875,
+          "width": 109.34375,
+          "height": 18
+        }
+      ],
+      "hostRects": [
+        {
+          "space": "host-client",
+          "left": 369.765625,
+          "top": 517.140625,
+          "right": 479.109375,
+          "bottom": 535.140625,
+          "width": 109.34375,
+          "height": 18
+        }
+      ],
+      "expected": [
+        {
+          "left": 369.765625,
+          "top": 517.140625,
+          "right": 479.109375,
+          "bottom": 535.140625
+        }
+      ],
+      "errors": [
+        0
+      ],
+      "maxError": 0,
+      "bbox": {
+        "left": 369.765625,
+        "top": 517.140625,
+        "right": 479.109375,
+        "bottom": 535.140625
+      },
+      "anchor": {
+        "x": 424.4375,
+        "y": 535.140625,
+        "space": "host-client"
+      },
+      "acrossPage": [],
+      "effectiveLayout": "reflowable",
+      "flow": "paginated",
+      "hostRect": {
+        "x": 12,
+        "y": 425.265625,
+        "width": 642,
+        "height": 482,
+        "top": 425.265625,
+        "right": 654,
+        "bottom": 907.265625,
+        "left": 12
+      },
+      "lastLocation": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/1|0:0",
+        "page": 0,
+        "totalPages": 1,
+        "percentage": 0
+      }
+    },
+    {
+      "id": "rtl-ar-paginated",
+      "needle": "M0A_ANCHOR",
+      "found": true,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        13,
+        426.265625
+      ],
+      "iframeRect": {
+        "left": 13,
+        "top": 426.265625,
+        "width": 640,
+        "height": 480
+      },
+      "iframeScroll": {
+        "x": 0,
+        "y": 0
+      },
+      "contentRects": [
+        {
+          "space": "content-client",
+          "left": 516.984375,
+          "top": 113.40625,
+          "right": 640,
+          "bottom": 135.40625,
+          "width": 123.015625,
+          "height": 22
+        }
+      ],
+      "hostRects": [
+        {
+          "space": "host-client",
+          "left": 529.984375,
+          "top": 539.671875,
+          "right": 653,
+          "bottom": 561.671875,
+          "width": 123.015625,
+          "height": 22
+        }
+      ],
+      "expected": [
+        {
+          "left": 529.984375,
+          "top": 539.671875,
+          "right": 653,
+          "bottom": 561.671875
+        }
+      ],
+      "errors": [
+        0
+      ],
+      "maxError": 0,
+      "bbox": {
+        "left": 529.984375,
+        "top": 539.671875,
+        "right": 653,
+        "bottom": 561.671875
+      },
+      "anchor": {
+        "x": 591.4921875,
+        "y": 561.671875,
+        "space": "host-client"
+      },
+      "acrossPage": [
+        {
+          "page": 1,
+          "errors": [
+            0
+          ],
+          "maxError": 0,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            13,
+            426.265625
+          ],
+          "iframeScroll": {
+            "x": -640,
+            "y": 0
+          }
+        }
+      ],
+      "effectiveLayout": "reflowable",
+      "flow": "paginated",
+      "hostRect": {
+        "x": 12,
+        "y": 425.265625,
+        "width": 642,
+        "height": 482,
+        "top": 425.265625,
+        "right": 654,
+        "bottom": 907.265625,
+        "left": 12
+      },
+      "lastLocation": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/6|0:0",
+        "page": 1,
+        "totalPages": 3,
+        "percentage": 0.5
+      }
+    },
+    {
+      "id": "reflow-zh-ltr-paginated",
+      "needle": "M0A_ANCHOR",
+      "found": true,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        13,
+        426.265625
+      ],
+      "iframeRect": {
+        "left": 13,
+        "top": 426.265625,
+        "width": 640,
+        "height": 480
+      },
+      "iframeScroll": {
+        "x": 0,
+        "y": 0
+      },
+      "contentRects": [
+        {
+          "space": "content-client",
+          "left": 0,
+          "top": 67.65625,
+          "right": 123.015625,
+          "bottom": 89.65625,
+          "width": 123.015625,
+          "height": 22
+        }
+      ],
+      "hostRects": [
+        {
+          "space": "host-client",
+          "left": 13,
+          "top": 493.921875,
+          "right": 136.015625,
+          "bottom": 515.921875,
+          "width": 123.015625,
+          "height": 22
+        }
+      ],
+      "expected": [
+        {
+          "left": 13,
+          "top": 493.921875,
+          "right": 136.015625,
+          "bottom": 515.921875
+        }
+      ],
+      "errors": [
+        0
+      ],
+      "maxError": 0,
+      "bbox": {
+        "left": 13,
+        "top": 493.921875,
+        "right": 136.015625,
+        "bottom": 515.921875
+      },
+      "anchor": {
+        "x": 74.5078125,
+        "y": 515.921875,
+        "space": "host-client"
+      },
+      "acrossPage": [
+        {
+          "page": 1,
+          "errors": [
+            0
+          ],
+          "maxError": 0,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            13,
+            426.265625
+          ],
+          "iframeScroll": {
+            "x": 640,
+            "y": 0
+          }
+        }
+      ],
+      "effectiveLayout": "reflowable",
+      "flow": "paginated",
+      "hostRect": {
+        "x": 12,
+        "y": 425.265625,
+        "width": 642,
+        "height": 482,
+        "top": 425.265625,
+        "right": 654,
+        "bottom": 907.265625,
+        "left": 12
+      },
+      "lastLocation": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/4|0:119",
+        "page": 1,
+        "totalPages": 7,
+        "percentage": 0.16666666666666666
+      }
+    },
+    {
+      "id": "vertical-zh-paginated",
+      "needle": "M0A_ANCHOR",
+      "found": true,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        13,
+        426.265625
+      ],
+      "iframeRect": {
+        "left": 13,
+        "top": 426.265625,
+        "width": 640,
+        "height": 480
+      },
+      "iframeScroll": {
+        "x": 0,
+        "y": 0
+      },
+      "contentRects": [
+        {
+          "space": "content-client",
+          "left": 499.984375,
+          "top": 0,
+          "right": 521.984375,
+          "bottom": 123.015625,
+          "width": 22,
+          "height": 123.015625
+        }
+      ],
+      "hostRects": [
+        {
+          "space": "host-client",
+          "left": 512.984375,
+          "top": 426.265625,
+          "right": 534.984375,
+          "bottom": 549.28125,
+          "width": 22,
+          "height": 123.015625
+        }
+      ],
+      "expected": [
+        {
+          "left": 512.984375,
+          "top": 426.265625,
+          "right": 534.984375,
+          "bottom": 549.28125
+        }
+      ],
+      "errors": [
+        0
+      ],
+      "maxError": 0,
+      "bbox": {
+        "left": 512.984375,
+        "top": 426.265625,
+        "right": 534.984375,
+        "bottom": 549.28125
+      },
+      "anchor": {
+        "x": 523.984375,
+        "y": 549.28125,
+        "space": "host-client"
+      },
+      "acrossPage": [
+        {
+          "page": 1,
+          "errors": [
+            0
+          ],
+          "maxError": 0,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            13,
+            426.265625
+          ],
+          "iframeScroll": {
+            "x": 0,
+            "y": 480
+          }
+        }
+      ],
+      "effectiveLayout": "reflowable",
+      "flow": "paginated",
+      "hostRect": {
+        "x": 12,
+        "y": 425.265625,
+        "width": 642,
+        "height": 482,
+        "top": 425.265625,
+        "right": 654,
+        "bottom": 907.265625,
+        "left": 12
+      },
+      "lastLocation": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/8|0:0",
+        "page": 1,
+        "totalPages": 3,
+        "percentage": 0.5
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled",
+      "needle": "M0A_ANCHOR",
+      "found": true,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        13,
+        426.265625
+      ],
+      "iframeRect": {
+        "left": 13,
+        "top": 426.265625,
+        "width": 640,
+        "height": 480
+      },
+      "iframeScroll": {
+        "x": 0,
+        "y": 0
+      },
+      "contentRects": [
+        {
+          "space": "content-client",
+          "left": 8,
+          "top": 67.65625,
+          "right": 131.015625,
+          "bottom": 89.65625,
+          "width": 123.015625,
+          "height": 22
+        }
+      ],
+      "hostRects": [
+        {
+          "space": "host-client",
+          "left": 21,
+          "top": 493.921875,
+          "right": 144.015625,
+          "bottom": 515.921875,
+          "width": 123.015625,
+          "height": 22
+        }
+      ],
+      "expected": [
+        {
+          "left": 21,
+          "top": 493.921875,
+          "right": 144.015625,
+          "bottom": 515.921875
+        }
+      ],
+      "errors": [
+        0
+      ],
+      "maxError": 0,
+      "bbox": {
+        "left": 21,
+        "top": 493.921875,
+        "right": 144.015625,
+        "bottom": 515.921875
+      },
+      "anchor": {
+        "x": 82.5078125,
+        "y": 515.921875,
+        "space": "host-client"
+      },
+      "acrossPage": [],
+      "effectiveLayout": "reflowable",
+      "flow": "scrolled",
+      "hostRect": {
+        "x": 12,
+        "y": 425.265625,
+        "width": 642,
+        "height": 482,
+        "top": 425.265625,
+        "right": 654,
+        "bottom": 907.265625,
+        "left": 12
+      },
+      "lastLocation": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/1|0:0",
+        "page": 0,
+        "totalPages": 7,
+        "percentage": 0
+      }
+    },
+    {
+      "id": "fixed",
+      "needle": "M0A_FIXED_ANCHOR",
+      "found": true,
+      "matrix": [
+        0.4,
+        0,
+        0,
+        0.4,
+        173,
+        426.265625
+      ],
+      "iframeRect": {
+        "left": 173,
+        "top": 426.265625,
+        "width": 320,
+        "height": 480
+      },
+      "iframeScroll": {
+        "x": 0,
+        "y": 0
+      },
+      "contentRects": [
+        {
+          "space": "content-client",
+          "left": 80,
+          "top": 193,
+          "right": 637.53125,
+          "bottom": 253,
+          "width": 557.53125,
+          "height": 60
+        }
+      ],
+      "hostRects": [
+        {
+          "space": "host-client",
+          "left": 205,
+          "top": 503.465625,
+          "right": 428.01250000000005,
+          "bottom": 527.465625,
+          "width": 223.01250000000005,
+          "height": 24.000000000000057
+        }
+      ],
+      "expected": [
+        {
+          "left": 253,
+          "top": 619.265625,
+          "right": 810.53125,
+          "bottom": 679.265625
+        }
+      ],
+      "errors": [
+        0
+      ],
+      "maxError": 0,
+      "bbox": {
+        "left": 205,
+        "top": 503.465625,
+        "right": 428.01250000000005,
+        "bottom": 527.465625
+      },
+      "anchor": {
+        "x": 316.50625,
+        "y": 527.465625,
+        "space": "host-client"
+      },
+      "expectedScaled": [
+        {
+          "left": 205,
+          "top": 503.465625,
+          "right": 428.01250000000005,
+          "bottom": 527.465625
+        }
+      ],
+      "acrossPage": [],
+      "effectiveLayout": "pre-paginated",
+      "flow": "paginated",
+      "hostRect": {
+        "x": 12,
+        "y": 425.265625,
+        "width": 642,
+        "height": 482,
+        "top": 425.265625,
+        "right": 654,
+        "bottom": 907.265625,
+        "left": 12
+      },
+      "lastLocation": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/|0:0",
+        "page": 0,
+        "totalPages": 1,
+        "percentage": 0
+      }
+    }
+  ]
+}

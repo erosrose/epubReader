@@ -1,0 +1,101 @@
+{
+  "labels": [
+    "utf-8",
+    "utf-16le",
+    "utf-16be",
+    "gbk",
+    "gb18030",
+    "big5",
+    "shift_jis",
+    "euc-jp",
+    "euc-kr",
+    "iso-8859-1",
+    "windows-1252",
+    "cp437",
+    "cp932",
+    "eucjp",
+    "gb2312",
+    "x-sjis",
+    "ks_c_5601-1987"
+  ],
+  "vectors": {
+    "utf-8": {
+      "bytesHex": "436166c3a920e4b8ade69687",
+      "expected": "Café 中文"
+    },
+    "utf-16le": {
+      "bytesHex": "430061006600e90020002d4e8765",
+      "expected": "Café 中文"
+    },
+    "utf-16be": {
+      "bytesHex": "00430061006600e900204e2d6587",
+      "expected": "Café 中文"
+    },
+    "gbk": {
+      "bytesHex": "d6d0cec4b2e2cad4",
+      "expected": "中文测试"
+    },
+    "gb18030": {
+      "bytesHex": "d6d0cec4b2e2cad42095328236",
+      "expected": "中文测试 𠀀"
+    },
+    "big5": {
+      "bytesHex": "c163c5e9a4a4a4e5",
+      "expected": "繁體中文"
+    },
+    "shift_jis": {
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語"
+    },
+    "euc-jp": {
+      "bytesHex": "c6fccbdcb8ec",
+      "expected": "日本語"
+    },
+    "euc-kr": {
+      "bytesHex": "c7d1b1b9beee",
+      "expected": "한국어"
+    },
+    "iso-8859-1": {
+      "bytesHex": "436166e9",
+      "expected": "Café"
+    },
+    "windows-1252": {
+      "bytesHex": "436166e920802096",
+      "expected": "Café € –"
+    },
+    "cp437": {
+      "bytesHex": "63616682",
+      "expected": "café"
+    },
+    "cp932": {
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語"
+    },
+    "eucjp": {
+      "bytesHex": "c6fccbdcb8ec",
+      "expected": "日本語"
+    },
+    "gb2312": {
+      "bytesHex": "d6d0cec4b2e2cad4",
+      "expected": "中文测试"
+    },
+    "x-sjis": {
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語"
+    },
+    "ks_c_5601-1987": {
+      "bytesHex": "c7d1b1b9beee",
+      "expected": "한국어"
+    }
+  },
+  "fourByte": {
+    "bytesHex": "95328236",
+    "expected": "𠀀"
+  },
+  "iso0x80": {
+    "bytesHex": "80",
+    "expected": "€",
+    "expectedStrictIso": ""
+  },
+  "gbkFourByteSameAsGb18030": "81308130"
+}

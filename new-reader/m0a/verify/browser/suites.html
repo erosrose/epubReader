@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>M0a independent V2-V5 suites</title>
+<!--
+  Tester-owned independent suites for V2 (native render DOM digest), V3 (pagination matrix),
+  V4 (selection geometry via public transform contract + reader), V5 (highlight A/B).
+
+  Expectations are computed in-page from the browser's own layout; only the public
+  reader API (readerFactory.open) and public geometry helpers exported by dist are used.
+  The prototype's location shape is flat {index,href,cfi,page,totalPages,percentage}
+  (not RenderedLocation.start/end from interface draft v1.2); recorded as observation.
+  Prototype annotations.add(input) takes {id, ranges, color}; interface draft AnnotationInput
+  is {type, cfiRange, href, text}. Both are exercised and the deviation is recorded.
+-->
+<body>
+<div id="host" style="position:absolute;left:0;top:0"></div>
+<pre id="out"></pre>
+<script type="module">
+const api = await import('/dist/index.js');
+
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+function textNodes(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const out = [];
+  let n;
+  while ((n = walker.nextNode())) out.push(n.nodeValue);
+  return out;
+}
+function digestDoc(root) {
+  const t = textNodes(root);
+  return { count: t.length, joined: t.join(''), texts: t };
+}
+function findRange(doc, needle) {
+  const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const i = n.nodeValue.indexOf(needle);
+    if (i >= 0) {
+      const r = doc.createRange();
+      r.setStart(n, i); r.setEnd(n, i + needle.length);
+      return r;
+    }
+  }
+  return null;
+}
+
+async function openFixture(fid, opts, prefix) {
+  const base = prefix ?? '/fixtures';
+  const resp = await fetch(`${base}/${fid}.epub`);
+  if (!resp.ok) throw new Error(`fixture ${fid} HTTP ${resp.status}`);
+  const ab = await resp.arrayBuffer();
+  const host = document.getElementById('host');
+  host.innerHTML = '';
+  const reader = await api.readerFactory.open({
+    source: { type: 'arrayBuffer', data: ab },
+    container: host,
+    ...(opts ? { config: opts } : {}),
+  });
+  return { reader, host };
+}
+
+// ---------------- V2: native render digest ----------------
+async function runV2() {
+  const out = [];
+  const { reader, host } = await openFixture('enc-utf8');
+  const iframe = host.querySelector('iframe');
+  const doc = iframe?.contentDocument;
+  if (!iframe || !doc || !doc.body) {
+    out.push({ name: 'open', pass: false, detail: 'no iframe/contentDocument' });
+    await reader.dispose?.();
+    return out;
+  }
+  const before = digestDoc(doc.body);
+  out.push({ name: 'open-text-nodes', pass: before.count > 0, detail: `${before.count} nodes` });
+  out.push({ name: 'text-preserved', pass: before.joined.includes('第一段：测试文字。'),
+    detail: JSON.stringify(before.joined.slice(0, 40)) });
+
+  try {
+    await reader.setFlow?.('scrolled'); await wait(200);
+    const a = digestDoc(doc.body);
+    out.push({ name: 'flow-scrolled-digest', pass: a.count === before.count && a.joined === before.joined,
+      detail: `${before.count}->${a.count}` });
+    await reader.setFlow?.('paginated'); await wait(200);
+    const b = digestDoc(doc.body);
+    out.push({ name: 'flow-paginated-digest', pass: b.count === before.count && b.joined === before.joined,
+      detail: `${before.count}->${b.count}` });
+  } catch (e) { out.push({ name: 'flow-toggle', pass: false, detail: String(e) }); }
+
+  try {
+    await reader.themes?.select?.('dark'); await wait(200);
+    const a = digestDoc(doc.body);
+    out.push({ name: 'theme-digest', pass: a.count === before.count && a.joined === before.joined,
+      detail: `${before.count}->${a.count}` });
+  } catch (e) { out.push({ name: 'theme-select', pass: false, detail: String(e) }); }
+
+  const sandbox = iframe.getAttribute('sandbox');
+  out.push({ name: 'sandbox-allow-same-origin-only', pass: sandbox === 'allow-same-origin', detail: `sandbox=${sandbox}` });
+  await reader.dispose?.();
+  return out;
+}
+
+// ---------------- V3: pagination matrix ----------------
+async function runV3() {
+  const out = [];
+  const cases = [
+    { name: 'multi-paginated', fid: 'v3-multi', flow: 'paginated', expectMultiPage: true },
+    { name: 'multi-scrolled', fid: 'v3-multi', flow: 'scrolled', expectMultiPage: true },
+    { name: 'multi-rtl-paginated', fid: 'v3-rtl', flow: 'paginated', expectMultiPage: true, expectRtl: true },
+    { name: 'multi-rtl-scrolled', fid: 'v3-rtl', flow: 'scrolled', expectMultiPage: true, expectRtl: true },
+    { name: 'vertical-paginated', fid: 'v3-vertical', flow: 'paginated', expectMultiPage: true, expectVertical: true },
+    { name: 'vertical-scrolled', fid: 'v3-vertical', flow: 'scrolled', expectMultiPage: true, expectVertical: true },
+    { name: 'coder-rtl-ar-scrolled', fid: 'rtl-ar', prefix: '/coder-fixtures', flow: 'scrolled', expectRtl: true },
+    { name: 'reflow-paginated', fid: 'enc-utf8', flow: 'paginated' },
+    { name: 'reflow-scrolled', fid: 'enc-utf8', flow: 'scrolled' },
+  ];
+  for (const c of cases) {
+    let reader;
+    const detail = {};
+    let pass = true;
+    try {
+      const r = await openFixture(c.fid, undefined, c.prefix);
+      reader = r.reader;
+      const host = r.host;
+      const iframe = host.querySelector('iframe');
+      const doc = iframe?.contentDocument;
+      if (c.flow) await reader.setFlow?.(c.flow);
+      if (c.direction) await reader.setDirection?.(c.direction);
+      await wait(200);
+      const loc = await reader.currentLocation?.();
+      detail.locationKeys = loc ? Object.keys(loc) : null;
+      detail.locationValue = loc ? JSON.stringify(loc).slice(0, 240) : null;
+      detail.hasNestedStart = !!(loc && loc.start && typeof loc.start.cfi === 'string');
+      detail.flatShape = !!(loc && 'page' in loc && 'totalPages' in loc && !('start' in loc));
+      detail.cfi = detail.hasNestedStart ? loc.start.cfi : (loc?.cfi ?? null);
+      detail.page = loc?.page ?? null;
+      detail.totalPages = loc?.totalPages ?? null;
+      detail.percentage = loc?.percentage ?? null;
+      detail.columnWidth = doc ? getComputedStyle(doc.documentElement).columnWidth : null;
+      detail.columnCount = doc ? getComputedStyle(doc.documentElement).columnCount : null;
+      detail.writingMode = doc ? getComputedStyle(doc.documentElement).writingMode : null;
+      detail.direction = doc ? getComputedStyle(doc.documentElement).direction : null;
+      if (c.expectRtl && detail.direction !== 'rtl') pass = false;
+      if (c.expectVertical && !(detail.writingMode || '').startsWith('vertical')) pass = false;
+      detail.hasColumns = doc ? api.hasColumnsInjection(doc) : null;
+      if (doc && c.flow === 'scrolled') {
+        const de = doc.documentElement;
+        detail.scrollMetrics = { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth,
+          scrollHeight: de.scrollHeight, clientHeight: de.clientHeight,
+          scrollX: doc.defaultView?.scrollX, scrollY: doc.defaultView?.scrollY };
+      }
+      const content = reader.contents?.()[0];
+      if (c.expectMultiPage) {
+        if (!(detail.totalPages > 1)) pass = false;
+        if (c.flow === 'paginated' && detail.hasColumns !== true) pass = false;
+        if (c.flow === 'scrolled' && detail.cfi !== null) {
+          detail.scrolledCfiNote = 'cfi null in scrolled mode (prototype design)';
+        }
+      }
+      // single-page fixtures (totalPages === 1) have nothing to page-turn: not applicable
+      const singlePage = detail.totalPages === 1;
+      // page turn: step next up to 30 pages, record CFIs (paginated) or pages (scrolled)
+      const steps = [];
+      let lastCfi = detail.cfi;
+      const roundTrip = [];
+      let turns = 0;
+      let lastPage = detail.page;
+      const pageSeq = [];
+      while (turns < 30) {
+        let m = false;
+        try { m = await reader.next?.(); } catch (e) { detail.nextError = String(e); break; }
+        turns++;
+        if (!m) break;
+        const l2 = await reader.currentLocation?.();
+        const c2 = l2 ? (l2.start?.cfi ?? l2.cfi ?? null) : null;
+        const p2 = l2?.page ?? null;
+        steps.push(c2);
+        pageSeq.push(p2);
+        if (turns === 1 && doc) {
+          detail.firstTurnScrollLeft = doc.scrollingElement?.scrollLeft ?? doc.defaultView?.scrollX ?? null;
+          detail.firstTurnScrollTop = doc.scrollingElement?.scrollTop ?? doc.defaultView?.scrollY ?? null;
+        }
+        if (c2 && content?.cfiFromRange && reader.getRange) {
+          const rg = reader.getRange(c2);
+          if (rg) roundTrip.push({ cfi: c2, ok: content.cfiFromRange(rg) === c2 });
+        }
+        if (c2 !== null && c2 === lastCfi) { detail.stuckAt = c2; break; }
+        if (c2 === null && p2 === lastPage) { detail.stuckPageAt = p2; break; }
+        lastCfi = c2; lastPage = p2;
+      }
+      detail.turns = turns;
+      detail.steps = steps;
+      detail.pageSeq = pageSeq;
+      detail.roundTripCount = roundTrip.length;
+      detail.roundTripAllOk = roundTrip.length > 0 && roundTrip.every(x => x.ok);
+      detail.roundTripFailures = roundTrip.filter(x => !x.ok).slice(0, 3);
+      detail.uniqueSteps = new Set(steps.filter(x => x !== null)).size;
+      if (c.flow === 'paginated') {
+        if (!detail.cfi) pass = false;
+        if (!singlePage) {
+          if (steps.length > 1 && detail.uniqueSteps < steps.length) pass = false;
+          if (!detail.roundTripAllOk) pass = false;
+        } else {
+          detail.note = 'single page: page-turn round-trip not applicable';
+        }
+      } else {
+        // scrolled: next() should advance pages at least once on multi-page content
+        const pages = [detail.page, ...pageSeq];
+        if (c.expectMultiPage) {
+          const advanced = pages.some((p, i) => i > 0 && p > pages[i - 1]);
+          if (!advanced) pass = false;
+        }
+        // record post-turn scroll position for scrolled diagnostics (RTL bug evidence)
+        if (doc) {
+          const de = doc.documentElement;
+          detail.scrollMetricsAfter = { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth,
+            scrollHeight: de.scrollHeight, clientHeight: de.clientHeight,
+            scrollX: doc.defaultView?.scrollX, scrollY: doc.defaultView?.scrollY };
+        }
+      }
+      // prev round trip: go back one page and confirm page decreases (multi-page)
+      if (c.expectMultiPage && turns > 0 && c.flow === 'paginated') {
+        const beforeBack = (await reader.currentLocation?.())?.page;
+        const b = await reader.prev?.();
+        const afterBack = (await reader.currentLocation?.())?.page;
+        detail.prevBack = { moved: b, before: beforeBack, after: afterBack };
+        if (b === false || !(afterBack < beforeBack)) pass = false;
+      }
+    } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+    out.push({ name: c.name, pass, detail: JSON.stringify(detail) });
+    try { await reader?.dispose?.(); } catch {}
+  }
+  return out;
+}
+
+// ---------------- V3b: fixed-layout path (pre-paginated; no columns) ----------------
+async function runV3Fixed() {
+  const out = [];
+  let reader;
+  const detail = {};
+  let pass = true;
+  try {
+    const r = await openFixture('fixed', undefined, '/coder-fixtures');
+    reader = r.reader;
+    const host = r.host;
+    const iframe = host.querySelector('iframe');
+    const doc = iframe?.contentDocument;
+    await wait(200);
+    const loc = await reader.currentLocation?.();
+    detail.location = loc;
+    detail.hasColumns = doc ? api.hasColumnsInjection(doc) : null;
+    detail.direction = doc ? getComputedStyle(doc.documentElement).direction : null;
+    detail.fixed = reader.fixed?.() ?? null;
+    detail.iframeTransform = iframe ? getComputedStyle(iframe).transform : null;
+    if (detail.hasColumns !== false) pass = false;
+    if (loc?.totalPages !== 1) pass = false;
+    const n = await reader.next?.();
+    detail.nextReturns = n;
+    if (n !== false) pass = false;
+  } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+  out.push({ name: 'fixed-no-columns', pass, detail: JSON.stringify(detail) });
+  try { await reader?.dispose?.(); } catch {}
+  return out;
+}
+
+// ---------------- V4: selection geometry via public transform + reader ----------------
+async function runV4() {
+  const out = [];
+  const { reader, host } = await openFixture('enc-utf8');
+  const iframe = host.querySelector('iframe');
+  const doc = iframe?.contentDocument;
+  if (!iframe || !doc || !doc.body) {
+    out.push({ name: 'reader-iframe', pass: false, detail: 'no iframe' });
+    await reader.dispose?.();
+    return out;
+  }
+  const range = findRange(doc, '第一段：测试文字。');
+  const contentRect = range?.getClientRects?.()[0];
+  if (!contentRect) {
+    out.push({ name: 'find-range', pass: false, detail: 'needle not found' });
+    await reader.dispose?.();
+    return out;
+  }
+  // public transform contract: transformForIframe(iframe) -> contentRects -> toHostRects
+  const transform = api.transformForIframe(iframe, window);
+  const hostRect = api.toHostRects(
+    [{ left: contentRect.left, top: contentRect.top, width: contentRect.width, height: contentRect.height }],
+    transform)[0];
+  // Independent truth for an UNTRANSFORMED, border-0 iframe: host-client rect of the
+  // text is iframe.getBoundingClientRect() + contentRect (no scaling assumption involved).
+  const ifr = iframe.getBoundingClientRect();
+  const cs = getComputedStyle(iframe);
+  const border = parseFloat(cs.borderLeftWidth) || 0;
+  const truth = { left: ifr.left + border + contentRect.left, top: ifr.top + border + contentRect.top,
+                  right: ifr.left + border + contentRect.right, bottom: ifr.top + border + contentRect.bottom };
+  const err = Math.max(Math.abs(hostRect.left - truth.left), Math.abs(hostRect.top - truth.top),
+                       Math.abs(hostRect.right - truth.right), Math.abs(hostRect.bottom - truth.bottom));
+  out.push({ name: 'reader-transform-vs-truth', pass: err <= 1,
+    detail: `err=${err.toFixed(2)}px matrix=${JSON.stringify(transform.matrix)} border=${border} host=${JSON.stringify(hostRect)} truth=${JSON.stringify(truth)}` });
+
+  // inverse round-trip: host point -> content point -> host point
+  const meta = { sectionIndex: 'spine-0', href: doc.documentElement?.baseURI ?? '' };
+  const inv = api.hostPointToContentPoint(iframe, transform, hostRect.left + 2, hostRect.top + 2, meta);
+  const back = api.contentPointToHostPoint(transform, inv);
+  const rtErr = back ? Math.max(Math.abs(back.x - (hostRect.left + 2)), Math.abs(back.y - (hostRect.top + 2))) : Infinity;
+  out.push({ name: 'transform-inverse-roundtrip', pass: rtErr <= 0.01, detail: `err=${rtErr}` });
+
+  // setDirection('rtl') contract: prototype stores _direction and emits layoutChanged only.
+  let dirAfter = null;
+  try {
+    await reader.setDirection?.('rtl');
+    await wait(100);
+    dirAfter = getComputedStyle(doc.documentElement).direction;
+  } catch (e) { /* recorded via dirAfter */ }
+  out.push({ name: 'setDirection-applies-rtl', pass: dirAfter === 'rtl',
+    detail: `computed direction after setDirection('rtl')=${dirAfter}` });
+  // setDirection back to ltr should restore the document direction (round-trip, if supported)
+  let dirRestored = null;
+  try {
+    await reader.setDirection?.('ltr');
+    await wait(100);
+    dirRestored = getComputedStyle(doc.documentElement).direction;
+  } catch (e) { /* recorded via dirRestored */ }
+  out.push({ name: 'setDirection-restores-ltr', pass: dirRestored === 'ltr',
+    detail: `computed direction after setDirection('ltr')=${dirRestored}` });
+
+  // RTL paginated direction: on an RTL chapter, next() must move the visual column axis left
+  // (negative scrollX) and reach the last page; prev() must come back. Recorded only if the
+  // RTL paginated case runs on the coder fixture rtl-ar (not covered here: see suite v3 multi-rtl).
+  // reader exposes a selection context; interface draft v1.2 expects registerAction.
+  const selKeys = reader.selection ? Object.keys(reader.selection) : [];
+  out.push({ name: 'selection-context-exists', pass: !!reader.selection, detail: `keys=${selKeys.join(',')}` });
+  const selFns = ['registerAction', 'unregisterAction', 'listActions'].map(k => `${k}=${typeof reader.selection?.[k]}`);
+  out.push({ name: 'selection-registerAction-contract', pass: typeof reader.selection?.registerAction === 'function',
+    detail: `hasRegisterAction=${typeof reader.selection?.registerAction} ${selFns.join(' ')}` });
+  await reader.dispose?.();
+  return out;
+}
+
+// ---------------- V5: highlight A/B ----------------
+async function runV5() {
+  const out = [];
+  const { reader, host } = await openFixture('enc-utf8');
+  const iframe = host.querySelector('iframe');
+  const doc = iframe?.contentDocument;
+  if (!iframe || !doc || !doc.body) {
+    out.push({ name: 'reader-iframe', pass: false, detail: 'no iframe' });
+    await reader.dispose?.();
+    return out;
+  }
+  const before = digestDoc(doc.body);
+  const rangeA = findRange(doc, '第一段');
+  const rangeB = findRange(doc, '测试文字');
+  if (!rangeA || !rangeB) { out.push({ name: 'ranges', pass: false, detail: 'needle not found' }); await reader.dispose?.(); return out; }
+  const content = reader.contents?.()[0];
+  const cfiA = content?.cfiFromRange?.(rangeA);
+  const cfiB = content?.cfiFromRange?.(rangeB);
+  out.push({ name: 'cfi-from-range', pass: typeof cfiA === 'string' && typeof cfiB === 'string' && cfiA !== cfiB,
+    detail: `A=${cfiA} B=${cfiB}` });
+
+  // (1) interface-draft AnnotationInput shape: must be accepted, register a CSS highlight
+  // anchored to the CFI, keep DOM text unchanged, and be removable again.
+  let ifaceErr = null;
+  let ifaceAnn = null;
+  try {
+    ifaceAnn = await reader.annotations?.add?.({ type: 'highlight', cfiRange: cfiA, href: 'chapter1.xhtml', text: '第一段', color: '#ff0' });
+  } catch (e) { ifaceErr = String(e?.message ?? e); }
+  await wait(100);
+  const ifaceId = ifaceAnn?.id ?? null;
+  const ifaceListed = ifaceId ? (reader.annotations?.list?.() ?? []).some(a => a.id === ifaceId) : false;
+  const ifaceReg = ifaceId ? (doc.defaultView?.CSS?.highlights?.has?.(`m0a-${ifaceId}`) ?? null) : null;
+  const ifaceDigest = digestDoc(doc.body);
+  out.push({ name: 'annotations-add-interface-draft-shape', pass: ifaceErr === null && typeof ifaceId === 'string' && ifaceListed,
+    detail: ifaceErr === null
+      ? `accepted id=${ifaceId} listed=${ifaceListed} ranges=${ifaceAnn?.ranges?.length ?? 0} type=${ifaceAnn?.type ?? null} cfiRange=${ifaceAnn?.cfiRange ?? null} domTextUnchanged=${ifaceDigest.count === before.count && ifaceDigest.joined === before.joined}`
+      : `throws: ${ifaceErr}` });
+  out.push({ name: 'annotations-interface-shape-registry', pass: ifaceReg === true,
+    detail: `hasM0a-${ifaceId}=${ifaceReg}` });
+  // remove the interface-shape annotation so the prototype-shape assertions below start clean
+  if (ifaceId) {
+    try {
+      await reader.annotations.remove(ifaceId);
+      await wait(100);
+    } catch { /* surfaced by later checks */ }
+  }
+  const afterIfaceRemove = digestDoc(doc.body);
+  const ifaceGone = ifaceId ? !(reader.annotations?.list?.() ?? []).some(a => a.id === ifaceId) &&
+    (doc.defaultView?.CSS?.highlights?.has?.(`m0a-${ifaceId}`) === false) : false;
+  out.push({ name: 'annotations-interface-shape-remove', pass: ifaceGone && afterIfaceRemove.count === before.count,
+    detail: `removed=${ifaceGone} nodes=${afterIfaceRemove.count}` });
+
+  // (2) prototype shape: {id, ranges:[Range], color}
+  const ids = [];
+  let renderer = null;
+  try {
+    const a = await reader.annotations?.add?.({ id: 'hl-a', ranges: [rangeA], color: '#ff0' });
+    ids.push(a?.id);
+    const b = await reader.annotations?.add?.({ id: 'hl-b', ranges: [rangeB], color: '#0ff' });
+    ids.push(b?.id);
+    renderer = reader.annotations?.renderer ?? null;
+  } catch (e) { out.push({ name: 'add-annotations-prototype-shape', pass: false, detail: String(e?.stack ?? e) }); }
+  await wait(150);
+  const afterAdd = digestDoc(doc.body);
+  const registryA = doc.defaultView?.CSS?.highlights?.has?.('m0a-hl-a') ?? null;
+  const registryB = doc.defaultView?.CSS?.highlights?.has?.('m0a-hl-b') ?? null;
+  const styleEls = doc.querySelectorAll('style[data-m0a-highlight]').length;
+  out.push({ name: 'add-annotations-prototype-shape', pass: ids.length === 2, detail: `ids=${ids.join(',')} renderer=${renderer}` });
+  out.push({ name: 'css-highlight-registry', pass: registryA === true && registryB === true && styleEls === 2,
+    detail: `hasA=${registryA} hasB=${registryB} styleEls=${styleEls}` });
+  out.push({ name: 'dom-text-unchanged-after-add', pass: ids.length === 2 && afterAdd.count === before.count && afterAdd.joined === before.joined,
+    detail: `ids=${ids.length} textNodes ${before.count}->${afterAdd.count} joinedEqual=${afterAdd.joined === before.joined}` });
+  if (ids.length === 2) {
+    try {
+      await reader.annotations.remove(ids[0]);
+      await wait(100);
+      const list = reader.annotations.list?.() ?? [];
+      const afterRemove = digestDoc(doc.body);
+      const regA2 = doc.defaultView?.CSS?.highlights?.has?.('m0a-hl-a');
+      const regB2 = doc.defaultView?.CSS?.highlights?.has?.('m0a-hl-b');
+      out.push({ name: 'remove-one-keeps-other', pass: list.length === 1 && list[0].id === 'hl-b' && regA2 === false && regB2 === true && afterRemove.count === before.count,
+        detail: `remaining=${list.map(x => x.id).join(',')} hasA=${regA2} hasB=${regB2} nodes=${afterRemove.count}` });
+    } catch (e) { out.push({ name: 'remove-one-keeps-other', pass: false, detail: String(e) }); }
+    // hit test: point inside rangeB rect in content-client space
+    try {
+      const rb = rangeB.getClientRects()[0];
+      const hitIn = reader.annotations.hitTest({ x: rb.left + rb.width / 2, y: rb.top + rb.height / 2 });
+      const hitOut = reader.annotations.hitTest({ x: rb.left - 200, y: rb.top - 200 });
+      out.push({ name: 'hit-test', pass: hitIn?.id === 'hl-b' && hitOut === null,
+        detail: `inside=${hitIn?.id ?? null} outside=${hitOut?.id ?? null}` });
+    } catch (e) { out.push({ name: 'hit-test', pass: false, detail: String(e) }); }
+  }
+  await reader.dispose?.();
+  return out;
+}
+
+window.__runSuite = async (suite) => {
+  try {
+    if (suite === 'v2') return await runV2();
+    if (suite === 'v3') return await runV3();
+    if (suite === 'v3fixed') return await runV3Fixed();
+    if (suite === 'v4') return await runV4();
+    if (suite === 'v5') return await runV5();
+    return [];
+  } catch (e) {
+    return [{ name: 'suite-exception', pass: false, detail: String(e?.stack ?? e) }];
+  }
+};
+window.__suiteReady = true;
+</script>
+</body>

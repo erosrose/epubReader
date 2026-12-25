@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>M0a independent browser checks</title>
+<!--
+  Tester-owned self-contained probe page. No Coder imports.
+  Opened via same-origin http server by run-browser.mjs.
+  window.__m0aChecks:
+    - probeTextDecoder(): per-label TextDecoder support + independent decodes
+    - probeHighlight(): CSS.highlights / Highlight / HighlightRegistry support
+    - geometryScenario(params): builds host-scroller > scaled wrapper > bordered iframe(srcdoc),
+      waits for load event (never touches contentDocument before load), returns:
+        * content rects (content-client)
+        * independent expected host-client rects, computed two ways:
+            A) probe formula: iframe.getBoundingClientRect() + border + contentRect*scale
+            B) laid-out content-box measurement: offsetLeft/offsetTop of the iframe's content
+               area obtained via getComputedStyle padding/border of the iframe
+        * browser-truth rects: compare against a non-IFRAME mirror element placed identically
+          (an absolutely positioned div with the same text, font and left/top), so the
+          expectation does not depend on any assumption about border*scale layout.
+-->
+<style>body{margin:0;font-family:system-ui}</style>
+<body>
+<pre id="out"></pre>
+<script>
+const LABELS = ['utf-8', 'utf-16le', 'utf-16be', 'gbk', 'gb18030', 'big5', 'shift_jis', 'euc-jp', 'euc-kr',
+                'iso-8859-1', 'windows-1252', 'windows-1251', 'x-unknown-enc'];
+const SAMPLES = {
+  'euc-jp': [0xbd, 0xf1, 0xcc, 0xbe],
+  'shift_jis': [0x8f, 0x91, 0x96, 0xbc],
+  'gb18030': [0x94, 0x32, 0xbe, 0x34],
+  'gbk': [0xca, 0xe9, 0xc3, 0xfb],
+  'big5': [0xae, 0xd1, 0xa6, 0x57],
+  'utf-8': [0xe4, 0xb8, 0xad],
+  'iso-8859-1': [0x80, 0x9f],
+  'windows-1252': [0x80, 0x9f],
+  'windows-1251': [0xc0, 0xe0],
+  'utf-16le': [0x41, 0x00],
+  'utf-16be': [0x00, 0x41],
+  'euc-kr': [0xc1, 0xa6, 0xb8, 0xf1],
+};
+
+function probeTextDecoder() {
+  const rows = [];
+  for (const label of LABELS) {
+    let supported = false, sample = null, throws = null;
+    try {
+      const d = new TextDecoder(label, { fatal: true });
+      supported = true;
+      try { sample = d.decode(new Uint8Array(SAMPLES[label] ?? [0x41])); }
+      catch (e) { throws = String(e); }
+    } catch (e) { throws = String(e); }
+    rows.push({ label, supported, fatal: true, sample, throws });
+  }
+  return rows;
+}
+
+function probeHighlight() {
+  return {
+    cssHighlights: typeof CSS !== 'undefined' && !!CSS.highlights,
+    highlightCtor: typeof Highlight === 'function',
+    highlightRegistry: typeof HighlightRegistry === 'function',
+  };
+}
+
+function waitIframeLoad(iframe, doc) {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    iframe.addEventListener('load', finish, { once: true });
+    setTimeout(() => { if (!done) { done = true; reject(new Error('iframe load timeout')); } }, 5000);
+  });
+}
+
+/**
+ * params: {hostScroll, iframeScroll, border, scale, hostW?, hostH?}
+ * The iframe is loaded with srcdoc; we await its load event first, then measure.
+ */
+async function geometryScenario(params) {
+  const { hostScroll = 0, iframeScroll = 0, border = 0, scale = 1 } = params;
+  const host = document.createElement('div');
+  host.style.cssText =
+    'position:absolute;left:0;top:0;width:320px;height:240px;overflow:auto;background:#f2f2f2;border:0;box-sizing:border-box';
+  const spacer = document.createElement('div');
+  spacer.style.height = '600px';
+  host.appendChild(spacer);
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `position:absolute;left:40px;top:80px;transform:scale(${scale});transform-origin:0 0`;
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = `display:block;width:200px;height:120px;box-sizing:border-box;border:${border}px solid #000;background:#fff`;
+  // mirror element (not an iframe): replicates the iframe's box, border, transform and
+  // inner scroll; its range rects are browser-truth host-client geometry (independent of
+  // any border*scale assumption).
+  const mDoc = '<div style="height:200px"></div><p id="t" style="margin:0 0 0 20px">Hello selection geometry world</p><div style="height:200px"></div>';
+  const mirror = document.createElement('div');
+  mirror.style.cssText = `position:absolute;left:40px;top:80px;transform:scale(${scale});transform-origin:0 0;` +
+    `width:200px;height:120px;box-sizing:border-box;border:${border}px solid #000;overflow:hidden;` +
+    `font:16px/24px serif;margin:0;background:#fff;pointer-events:none;visibility:hidden`;
+  const mInner = document.createElement('div');
+  mInner.style.cssText = `transform:translate(0px,${-iframeScroll}px);`;
+  mInner.innerHTML = mDoc;
+  mirror.appendChild(mInner);
+  wrap.appendChild(iframe);
+  host.appendChild(wrap);
+  host.appendChild(mirror);
+  document.body.appendChild(host);
+
+  const srcDoc = '<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;font:16px/24px serif}</style>' +
+    '<body>' + mDoc + '</body>';
+  const loadPromise = waitIframeLoad(iframe, null);
+  iframe.srcdoc = srcDoc;
+  await loadPromise;
+  const doc = iframe.contentDocument;
+  if (!doc) { host.remove(); throw new Error('iframe contentDocument null after load'); }
+  const win = iframe.contentWindow;
+  win.scrollTo(0, iframeScroll);
+  host.scrollTop = hostScroll;
+  const p = doc.getElementById('t');
+  const range = doc.createRange();
+  range.setStart(p.firstChild, 0); range.setEnd(p.firstChild, 17);
+  const contentRects = Array.from(range.getClientRects())
+    .filter(r => r.width > 0 || r.height > 0)
+    .map(r => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }));
+  const ifr = iframe.getBoundingClientRect();
+  const cs = getComputedStyle(iframe);
+  const bl = iframe.clientLeft, bt = iframe.clientTop;
+  const padL = parseFloat(cs.paddingLeft) || 0, padT = parseFloat(cs.paddingTop) || 0;
+  // expected A: probe formula (assumes unscaled border)
+  const expectedA = contentRects.map(r => ({
+    left: ifr.left + border + r.left * scale, top: ifr.top + border + r.top * scale,
+    right: ifr.left + border + r.right * scale, bottom: ifr.top + border + r.bottom * scale,
+  }));
+  // expected B: measured content-box origin in host-client coords (clientLeft+padding)*scale
+  // note: iframe.getBoundingClientRect() is the border box; content origin = its origin + (clientLeft+padding)*scale
+  const expectedB = contentRects.map(r => ({
+    left: ifr.left + (bl + padL) * scale + r.left * scale, top: ifr.top + (bt + padT) * scale + r.top * scale,
+    right: ifr.left + (bl + padL) * scale + r.right * scale, bottom: ifr.top + (bt + padT) * scale + r.bottom * scale,
+  }));
+  // browser truth: range rect for the same text inside the mirror (browser lays it out)
+  const mP = mirror.querySelector('#t');
+  const mRange = document.createRange();
+  mRange.setStart(mP.firstChild, 0); mRange.setEnd(mP.firstChild, 17);
+  const mR = mRange.getClientRects()[0];
+  const truth = { left: mR.left, top: mR.top, right: mR.right, bottom: mR.bottom, width: mR.width, height: mR.height };
+
+  const result = {
+    params: { hostScroll, iframeScroll, border, scale },
+    iframeRect: { left: ifr.left, top: ifr.top, right: ifr.right, bottom: ifr.bottom, width: ifr.width, height: ifr.height },
+    iframeStyle: { clientLeft: bl, clientTop: bt, paddingLeft: padL, paddingTop: padT,
+                   borderLeftWidth: cs.borderLeftWidth, borderTopWidth: cs.borderTopWidth },
+    hostScrollTopActual: host.scrollTop, iframeScrollTopActual: win.scrollY,
+    contentRects, expectedA, expectedB, truthMirrorRect: truth,
+  };
+  host.remove();
+  return result;
+}
+
+/** Selection inside a mirror-free iframe is also probed via getSelection() for cross-check. */
+async function probeSelection() {
+  const s = await geometryScenario({ hostScroll: 120, iframeScroll: 200, border: 4, scale: 0.85 });
+  return s;
+}
+
+window.__m0aChecks = { probeTextDecoder, probeHighlight, geometryScenario, probeSelection };
+</script>

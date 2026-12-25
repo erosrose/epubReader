@@ -1,0 +1,3 @@
+@charset "euc-jp";
+/* 日本語のテスト：文字コード */
+body { font-family: "日本語のテスト：文字コード"; color: #333; }

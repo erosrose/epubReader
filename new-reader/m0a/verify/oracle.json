@@ -1,0 +1,2041 @@
+{
+  "schema": "m0a-independent-oracle/v1",
+  "generator": "verify/gen_fixtures.py",
+  "generatorSha256": "ce0df3e8e71515150e9f12dbd62d62be8d81c428c7f056c0041cf73288ca42d7",
+  "fixtures": {
+    "enc-utf8": {
+      "file": "fixtures/enc-utf8.epub",
+      "sha256": "4687ad229dcdedad9b09fb5cd95c9e0c2584d37d250f347b6a0b0335d53cf976",
+      "size": 2265,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名 Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"UTF-8\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-utf8-bom": {
+      "file": "fixtures/enc-utf8-bom.epub",
+      "sha256": "18aecaea7daaee084dee34994fa1f8b9361831f722912c04f2fb5d4af978eba4",
+      "size": 2280,
+      "category": "valid",
+      "note": "UTF-8 BOM + decl UTF-8; source must be bom",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名 Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"UTF-8\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-utf16le-bom": {
+      "file": "fixtures/enc-utf16le-bom.epub",
+      "sha256": "5ef02e67a764a97f8e738da42c69decb9e1e4f39701b5d9a7c8d6fe00236bf12",
+      "size": 3756,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名 Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"UTF-16\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-16"
+                ],
+                "codecIn": [
+                  "utf-16le",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "UTF-16"
+                ],
+                "codecIn": [
+                  "utf-16le",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "UTF-16"
+                ],
+                "codecIn": [
+                  "utf-16le",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-utf16be-bom": {
+      "file": "fixtures/enc-utf16be-bom.epub",
+      "sha256": "e2c51e8d323a76f992cfa15fc83d7c0e1fbabe717bda29d68cf27c5710e721c8",
+      "size": 3756,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名 Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"UTF-16\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-16"
+                ],
+                "codecIn": [
+                  "utf-16be",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "UTF-16"
+                ],
+                "codecIn": [
+                  "utf-16be",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "UTF-16"
+                ],
+                "codecIn": [
+                  "utf-16be",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-gbk": {
+      "file": "fixtures/enc-gbk.epub",
+      "sha256": "843b3011a91eb9f299d57c6b9dd40d9c9733537c0f884a2b39a1aabe273a358a",
+      "size": 2224,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"gbk\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "gb18030",
+                  "gbk"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "gb18030",
+                  "gbk"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "gb18030",
+                  "gbk"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": "WHATWG label gbk decodes via gb18030; codec may be normalised to gb18030 or kept gbk"
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-gb18030": {
+      "file": "fixtures/enc-gb18030.epub",
+      "sha256": "8b282bb0f64529223b39dcad0379e2cf99a1333b6b8c93e349c4edf0607acf4c",
+      "size": 2250,
+      "category": "valid",
+      "note": "4-byte GB18030: U+1D11E 94 32 be 34, U+10FFFF e3 32 9a 35, U+0081 81 30 81 31",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "书名𝄞边界􏿿结束"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"gb18030\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "gb18030"
+                ],
+                "codecIn": [
+                  "gb18030"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "gb18030"
+                ],
+                "codecIn": [
+                  "gb18030"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "gb18030"
+                ],
+                "codecIn": [
+                  "gb18030"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-big5": {
+      "file": "fixtures/enc-big5.epub",
+      "sha256": "e8aa6e97fa586fe4b61fd58ba54711c2dc49f76d02c3725cb32501540d39df57",
+      "size": 2231,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "測試書名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：測試文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "細明體"
+                ],
+                "notContains": [
+                  "@charset \"big5\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "big5"
+                ],
+                "codecIn": [
+                  "big5"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "big5"
+                ],
+                "codecIn": [
+                  "big5"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "big5"
+                ],
+                "codecIn": [
+                  "big5"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-shift-jis": {
+      "file": "fixtures/enc-shift-jis.epub",
+      "sha256": "ce82ad6d687205f77136f6024f98393ef7cd499ca586844ddf9f9c61e17fc077",
+      "size": 2262,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "書名テスト",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：テスト文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "明朝"
+                ],
+                "notContains": [
+                  "@charset \"shift_jis\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "shift_jis"
+                ],
+                "codecIn": [
+                  "shift_jis",
+                  "sjis",
+                  "windows-31j"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "shift_jis"
+                ],
+                "codecIn": [
+                  "shift_jis",
+                  "sjis",
+                  "windows-31j"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "shift_jis"
+                ],
+                "codecIn": [
+                  "shift_jis",
+                  "sjis",
+                  "windows-31j"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-euc-jp": {
+      "file": "fixtures/enc-euc-jp.epub",
+      "sha256": "74b2fc1a68528848116084db3b54b3e554952e988a9f3b1749b1ee4dec1cbe9f",
+      "size": 2247,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "書名テスト",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：テスト文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "明朝"
+                ],
+                "notContains": [
+                  "@charset \"euc-jp\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "euc-jp"
+                ],
+                "codecIn": [
+                  "euc-jp"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "euc-jp"
+                ],
+                "codecIn": [
+                  "euc-jp"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "euc-jp"
+                ],
+                "codecIn": [
+                  "euc-jp"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-euc-kr": {
+      "file": "fixtures/enc-euc-kr.epub",
+      "sha256": "71288dae9c41dce796d24c80d0d0c077af0ddb1db39149229deed7cfa39946d8",
+      "size": 2224,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "제목",
+            "tocExact": [
+              "제1장"
+            ],
+            "chapterTextContains": [
+              "제1장 본문입니다."
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "바탕"
+                ],
+                "notContains": [
+                  "@charset \"euc-kr\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "euc-kr"
+                ],
+                "codecIn": [
+                  "euc-kr"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "euc-kr"
+                ],
+                "codecIn": [
+                  "euc-kr"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "euc-kr"
+                ],
+                "codecIn": [
+                  "euc-kr"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-iso-8859-1": {
+      "file": "fixtures/enc-iso-8859-1.epub",
+      "sha256": "e1a82a87c56633f93348512310fd40b4809aa1a1b51c8cf46b769ecb94c91fd5",
+      "size": 2249,
+      "category": "valid",
+      "note": "0xE9 only: same output under strict ISO and WHATWG windows-1252",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "Café",
+            "tocExact": [
+              "Chapitre 1"
+            ],
+            "chapterTextContains": [
+              "Café crème"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "Café"
+                ],
+                "notContains": [
+                  "@charset \"iso-8859-1\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "iso-8859-1"
+                ],
+                "codecIn": [
+                  "iso-8859-1",
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "iso-8859-1"
+                ],
+                "codecIn": [
+                  "iso-8859-1",
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "iso-8859-1"
+                ],
+                "codecIn": [
+                  "iso-8859-1",
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-iso-c1": {
+      "file": "fixtures/enc-iso-c1.epub",
+      "sha256": "3eebfb2fd6f01ba82e0c814fa45a3725b751a440b02671b22222f7823c919e31",
+      "size": 2276,
+      "category": "boundary",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "Café",
+            "tocExact": [
+              "Chapitre 1"
+            ],
+            "chapterTextVariantByCodec": {
+              "windows-1252": "Café €‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ",
+              "iso-8859-1": "Café "
+            },
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "iso-8859-1"
+                ],
+                "codecIn": [
+                  "iso-8859-1",
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": "declared iso-8859-1; if codec is windows-1252 expect WHATWG mapping; if codec is strict iso-8859-1 expect C1 pass-through; no U+FFFD either way"
+        }
+      ],
+      "zipNames": []
+    },
+    "enc-windows-1252": {
+      "file": "fixtures/enc-windows-1252.epub",
+      "sha256": "ed852f15b72e68e0e72952f95d2564c6e1a6d0bd940ba9801cb03070eca0edbc",
+      "size": 2263,
+      "category": "valid",
+      "note": "",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "Café €",
+            "tocExact": [
+              "Chapitre 1"
+            ],
+            "chapterTextContains": [
+              "Café € ™"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "Café"
+                ],
+                "notContains": [
+                  "@charset \"windows-1252\""
+                ]
+              }
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "windows-1252"
+                ],
+                "codecIn": [
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "META-INF/container.xml": {
+                "declaredIn": [
+                  "windows-1252"
+                ],
+                "codecIn": [
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/toc.ncx": {
+                "declaredIn": [
+                  "windows-1252"
+                ],
+                "codecIn": [
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": ""
+        }
+      ],
+      "zipNames": []
+    },
+    "html-meta-charset": {
+      "file": "fixtures/html-meta-charset.epub",
+      "sha256": "da3d8b7908e7c93e930e6335f6c76b9ee41664d5e0e9dfa9acc17bdea54d628b",
+      "size": 2192,
+      "category": "valid",
+      "note": "true HTML decoded by meta-charset",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/chapter1.html": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "gb18030"
+                ],
+                "sourceIn": [
+                  "meta-charset"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "html-meta-http-equiv": {
+      "file": "fixtures/html-meta-http-equiv.epub",
+      "sha256": "fb8235a214c2db3171bdd2a15e181d53dfa0f6398867202e4763e491603257c7",
+      "size": 2241,
+      "category": "valid",
+      "note": "true HTML decoded by meta-http-equiv",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "測試書名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：測試文字。"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "xml-decl"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              },
+              "OEBPS/chapter1.html": {
+                "declaredIn": [
+                  "big5"
+                ],
+                "codecIn": [
+                  "big5"
+                ],
+                "sourceIn": [
+                  "meta-http-equiv"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "conflict-bom-utf8-decl-gbk": {
+      "file": "fixtures/conflict-bom-utf8-decl-gbk.epub",
+      "sha256": "b2b68910b1ae901d181742de53266b768e4e1354271a7c50623e831ab4695039",
+      "size": 2270,
+      "category": "boundary",
+      "note": "BOM prevails over conflicting XML declaration; warning required",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名 Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "conflict-bom-utf16le-decl-gbk": {
+      "file": "fixtures/conflict-bom-utf16le-decl-gbk.epub",
+      "sha256": "13fd505800d437544be45a986fb6c1083a9b21ebce2a0e4776de685c42191e16",
+      "size": 3726,
+      "category": "boundary",
+      "note": "BOM prevails over conflicting XML declaration; warning required",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名 Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "utf-16le",
+                  "utf-16"
+                ],
+                "sourceIn": [
+                  "bom"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "nodecl-utf8": {
+      "file": "fixtures/nodecl-utf8.epub",
+      "sha256": "8b55401780684878e3d79f59058eecd41a85432a2c1e4adff0deebe971b19211",
+      "size": 2091,
+      "category": "boundary",
+      "note": "no BOM no decl -> default utf-8, source default",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  null
+                ],
+                "codecIn": [
+                  "utf-8"
+                ],
+                "sourceIn": [
+                  "default"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "nodecl-gbk": {
+      "file": "fixtures/nodecl-gbk.epub",
+      "sha256": "b2b5c444b69e79c05b1bc49fb6281e520d0e189810dcba9eff252d7dfcd28bb2",
+      "size": 2076,
+      "category": "boundary",
+      "note": "GBK bytes without BOM/decl: default utf-8 must fail strictly; defaultEncoding gbk succeeds",
+      "runs": [
+        {
+          "name": "default-strict",
+          "options": {},
+          "expect": {
+            "outcome": "error",
+            "errorCodeIn": [
+              "DECODE_FAILED",
+              "OPEN_FAILED",
+              "UNSUPPORTED_ENCODING"
+            ],
+            "encodingsOptional": {
+              "OEBPS/content.opf": {
+                "replacementCount": 0,
+                "warningsMin": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "defaultEncoding-gbk",
+          "options": {
+            "defaultEncoding": "gbk"
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  null
+                ],
+                "codecIn": [
+                  "gb18030",
+                  "gbk"
+                ],
+                "sourceIn": [
+                  "default"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "utf32le-bom": {
+      "file": "fixtures/utf32le-bom.epub",
+      "sha256": "008f50989b1f27fb4bb7ee4bccce2e0b812e8c255af374a4c6f8b98c6cc0e982",
+      "size": 1793,
+      "category": "failure",
+      "note": "UTF-32 BOM (FF FE 00 00 / 00 00 FE FF) must NOT be decoded as UTF-16",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "either",
+            "errorCodeIn": [
+              "UNSUPPORTED_ENCODING",
+              "DECODE_FAILED",
+              "OPEN_FAILED",
+              "MISSING_OPF"
+            ],
+            "successRequiresWarning": true,
+            "forbiddenCodecs": [
+              "utf-16le",
+              "utf-16be",
+              "utf-16"
+            ],
+            "encodingsOptional": {
+              "META-INF/container.xml": {
+                "warningsMin": 1,
+                "codecNotIn": [
+                  "utf-16le",
+                  "utf-16be",
+                  "utf-16"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "utf32be-bom": {
+      "file": "fixtures/utf32be-bom.epub",
+      "sha256": "c0121982c65c8282448cbd0e74f829ae678bca87110451396a7107c956318baf",
+      "size": 1793,
+      "category": "failure",
+      "note": "UTF-32 BOM (FF FE 00 00 / 00 00 FE FF) must NOT be decoded as UTF-16",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "either",
+            "errorCodeIn": [
+              "UNSUPPORTED_ENCODING",
+              "DECODE_FAILED",
+              "OPEN_FAILED",
+              "MISSING_OPF"
+            ],
+            "successRequiresWarning": true,
+            "forbiddenCodecs": [
+              "utf-16le",
+              "utf-16be",
+              "utf-16"
+            ],
+            "encodingsOptional": {
+              "META-INF/container.xml": {
+                "warningsMin": 1,
+                "codecNotIn": [
+                  "utf-16le",
+                  "utf-16be",
+                  "utf-16"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "invalid-gbk": {
+      "file": "fixtures/invalid-gbk.epub",
+      "sha256": "f8b4e8e1f2cf37f83dd63ebb8bae620e27766ea01522c2efdef077d4e882b338",
+      "size": 2225,
+      "category": "failure",
+      "note": "invalid byte sequence ff in chapter (chapter)",
+      "runs": [
+        {
+          "name": "strict",
+          "options": {},
+          "expect": {
+            "outcome": "error",
+            "errorCodeIn": [
+              "DECODE_FAILED",
+              "OPEN_FAILED",
+              "MISSING_SECTION"
+            ],
+            "encodingsOptional": {
+              "OEBPS/chapter1.xhtml": {
+                "replacementCount": 0,
+                "warningsMin": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "lenient",
+          "options": {
+            "lenientDecoding": true
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "�"
+            ],
+            "noFFFD": false,
+            "encodingsOptional": {
+              "OEBPS/chapter1.xhtml": {
+                "replacementCountMin": 1,
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "invalid-utf8": {
+      "file": "fixtures/invalid-utf8.epub",
+      "sha256": "b39920bb6e9c1cc0020a29911e0e5413b16dc8910a5137f7b683433a72aa2654",
+      "size": 2248,
+      "category": "failure",
+      "note": "invalid byte sequence e9 in chapter (chapter)",
+      "runs": [
+        {
+          "name": "strict",
+          "options": {},
+          "expect": {
+            "outcome": "error",
+            "errorCodeIn": [
+              "DECODE_FAILED",
+              "OPEN_FAILED",
+              "MISSING_SECTION"
+            ],
+            "encodingsOptional": {
+              "OEBPS/chapter1.xhtml": {
+                "replacementCount": 0,
+                "warningsMin": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "lenient",
+          "options": {
+            "lenientDecoding": true
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "�"
+            ],
+            "noFFFD": false,
+            "encodingsOptional": {
+              "OEBPS/chapter1.xhtml": {
+                "replacementCountMin": 1,
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "decl-utf8-actually-gbk": {
+      "file": "fixtures/decl-utf8-actually-gbk.epub",
+      "sha256": "1de26ce18b457a35a905634ac62820cf170222d2d73c766fb2181280e2a9788f",
+      "size": 2235,
+      "category": "failure",
+      "note": "invalid byte sequence ff in chapter (chapter)",
+      "runs": [
+        {
+          "name": "strict",
+          "options": {},
+          "expect": {
+            "outcome": "error",
+            "errorCodeIn": [
+              "DECODE_FAILED",
+              "OPEN_FAILED",
+              "MISSING_SECTION"
+            ],
+            "encodingsOptional": {
+              "OEBPS/chapter1.xhtml": {
+                "replacementCount": 0,
+                "warningsMin": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "lenient",
+          "options": {
+            "lenientDecoding": true
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "�"
+            ],
+            "noFFFD": false,
+            "encodingsOptional": {
+              "OEBPS/chapter1.xhtml": {
+                "replacementCountMin": 1,
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "decl-utf8-gbk-bytes": {
+      "file": "fixtures/decl-utf8-gbk-bytes.epub",
+      "sha256": "c2e0c2e9fbf5e87e12e200e947734c494fd6bcdf090d5bd5bbef358450deef75",
+      "size": 2234,
+      "category": "failure",
+      "note": "decl UTF-8 but GBK bytes: strict must fail, never silently mojibake",
+      "runs": [
+        {
+          "name": "strict",
+          "options": {},
+          "expect": {
+            "outcome": "error",
+            "errorCodeIn": [
+              "DECODE_FAILED",
+              "OPEN_FAILED"
+            ]
+          }
+        },
+        {
+          "name": "lenient",
+          "options": {
+            "lenientDecoding": true
+          },
+          "expect": {
+            "outcome": "success",
+            "noFFFD": false,
+            "encodingsOptional": {
+              "OEBPS/content.opf": {
+                "replacementCountMin": 1,
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "decl-unknown-label": {
+      "file": "fixtures/decl-unknown-label.epub",
+      "sha256": "8def93881e3120b992e5ccea9c5281a05f144a3075ecd0edfab9c1590e04beb9",
+      "size": 2287,
+      "category": "failure",
+      "note": "unknown declared encoding: must be observable (error or warning), not silent",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "either",
+            "errorCodeIn": [
+              "UNSUPPORTED_ENCODING",
+              "DECODE_FAILED",
+              "OPEN_FAILED"
+            ],
+            "successRequiresWarning": true,
+            "encodingsOptional": {
+              "OEBPS/content.opf": {
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "override-priority": {
+      "file": "fixtures/override-priority.epub",
+      "sha256": "4da788a9adbe7d9d69f0dfa2c41615703b0242c101201bb00aa40126d32a9077",
+      "size": 2224,
+      "category": "boundary",
+      "note": "override beats declared gbk; title is WHATWG-windows-1252 decode of GBK bytes (independent oracle)",
+      "runs": [
+        {
+          "name": "override-opf-only",
+          "options": {
+            "encodingOverrides": {
+              "OEBPS/content.opf": "windows-1252"
+            }
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "²âÊÔÊéÃû",
+            "tocExact": [
+              "第一章"
+            ],
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "gbk"
+                ],
+                "codecIn": [
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "override"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "override-beats-bom": {
+      "file": "fixtures/override-beats-bom.epub",
+      "sha256": "f7099d2189db6076776c0add23a0f17c1ca311016400a589201ceea1384af94f",
+      "size": 2235,
+      "category": "boundary",
+      "note": "priority override > BOM",
+      "runs": [
+        {
+          "name": "override-windows-1252",
+          "options": {
+            "encodingOverrides": {
+              "OEBPS/content.opf": "windows-1252"
+            }
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "ä¹¦å",
+            "noFFFD": true,
+            "encodings": {
+              "OEBPS/content.opf": {
+                "declaredIn": [
+                  "UTF-8"
+                ],
+                "codecIn": [
+                  "windows-1252"
+                ],
+                "sourceIn": [
+                  "override"
+                ],
+                "replacementCount": 0,
+                "warningsMin": 0
+              }
+            }
+          },
+          "codecNotes": "override > BOM per E-1405; title is cp1252-decoded UTF-8 bytes (contains mojibake, no U+FFFD)"
+        }
+      ],
+      "zipNames": []
+    },
+    "css-late-charset": {
+      "file": "fixtures/css-late-charset.epub",
+      "sha256": "1ba40cbdcb9f7592208b7c4a7a0d2caa66e1a37f267d9914b6e4e91599aa5bf0",
+      "size": 2225,
+      "category": "boundary",
+      "note": "@charset after whitespace is invalid per CSS spec (only byte 0 counts); font name must still decode correctly",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "测试书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"gbk\""
+                ]
+              }
+            ],
+            "noFFFD": true
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "css-bom-utf8": {
+      "file": "fixtures/css-bom-utf8.epub",
+      "sha256": "3dd6263900ee13389a5c4736116e595ae7a7eb9b742d5dedcaadc951c8f2565d",
+      "size": 2262,
+      "category": "boundary",
+      "note": "UTF-8 BOM CSS: @charset stripped or rewritten to UTF-8",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "noFFFD": true,
+            "cssContains": [
+              {
+                "path": "OEBPS/style.css",
+                "contains": [
+                  "宋体"
+                ],
+                "notContains": [
+                  "@charset \"UTF-8\""
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "zipNames": []
+    },
+    "zip-bit11": {
+      "file": "fixtures/zip-bit11.epub",
+      "sha256": "f0e699f85634c6031614a3efd00e2a7445953e584c6d59107d62dfead5bb53a9",
+      "size": 2243,
+      "category": "zip",
+      "note": "general purpose bit 11 set -> UTF-8 name",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532fe7acac31e7aba02e7868746d6c",
+                "expectedDecoded": "OEBPS/第1章.xhtml",
+                "warningsMin": 0
+              }
+            ]
+          }
+        }
+      ],
+      "zipNames": [
+        {
+          "rawNameHex": "4f454250532fe7acac31e7aba02e7868746d6c",
+          "flags": 2048,
+          "expectedDecoded": "OEBPS/第1章.xhtml",
+          "cp437Fallback": "OEBPS/τ¼¼1τ½á.xhtml"
+        }
+      ]
+    },
+    "zip-7075-valid": {
+      "file": "fixtures/zip-7075-valid.epub",
+      "sha256": "ae401e6fea331ed11320858154a3d30781720516f476c257d118c805c166ec64",
+      "size": 2295,
+      "category": "zip",
+      "note": "Info-ZIP Unicode Path 0x7075 with valid CRC32(raw name) -> utf-8 name",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+                "expectedDecoded": "OEBPS/第1章.xhtml",
+                "warningsMin": 0
+              }
+            ]
+          }
+        }
+      ],
+      "zipNames": [
+        {
+          "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+          "flags": 0,
+          "expectedDecoded": "OEBPS/第1章.xhtml",
+          "cp437Fallback": "OEBPS/╡┌1╒┬.xhtml"
+        }
+      ]
+    },
+    "zip-7075-badcrc": {
+      "file": "fixtures/zip-7075-badcrc.epub",
+      "sha256": "f91ac3c694dd34f47e23d56edabec28e11f84cff5f85c0c17d9f1c4207fd0a38",
+      "size": 2295,
+      "category": "zip",
+      "note": "0x7075 CRC mismatch -> extra field ignored, CP437 fallback, warning; manifest href cannot match",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "either",
+            "errorCodeIn": [
+              "MISSING_SECTION",
+              "RESOURCE_MISSING",
+              "OPEN_FAILED",
+              "MISSING_OPF"
+            ],
+            "successRequiresWarning": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+                "expectedDecoded": "OEBPS/╡┌1╒┬.xhtml",
+                "mustNotEqual": "OEBPS/第1章.xhtml",
+                "warningsMin": 1
+              }
+            ],
+            "encodingsOptional": {
+              "OEBPS/content.opf": {
+                "warningsMin": 1
+              }
+            }
+          }
+        }
+      ],
+      "zipNames": [
+        {
+          "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+          "flags": 0,
+          "expectedDecoded": "OEBPS/第1章.xhtml",
+          "cp437Fallback": "OEBPS/╡┌1╒┬.xhtml"
+        }
+      ]
+    },
+    "zip-cp437-legacy": {
+      "file": "fixtures/zip-cp437-legacy.epub",
+      "sha256": "0ff0182de28a47b5bf0a26c0e0548ff1b47886405d6a2dadf3dde7b411c15e01",
+      "size": 2215,
+      "category": "zip",
+      "note": "legacy CP437 name byte 0x82 -> é; default fallback",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "success",
+            "title": "Café",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "Café crème"
+            ],
+            "noFFFD": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532f636166822e7868746d6c",
+                "expectedDecoded": "OEBPS/café.xhtml",
+                "warningsMin": 0
+              }
+            ]
+          }
+        }
+      ],
+      "zipNames": [
+        {
+          "rawNameHex": "4f454250532f636166822e7868746d6c",
+          "flags": 0,
+          "expectedDecoded": "OEBPS/café.xhtml",
+          "cp437Fallback": "OEBPS/café.xhtml"
+        }
+      ]
+    },
+    "zip-gbk-legacy": {
+      "file": "fixtures/zip-gbk-legacy.epub",
+      "sha256": "25671aca457297f2629562297ef13271d0cbda87a5d3d2af348aa5ad586b4c25",
+      "size": 2239,
+      "category": "zip",
+      "note": "GBK raw name without bit11/0x7075: CP437 default mismatches; gbk fallback recovers with warning",
+      "runs": [
+        {
+          "name": "default-cp437",
+          "options": {},
+          "expect": {
+            "outcome": "either",
+            "errorCodeIn": [
+              "MISSING_SECTION",
+              "RESOURCE_MISSING",
+              "OPEN_FAILED",
+              "MISSING_OPF"
+            ],
+            "successRequiresWarning": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+                "expectedDecoded": "OEBPS/╡┌1╒┬.xhtml",
+                "mustNotEqual": "OEBPS/第1章.xhtml",
+                "warningsMin": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "fallback-gbk",
+          "options": {
+            "zipNameFallback": "gbk"
+          },
+          "expect": {
+            "outcome": "success",
+            "title": "书名",
+            "tocExact": [
+              "第一章"
+            ],
+            "chapterTextContains": [
+              "第一段：测试文字。"
+            ],
+            "noFFFD": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+                "expectedDecoded": "OEBPS/第1章.xhtml",
+                "warningsMin": 1
+              }
+            ]
+          }
+        }
+      ],
+      "zipNames": [
+        {
+          "rawNameHex": "4f454250532fb5da31d5c22e7868746d6c",
+          "flags": 0,
+          "expectedDecoded": "OEBPS/第1章.xhtml",
+          "cp437Fallback": "OEBPS/╡┌1╒┬.xhtml"
+        }
+      ]
+    },
+    "zip-utf8-nobit11": {
+      "file": "fixtures/zip-utf8-nobit11.epub",
+      "sha256": "940960aff96686db2c4807d8cf413853ba14809cd31af8189580060c59bce520",
+      "size": 2243,
+      "category": "zip",
+      "note": "UTF-8 raw name without bit 11 / 0x7075; B5 allows utf-8 guess only as warned recovery (no option in draft)",
+      "runs": [
+        {
+          "name": "default",
+          "options": {},
+          "expect": {
+            "outcome": "either",
+            "errorCodeIn": [
+              "MISSING_SECTION",
+              "RESOURCE_MISSING",
+              "OPEN_FAILED",
+              "MISSING_OPF"
+            ],
+            "successRequiresWarning": true,
+            "zipNames": [
+              {
+                "rawNameHex": "4f454250532fe7acac31e7aba02e7868746d6c",
+                "expectedDecoded": "OEBPS/τ¼¼1τ½á.xhtml",
+                "mustNotEqual": "OEBPS/第1章.xhtml",
+                "warningsMin": 1
+              }
+            ]
+          }
+        }
+      ],
+      "zipNames": [
+        {
+          "rawNameHex": "4f454250532fe7acac31e7aba02e7868746d6c",
+          "flags": 0,
+          "expectedDecoded": "OEBPS/第1章.xhtml",
+          "cp437Fallback": "OEBPS/τ¼¼1τ½á.xhtml"
+        }
+      ]
+    },
+    "v3-multi": {
+      "file": "fixtures/v3-multi.epub",
+      "sha256": "d9419476102b2e2ce7534ee657d1712100f2c894dd9dab39f08d60720e05e7c3",
+      "size": 6420,
+      "category": "v2-v5",
+      "note": "Tester-created multi-page Chinese fixture for V3/V5 browser suites (40 paragraphs)",
+      "runs": [],
+      "zipNames": []
+    }
+  },
+  "coverage": {
+    "encodings": [
+      "utf-8",
+      "utf-16le",
+      "utf-16be",
+      "gbk",
+      "gb18030",
+      "big5",
+      "shift_jis",
+      "euc-jp",
+      "euc-kr",
+      "iso-8859-1",
+      "windows-1252"
+    ],
+    "paths": [
+      "html-meta-charset",
+      "html-meta-http-equiv",
+      "bom-conflict",
+      "utf-32-bom",
+      "nodecl",
+      "invalid-bytes",
+      "decl-mismatch",
+      "unknown-label",
+      "override-priority",
+      "gb18030-4byte",
+      "iso-8859-1-c1",
+      "windows-1252-c1",
+      "css-charset",
+      "css-late-charset",
+      "zip-bit11",
+      "zip-0x7075-valid",
+      "zip-0x7075-badcrc",
+      "zip-cp437",
+      "zip-gbk-fallback"
+    ]
+  }
+}

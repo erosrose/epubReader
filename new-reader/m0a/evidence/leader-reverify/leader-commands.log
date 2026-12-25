@@ -1,0 +1,189 @@
+=== ./node_modules/.bin/tsc -p tsconfig.type-tests.json --noEmit ===
+RC=0
+=== ./node_modules/.bin/tsc -p tsconfig.json --noEmit ===
+RC=0
+=== node --test tests/encoding.test.mjs tests/state-model.test.mjs tests/zip-name.test.mjs tests/delivery.test.mjs tests/open-book.test.mjs tests/geometry-math.test.mjs tests/spread-layout.test.mjs tests/type-tests.ts ===
+✔ XML delivery rewrites encoding declaration to UTF-8 and keeps body intact (3.722334ms)
+✔ XML delivery handles single quotes and missing encoding pseudo-attribute (0.364458ms)
+✔ HTML delivery rewrites meta charset and http-equiv to UTF-8 (1.348375ms)
+✔ HTML delivery inserts meta charset when absent, inside head only (0.317667ms)
+✔ CSS @charset sniffing is strict; delivery strips a leading legacy @charset (0.324792ms)
+✔ legacy decode + delivery normalization yields UTF-8-declared XML (4.681709ms)
+✔ V1 fixture xhtml-utf-8 (1.486667ms)
+✔ V1 fixture opf-utf-8 (0.609166ms)
+✔ V1 fixture ncx-utf-8 (0.345708ms)
+✔ V1 fixture css-utf-8 (0.479666ms)
+✔ V1 fixture xhtml-utf-16le (1.753625ms)
+✔ V1 fixture opf-utf-16le (0.485042ms)
+✔ V1 fixture ncx-utf-16le (0.34ms)
+✔ V1 fixture css-utf-16le (0.423875ms)
+✔ V1 fixture xhtml-utf-16be (0.998042ms)
+✔ V1 fixture opf-utf-16be (0.653041ms)
+✔ V1 fixture ncx-utf-16be (0.608709ms)
+✔ V1 fixture css-utf-16be (0.411791ms)
+✔ V1 fixture xhtml-gbk (0.422833ms)
+✔ V1 fixture opf-gbk (0.35425ms)
+✔ V1 fixture ncx-gbk (0.22325ms)
+✔ V1 fixture css-gbk (0.263125ms)
+✔ V1 fixture xhtml-gb18030 (0.336ms)
+✔ V1 fixture opf-gb18030 (0.119417ms)
+✔ V1 fixture ncx-gb18030 (0.534292ms)
+✔ V1 fixture css-gb18030 (0.248833ms)
+✔ V1 fixture xhtml-big5 (1.123375ms)
+✔ V1 fixture opf-big5 (0.56825ms)
+✔ V1 fixture ncx-big5 (0.25775ms)
+✔ V1 fixture css-big5 (0.210792ms)
+✔ V1 fixture xhtml-shift_jis (0.670042ms)
+✔ V1 fixture opf-shift_jis (0.208875ms)
+✔ V1 fixture ncx-shift_jis (0.204459ms)
+✔ V1 fixture css-shift_jis (0.228ms)
+✔ V1 fixture xhtml-euc-jp (0.728333ms)
+✔ V1 fixture opf-euc-jp (0.344958ms)
+✔ V1 fixture ncx-euc-jp (0.228792ms)
+✔ V1 fixture css-euc-jp (0.30125ms)
+✔ V1 fixture xhtml-euc-kr (0.68425ms)
+✔ V1 fixture opf-euc-kr (0.234083ms)
+✔ V1 fixture ncx-euc-kr (0.158708ms)
+✔ V1 fixture css-euc-kr (0.144083ms)
+✔ V1 fixture xhtml-iso-8859-1 (0.194ms)
+✔ V1 fixture opf-iso-8859-1 (0.248208ms)
+✔ V1 fixture ncx-iso-8859-1 (0.184917ms)
+✔ V1 fixture css-iso-8859-1 (0.215417ms)
+✔ V1 fixture xhtml-windows-1252 (0.535334ms)
+✔ V1 fixture opf-windows-1252 (0.303542ms)
+✔ V1 fixture ncx-windows-1252 (0.32ms)
+✔ V1 fixture css-windows-1252 (0.212333ms)
+✔ V1 fixture bom-decl-conflict-utf8 (0.403542ms)
+✔ V1 fixture bom-decl-conflict-utf16le (0.3025ms)
+✔ V1 fixture utf16le-nobom (0.219125ms)
+✔ V1 fixture utf16be-nobom (0.205375ms)
+✔ V1 fixture utf32-bom (0.504292ms)
+✔ V1 fixture no-decl-utf8 (0.345791ms)
+✔ V1 fixture no-decl-default-gbk (0.312292ms)
+✔ V1 fixture hint-gbk (0.267083ms)
+✔ V1 fixture override-gbk (0.234167ms)
+✔ V1 fixture invalid-utf8-strict (0.295417ms)
+✔ V1 fixture invalid-utf8-lenient (0.14225ms)
+✔ V1 fixture gbk-fourbyte (0.292ms)
+✔ V1 fixture iso-0x80 (0.37575ms)
+✔ V1 fixture windows-1252-euro (0.228709ms)
+✔ V1 fixture css-charset-gbk (0.449375ms)
+✔ V1 fixture html-meta-gbk (0.491958ms)
+✔ V1 fixture html-http-equiv-gbk (0.392167ms)
+✔ V1 fixture html-meta-after-1024 (0.341ms)
+✔ V1 fixture label-cp932-fallback (0.328459ms)
+✔ V1 fixture label-eucjp-fallback (0.415833ms)
+✔ V1 fixture unknown-label (0.183833ms)
+✔ manifest covers every mandatory encoding for OPF/NCX/XHTML/CSS (0.140208ms)
+✔ crc32 standard vector (0.051166ms)
+✔ GBK label is normalized to gb18030 codec while declared label is preserved (0.027792ms)
+✔ ISO-8859-1 is strict 1:1, windows-1252 stays separate (0.099792ms)
+✔ controlled fallbacks set fallbackUsed and unknown labels throw (0.144125ms)
+✔ cp437 table sanity (0.04325ms)
+✔ BOM detection order: UTF-32 before UTF-16; BOM-less UTF-16 pattern (0.337375ms)
+✔ priority: override > BOM > declaration > hint > defaultEncoding > utf-8 (0.164417ms)
+✔ strict decode default rejects invalid bytes with diagnostic (0.07275ms)
+✔ detectEncoding override on BOM-less doc keeps bomLength 0 (0.023292ms)
+✔ uniform scale transform maps content-client to host-client (0.756083ms)
+✔ border + padding offsets are scaled into the matrix translation (0.079375ms)
+✔ translation-only transform (fixed layout 1:1) round-trips (0.065958ms)
+✔ inverse round-trips arbitrary points within float tolerance (0.128542ms)
+✔ zero layout size and singular matrix throw (1.426291ms)
+✔ transformRect returns normalized host-client rect with space tag (0.125083ms)
+✔ VisualViewport mapping is a separate clamp/transform step (0.1245ms)
+✔ clampPointToRect clamps with margin and reports clamps (0.088375ms)
+✔ boundingBox, anchorPointForRects and clipRectToRect (0.151834ms)
+✔ openBook opens a UTF-8 EPUB: metadata, spine, TOC, chapter text and encodings (30.015417ms)
+✔ section() accepts archive path, spine id and rejects unknown sections with MISSING_SECTION (2.545458ms)
+✔ encodings expose codec and replacement diagnostics; GBK chapter decodes without U+FFFD (2.633958ms)
+✔ openBook rejects unsupported sources with a stable code; readerFactory.openBook shares the path (1.486958ms)
+✔ event bus is read-only and dispose is idempotent (1.487916ms)
+✔ zipNameFallback=gbk opens a legacy GBK-named chapter and records a fallback warning (1.308041ms)
+✔ resolveTwoPageSpread: draft SpreadMode resolution for both/all container sizes (0.685541ms)
+✔ spreadCountOf / spreadPhysicalStart / spreadPagesOf: single and two-page incl. odd totals (0.636583ms)
+✔ spreadForPhysicalPage: round-trips the displayed spread for even and odd totals (0.251458ms)
+✔ readerFactory exposes setSpread on the public entry (type + runtime) (0.043334ms)
+✔ late-font-real fixture: spine, manifest font and anchor paragraph (29.865375ms)
+✔ media fixture: unsized image, sized image, wide table, floats/clear and anchor (1.29525ms)
+✔ spread and spread-rtl fixtures: single spine, rtl direction and anchor (4.411458ms)
+✔ read-only event bus hides emit and supports on/once/off/onAny/dispose (0.881625ms)
+✔ createDisposable runs cleanup once (0.085083ms)
+✔ open resolves only after first displayed location; event order is started -> ready -> displayed (3.315584ms)
+✔ open while not idle rejects INVALID_STATE (0.143959ms)
+✔ open failure moves to failed and emits reader:error (0.148666ms)
+✔ navigation serialization with controllable promises (6.561917ms)
+✔ pending navigation superseded before in-flight settles rejects immediately (0.545417ms)
+✔ dispose is idempotent: aborts pending open, rejects later calls, emits once (0.640458ms)
+✔ dispose waits for driver.dispose before resolving and emits once (1.518ms)
+✔ dispose during navigation aborts it with DISPOSED/ABORTED and rejects pending (1.546208ms)
+✔ SelectionHandle: clone range, abort signal on invalidate, null afterwards (0.190583ms)
+✔ SelectionHandle returns null when underlying range is gone (0.040666ms)
+file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/type-tests.ts:152
+readOnlyBus.emit('rendition:started', undefined);
+^
+
+ReferenceError: readOnlyBus is not defined
+    at file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/type-tests.ts:152:1
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.15.1
+✖ tests/type-tests.ts (102.025541ms)
+✔ ZIP filename chain bit11-utf8 (37.012209ms)
+✔ ZIP filename chain 7075-valid-crc (1.0995ms)
+✔ ZIP filename chain 7075-bad-crc (1.028709ms)
+✔ ZIP filename chain cp437-fallback (0.77575ms)
+✔ ZIP filename chain gbk-explicit (0.848958ms)
+✔ ZIP filename chain utf8-noflag-recovery (0.688958ms)
+✔ ZIP filename chain utf8-noflag-no-guess (0.571625ms)
+✔ ZIP filename chain 7075-malformed (0.886ms)
+✔ no-flag UTF-8 name without manifest match is never guessed as UTF-8 (0.193625ms)
+✔ 0x7075 with bad CRC / wrong version / invalid UTF-8 is ignored with warnings (0.47175ms)
+✔ bit 11 with invalid UTF-8 throws DECODE_FAILED (0.317458ms)
+✔ explicit gbk fallback rejects invalid GBK bytes (0.096042ms)
+✔ recovery tries UTF-8 then GBK only when manifest does not contain primary name (0.098958ms)
+✔ parseExtraFields tolerates malformed trailing bytes (0.292875ms)
+✔ invalid archive and ZIP64 are rejected with stable codes (0.088834ms)
+✔ ensureKnownZipFallback only accepts cp437 / gbk (0.038417ms)
+ℹ tests 132
+ℹ suites 0
+ℹ pass 131
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.582916
+
+✖ failing tests:
+
+test at tests/type-tests.ts:1:1
+✖ tests/type-tests.ts (102.025541ms)
+  'test failed'
+RC=1
+=== node verify/browser/run-round3.mjs --browser chromium --browser webkit --out /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/evidence/leader-reverify ===
+[chromium] v3x: 18/18 pageErrors=0
+[chromium] v7: 15/15 pageErrors=0
+[chromium] v5overlay: 13/13 pageErrors=0
+[webkit] v3x: 18/18 pageErrors=0
+[webkit] v7: 15/15 pageErrors=0
+[webkit] v5overlay: 13/13 pageErrors=0
+RC=0
+=== node verify/browser/run-browser.mjs --browser chromium --browser webkit --out /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/evidence/leader-reverify ===
+{"chromium":{"launched":true,"version":"147.0.7727.15","highlight":{"cssHighlights":true,"highlightCtor":true,"highlightRegistry":true},"error":null,"geometry":["baseline:A=0.00 B=0.00","border-4:A=0.00 B=0.00","border-6-scale-1.5:A=3.00 B=0.00","border-4-scale-1.5:A=2.00 B=0.00","iframe-scroll-200:A=0.00 B=0.00","iframe-scroll-border:A=0.00 B=0.00","host-scroll-120:A=0.00 B=0.00","host+iframe-scroll:A=0.00 B=0.00","scale-0.85:A=0.60 B=0.00","scale-1.25-border-6:A=1.50 B=0.00"]},"webkit":{"launched":true,"version":"26.4","highlight":{"cssHighlights":true,"highlightCtor":true,"highlightRegistry":true},"error":null,"geometry":["baseline:A=0.00 B=0.00","border-4:A=0.00 B=0.00","border-6-scale-1.5:A=3.00 B=0.00","border-4-scale-1.5:A=2.00 B=0.00","iframe-scroll-200:A=0.00 B=0.00","iframe-scroll-border:A=0.00 B=0.00","host-scroll-120:A=0.00 B=0.00","host+iframe-scroll:A=0.00 B=0.00","scale-0.85:A=0.60 B=0.00","scale-1.25-border-6:A=1.50 B=0.00"]}}
+RC=0
+=== node verify/run-independent.mjs --dist /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/dist --out /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/evidence/leader-reverify ===
+run -> /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/evidence/leader-reverify
+counts: {"pass":45,"info":1}
+RC=0
+=== node verify/browser/run-round4.mjs --browser chromium --browser webkit --out /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/evidence/leader-reverify ===
+[chromium] scrolled-slowpath: 1/1 pageErrors=0
+[chromium] probe-smoke: PASS css={"pass":true,"hasCtor":true,"hasRegistry":true,"registryKind":"[object HighlightRegistry]","apiSupportsCssHighlights":true,"registered":true,"removed":true,"registeredByStyle":"rgb(0, 0, 0)","rangeRects":1,"path":"css-highlight","overlayFallback":null,"error":null} pageErrors=0
+[webkit] scrolled-slowpath: 1/1 pageErrors=0
+[webkit] probe-smoke: PASS css={"pass":true,"hasCtor":true,"hasRegistry":true,"registryKind":"[object HighlightRegistry]","apiSupportsCssHighlights":true,"registered":true,"removed":true,"registeredByStyle":"rgb(0, 0, 0)","rangeRects":1,"path":"css-highlight","overlayFallback":null,"error":null} pageErrors=0
+RC=0
+ALL_DONE

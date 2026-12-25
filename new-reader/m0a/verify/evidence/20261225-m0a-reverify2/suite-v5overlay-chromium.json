@@ -1,0 +1,73 @@
+{
+  "suite": "v5overlay",
+  "browser": "chromium",
+  "version": "147.0.7727.15",
+  "checks": [
+    {
+      "name": "forced-css-highlight-disabled-in-content-window",
+      "pass": true,
+      "detail": "{\"iframeHasHighlight\":\"undefined\",\"iframeHasRegistry\":false,\"hostHasHighlight\":\"function\",\"hostHasRegistry\":true}"
+    },
+    {
+      "name": "renderer-is-overlay",
+      "pass": true,
+      "detail": "renderer=overlay"
+    },
+    {
+      "name": "overlay-add-shows-elements",
+      "pass": true,
+      "detail": "{\"err\":null,\"idA\":\"ann-64b38b85\",\"listed\":true,\"overlayCount\":1,\"expectedCount\":1,\"boxErr\":0,\"styleEls\":0,\"layerChildren\":1}"
+    },
+    {
+      "name": "overlay-rects-match-geometry",
+      "pass": true,
+      "detail": "overlay=1 expected=1 boxErr=0.000"
+    },
+    {
+      "name": "dom-text-and-cfi-unchanged-after-add",
+      "pass": true,
+      "detail": "nodes 80->80 joinedEqual=true cfiEqual=true"
+    },
+    {
+      "name": "overlay-hit-test",
+      "pass": true,
+      "detail": "in=ann-64b38b85 out=null storedText=第 lastCharHit=null"
+    },
+    {
+      "name": "overlay-after-theme-switch",
+      "pass": true,
+      "detail": "{\"renderer\":\"overlay\",\"overlayCount\":1,\"boxErr\":0,\"digestEqual\":true,\"cfiEqual\":true,\"bg\":\"rgb(27, 27, 27)\"}"
+    },
+    {
+      "name": "overlay-after-reflow",
+      "pass": true,
+      "detail": "{\"totalBefore\":11,\"totalAfter\":28,\"overlayCount\":1,\"expectedCount\":1,\"boxErr\":0,\"digestEqual\":true,\"cfiEqual\":true}"
+    },
+    {
+      "name": "overlay-after-page-turn",
+      "pass": true,
+      "detail": "{\"pageB\":24,\"before\":{\"b\":0,\"a\":1},\"after\":{\"b\":1,\"a\":0},\"expB\":1,\"expA\":0,\"boxErrB\":0,\"digestEqual\":true}"
+    },
+    {
+      "name": "overlay-hit-test-after-turn",
+      "pass": true,
+      "detail": "hit=ov-b"
+    },
+    {
+      "name": "overlay-remove",
+      "pass": true,
+      "detail": "overlayCount=0 list=ann-64b38b85 nodes=80"
+    },
+    {
+      "name": "overlay-clean-after-remove-all",
+      "pass": true,
+      "detail": "{\"finalList\":[],\"finalOverlayChildren\":0}"
+    },
+    {
+      "name": "overlay-layer-present",
+      "pass": true,
+      "detail": "layer=true renderer=overlay"
+    }
+  ],
+  "pageErrors": []
+}

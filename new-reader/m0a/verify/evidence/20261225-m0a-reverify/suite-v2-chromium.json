@@ -1,0 +1,38 @@
+{
+  "suite": "v2",
+  "browser": "chromium",
+  "version": "147.0.7727.15",
+  "checks": [
+    {
+      "name": "open-text-nodes",
+      "pass": true,
+      "detail": "2 nodes"
+    },
+    {
+      "name": "text-preserved",
+      "pass": true,
+      "detail": "\"第一章第一段：测试文字。\""
+    },
+    {
+      "name": "flow-scrolled-digest",
+      "pass": true,
+      "detail": "2->2"
+    },
+    {
+      "name": "flow-paginated-digest",
+      "pass": true,
+      "detail": "2->2"
+    },
+    {
+      "name": "theme-digest",
+      "pass": true,
+      "detail": "2->2"
+    },
+    {
+      "name": "sandbox-allow-same-origin-only",
+      "pass": true,
+      "detail": "sandbox=allow-same-origin"
+    }
+  ],
+  "pageErrors": []
+}

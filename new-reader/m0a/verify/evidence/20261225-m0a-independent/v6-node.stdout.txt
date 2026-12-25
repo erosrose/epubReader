@@ -1,0 +1,1 @@
+{"node":"v26.15.1","icu":"78.3","supported":["utf-8","utf-16le","utf-16be","gbk","gb18030","big5","shift_jis","euc-jp","euc-kr","iso-8859-1","windows-1252","windows-1251"],"unsupported":["x-unknown-enc"]}

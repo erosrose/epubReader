@@ -1,0 +1,1083 @@
+{
+  "suite": "probe",
+  "checks": [
+    {
+      "id": "vector.utf-8",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "utf-8",
+        "fallbackUsed": false,
+        "decoded": "Café 中文",
+        "expected": "Café 中文",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.utf-16le",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "utf-16le",
+        "fallbackUsed": false,
+        "decoded": "Café 中文",
+        "expected": "Café 中文",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.utf-16be",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "utf-16be",
+        "fallbackUsed": false,
+        "decoded": "Café 中文",
+        "expected": "Café 中文",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.gbk",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "decoded": "中文测试",
+        "expected": "中文测试",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.gb18030",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "decoded": "中文测试 𠀀",
+        "expected": "中文测试 𠀀",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.big5",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "big5",
+        "fallbackUsed": false,
+        "decoded": "繁體中文",
+        "expected": "繁體中文",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.shift_jis",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "shift_jis",
+        "fallbackUsed": false,
+        "decoded": "日本語",
+        "expected": "日本語",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.euc-jp",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "euc-jp",
+        "fallbackUsed": false,
+        "decoded": "日本語",
+        "expected": "日本語",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.euc-kr",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "euc-kr",
+        "fallbackUsed": false,
+        "decoded": "한국어",
+        "expected": "한국어",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.iso-8859-1",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "iso-8859-1",
+        "fallbackUsed": false,
+        "decoded": "Café",
+        "expected": "Café",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.windows-1252",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "windows-1252",
+        "fallbackUsed": false,
+        "decoded": "Café € –",
+        "expected": "Café € –",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.cp437",
+      "pass": true,
+      "detail": {
+        "native": false,
+        "codec": "cp437",
+        "fallbackUsed": true,
+        "decoded": "café",
+        "expected": "café",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.cp932",
+      "pass": true,
+      "detail": {
+        "native": false,
+        "codec": "shift_jis",
+        "fallbackUsed": true,
+        "decoded": "日本語",
+        "expected": "日本語",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.eucjp",
+      "pass": true,
+      "detail": {
+        "native": false,
+        "codec": "euc-jp",
+        "fallbackUsed": true,
+        "decoded": "日本語",
+        "expected": "日本語",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.gb2312",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "decoded": "中文测试",
+        "expected": "中文测试",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.x-sjis",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "shift_jis",
+        "fallbackUsed": false,
+        "decoded": "日本語",
+        "expected": "日本語",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "vector.ks_c_5601-1987",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "euc-kr",
+        "fallbackUsed": false,
+        "decoded": "한국어",
+        "expected": "한국어",
+        "decodeError": null
+      }
+    },
+    {
+      "id": "extra.windows-1251",
+      "pass": true,
+      "detail": {
+        "native": true,
+        "codec": "windows-1251",
+        "decoded": "Привет"
+      }
+    },
+    {
+      "id": "extra.unknown-label",
+      "pass": true,
+      "detail": {
+        "resolveError": {
+          "name": "UnsupportedEncodingError",
+          "message": "Unknown encoding label \"x-unknown-enc\""
+        },
+        "apiError": {
+          "name": "UnsupportedEncodingError",
+          "code": "UNSUPPORTED_ENCODING",
+          "message": "Unknown encoding label \"x-unknown-enc\""
+        }
+      }
+    },
+    {
+      "id": "extra.fourByte",
+      "pass": true,
+      "detail": {
+        "expected": "𠀀",
+        "decoded": "𠀀",
+        "pass": true
+      }
+    },
+    {
+      "id": "extra.iso0x80",
+      "pass": true,
+      "detail": {
+        "strictIso": "",
+        "strictIsoPass": true,
+        "windows1252": "€",
+        "windows1252Pass": true
+      }
+    },
+    {
+      "id": "extra.gbkFourByte",
+      "pass": true,
+      "detail": {
+        "decoded": "",
+        "codePoints": [
+          "U+80"
+        ],
+        "singleCodePoint": true
+      }
+    },
+    {
+      "id": "capability.cssHighlightsRecorded",
+      "pass": true,
+      "detail": {
+        "supportsCssHighlights": true,
+        "hasHighlightCtor": true,
+        "hasCssHighlightsRegistry": true,
+        "hasHighlightRegistryCtor": true
+      }
+    },
+    {
+      "id": "openBook.basic",
+      "pass": true,
+      "detail": {
+        "key": "OEBPS/content.opf",
+        "title": "reflow-zh",
+        "toc": [
+          "reflow-zh"
+        ],
+        "chapterLength": 3451,
+        "hasFFFD": false,
+        "eventsHasEmit": false
+      }
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "rows": [
+    {
+      "label": "utf-8",
+      "native": {
+        "ok": true,
+        "encoding": "utf-8"
+      },
+      "rawDecoded": "Café 中文",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "utf-8",
+        "codec": "utf-8",
+        "nativeLabel": "utf-8",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "436166c3a920e4b8ade69687",
+      "expected": "Café 中文",
+      "decoded": "Café 中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "utf-8",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "utf-16le",
+      "native": {
+        "ok": true,
+        "encoding": "utf-16le"
+      },
+      "rawDecoded": "Café 中文",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "utf-16le",
+        "codec": "utf-16le",
+        "nativeLabel": "utf-16le",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "430061006600e90020002d4e8765",
+      "expected": "Café 中文",
+      "decoded": "Café 中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "utf-16le",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "utf-16be",
+      "native": {
+        "ok": true,
+        "encoding": "utf-16be"
+      },
+      "rawDecoded": "Café 中文",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "utf-16be",
+        "codec": "utf-16be",
+        "nativeLabel": "utf-16be",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "00430061006600e900204e2d6587",
+      "expected": "Café 中文",
+      "decoded": "Café 中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "utf-16be",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "gbk",
+      "native": {
+        "ok": true,
+        "encoding": "gbk"
+      },
+      "rawDecoded": "中文测试",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "gbk",
+        "codec": "gb18030",
+        "nativeLabel": "gbk",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "d6d0cec4b2e2cad4",
+      "expected": "中文测试",
+      "decoded": "中文测试",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "gb18030",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "gb18030",
+      "native": {
+        "ok": true,
+        "encoding": "gb18030"
+      },
+      "rawDecoded": "中文测试 𠀀",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "gb18030",
+        "codec": "gb18030",
+        "nativeLabel": "gb18030",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "d6d0cec4b2e2cad42095328236",
+      "expected": "中文测试 𠀀",
+      "decoded": "中文测试 𠀀",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "gb18030",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "big5",
+      "native": {
+        "ok": true,
+        "encoding": "big5"
+      },
+      "rawDecoded": "繁體中文",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "big5",
+        "codec": "big5",
+        "nativeLabel": "big5",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "c163c5e9a4a4a4e5",
+      "expected": "繁體中文",
+      "decoded": "繁體中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "big5",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "shift_jis",
+      "native": {
+        "ok": true,
+        "encoding": "shift_jis"
+      },
+      "rawDecoded": "日本語",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "shift_jis",
+        "codec": "shift_jis",
+        "nativeLabel": "shift_jis",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "shift_jis",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "euc-jp",
+      "native": {
+        "ok": true,
+        "encoding": "euc-jp"
+      },
+      "rawDecoded": "日本語",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "euc-jp",
+        "codec": "euc-jp",
+        "nativeLabel": "euc-jp",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "c6fccbdcb8ec",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-jp",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "euc-kr",
+      "native": {
+        "ok": true,
+        "encoding": "euc-kr"
+      },
+      "rawDecoded": "한국어",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "euc-kr",
+        "codec": "euc-kr",
+        "nativeLabel": "euc-kr",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "c7d1b1b9beee",
+      "expected": "한국어",
+      "decoded": "한국어",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-kr",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "iso-8859-1",
+      "native": {
+        "ok": true,
+        "encoding": "windows-1252"
+      },
+      "rawDecoded": "Café",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "iso-8859-1",
+        "codec": "iso-8859-1",
+        "nativeLabel": null,
+        "custom": "iso-8859-1",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "436166e9",
+      "expected": "Café",
+      "decoded": "Café",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "iso-8859-1",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "windows-1252",
+      "native": {
+        "ok": true,
+        "encoding": "windows-1252"
+      },
+      "rawDecoded": "Café € –",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "windows-1252",
+        "codec": "windows-1252",
+        "nativeLabel": "windows-1252",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "436166e920802096",
+      "expected": "Café € –",
+      "decoded": "Café € –",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "windows-1252",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "cp437",
+      "native": {
+        "ok": false,
+        "error": "Failed to construct 'TextDecoder': The encoding label provided ('cp437') is invalid."
+      },
+      "rawDecoded": null,
+      "rawMatch": false,
+      "resolved": {
+        "declaredLabel": "cp437",
+        "codec": "cp437",
+        "nativeLabel": null,
+        "custom": "cp437",
+        "fallbackUsed": true,
+        "warnings": [
+          "label \"cp437\" unsupported natively; controlled cp437 table fallback"
+        ]
+      },
+      "resolveError": null,
+      "bytesHex": "63616682",
+      "expected": "café",
+      "decoded": "café",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "cp437",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [
+          "label \"cp437\" unsupported natively; controlled cp437 table fallback"
+        ],
+        "fallbackUsed": true
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "cp932",
+      "native": {
+        "ok": false,
+        "error": "Failed to construct 'TextDecoder': The encoding label provided ('cp932') is invalid."
+      },
+      "rawDecoded": null,
+      "rawMatch": false,
+      "resolved": {
+        "declaredLabel": "cp932",
+        "codec": "shift_jis",
+        "nativeLabel": "shift_jis",
+        "custom": null,
+        "fallbackUsed": true,
+        "warnings": [
+          "label \"cp932\" unsupported natively; controlled fallback to \"shift_jis\""
+        ]
+      },
+      "resolveError": null,
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "shift_jis",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [
+          "label \"cp932\" unsupported natively; controlled fallback to \"shift_jis\""
+        ],
+        "fallbackUsed": true
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "eucjp",
+      "native": {
+        "ok": false,
+        "error": "Failed to construct 'TextDecoder': The encoding label provided ('eucjp') is invalid."
+      },
+      "rawDecoded": null,
+      "rawMatch": false,
+      "resolved": {
+        "declaredLabel": "eucjp",
+        "codec": "euc-jp",
+        "nativeLabel": "euc-jp",
+        "custom": null,
+        "fallbackUsed": true,
+        "warnings": [
+          "label \"eucjp\" unsupported natively; controlled fallback to \"euc-jp\""
+        ]
+      },
+      "resolveError": null,
+      "bytesHex": "c6fccbdcb8ec",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-jp",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [
+          "label \"eucjp\" unsupported natively; controlled fallback to \"euc-jp\""
+        ],
+        "fallbackUsed": true
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "gb2312",
+      "native": {
+        "ok": true,
+        "encoding": "gbk"
+      },
+      "rawDecoded": "中文测试",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "gb2312",
+        "codec": "gb18030",
+        "nativeLabel": "gbk",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "d6d0cec4b2e2cad4",
+      "expected": "中文测试",
+      "decoded": "中文测试",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "gb18030",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "x-sjis",
+      "native": {
+        "ok": true,
+        "encoding": "shift_jis"
+      },
+      "rawDecoded": "日本語",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "x-sjis",
+        "codec": "shift_jis",
+        "nativeLabel": "shift_jis",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "shift_jis",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "ks_c_5601-1987",
+      "native": {
+        "ok": true,
+        "encoding": "euc-kr"
+      },
+      "rawDecoded": "한국어",
+      "rawMatch": true,
+      "resolved": {
+        "declaredLabel": "ks_c_5601-1987",
+        "codec": "euc-kr",
+        "nativeLabel": "euc-kr",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "bytesHex": "c7d1b1b9beee",
+      "expected": "한국어",
+      "decoded": "한국어",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-kr",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "decodedMatch": true,
+      "pass": true
+    },
+    {
+      "label": "windows-1251",
+      "native": {
+        "ok": true,
+        "encoding": "windows-1251"
+      },
+      "resolved": {
+        "declaredLabel": "windows-1251",
+        "codec": "windows-1251",
+        "nativeLabel": "windows-1251",
+        "custom": null,
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolveError": null,
+      "apiError": null,
+      "decoded": "AА",
+      "expected": null,
+      "decodedMatch": null,
+      "pass": null
+    },
+    {
+      "label": "x-unknown-enc",
+      "native": {
+        "ok": false,
+        "error": "Failed to construct 'TextDecoder': The encoding label provided ('x-unknown-enc') is invalid."
+      },
+      "resolved": null,
+      "resolveError": {
+        "name": "UnsupportedEncodingError",
+        "message": "Unknown encoding label \"x-unknown-enc\""
+      },
+      "apiError": {
+        "name": "UnsupportedEncodingError",
+        "code": "UNSUPPORTED_ENCODING",
+        "message": "Unknown encoding label \"x-unknown-enc\""
+      },
+      "decoded": null,
+      "expected": null,
+      "decodedMatch": null,
+      "pass": null
+    }
+  ],
+  "extra": {
+    "fourByte": {
+      "expected": "𠀀",
+      "decoded": "𠀀",
+      "pass": true
+    },
+    "iso0x80": {
+      "strictIso": "",
+      "strictIsoPass": true,
+      "windows1252": "€",
+      "windows1252Pass": true
+    },
+    "gbk4": {
+      "decoded": "",
+      "codePoints": [
+        "U+80"
+      ],
+      "singleCodePoint": true
+    }
+  },
+  "capability": {
+    "browser": "chromium",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+    "highlight": {
+      "supportsCssHighlights": true,
+      "hasHighlightCtor": true,
+      "hasCssHighlightsRegistry": true,
+      "hasHighlightRegistryCtor": true
+    },
+    "labelSupport": [
+      {
+        "label": "utf-8",
+        "native": true,
+        "nativeEncoding": "utf-8",
+        "codec": "utf-8",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "utf-16le",
+        "native": true,
+        "nativeEncoding": "utf-16le",
+        "codec": "utf-16le",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "utf-16be",
+        "native": true,
+        "nativeEncoding": "utf-16be",
+        "codec": "utf-16be",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "gbk",
+        "native": true,
+        "nativeEncoding": "gbk",
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "gb18030",
+        "native": true,
+        "nativeEncoding": "gb18030",
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "big5",
+        "native": true,
+        "nativeEncoding": "big5",
+        "codec": "big5",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "shift_jis",
+        "native": true,
+        "nativeEncoding": "shift_jis",
+        "codec": "shift_jis",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "euc-jp",
+        "native": true,
+        "nativeEncoding": "euc-jp",
+        "codec": "euc-jp",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "euc-kr",
+        "native": true,
+        "nativeEncoding": "euc-kr",
+        "codec": "euc-kr",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "iso-8859-1",
+        "native": true,
+        "nativeEncoding": "windows-1252",
+        "codec": "iso-8859-1",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "windows-1252",
+        "native": true,
+        "nativeEncoding": "windows-1252",
+        "codec": "windows-1252",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "cp437",
+        "native": false,
+        "nativeEncoding": null,
+        "codec": "cp437",
+        "fallbackUsed": true,
+        "decodedMatch": true
+      },
+      {
+        "label": "cp932",
+        "native": false,
+        "nativeEncoding": null,
+        "codec": "shift_jis",
+        "fallbackUsed": true,
+        "decodedMatch": true
+      },
+      {
+        "label": "eucjp",
+        "native": false,
+        "nativeEncoding": null,
+        "codec": "euc-jp",
+        "fallbackUsed": true,
+        "decodedMatch": true
+      },
+      {
+        "label": "gb2312",
+        "native": true,
+        "nativeEncoding": "gbk",
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "x-sjis",
+        "native": true,
+        "nativeEncoding": "shift_jis",
+        "codec": "shift_jis",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "ks_c_5601-1987",
+        "native": true,
+        "nativeEncoding": "euc-kr",
+        "codec": "euc-kr",
+        "fallbackUsed": false,
+        "decodedMatch": true
+      },
+      {
+        "label": "windows-1251",
+        "native": true,
+        "nativeEncoding": "windows-1251",
+        "codec": "windows-1251",
+        "fallbackUsed": false,
+        "decodedMatch": null
+      },
+      {
+        "label": "x-unknown-enc",
+        "native": false,
+        "nativeEncoding": null,
+        "codec": null,
+        "fallbackUsed": null,
+        "decodedMatch": null
+      }
+    ]
+  },
+  "openBook": {
+    "key": "OEBPS/content.opf",
+    "title": "reflow-zh",
+    "toc": [
+      "reflow-zh"
+    ],
+    "chapterLength": 3451,
+    "hasFFFD": false,
+    "eventsHasEmit": false
+  }
+}

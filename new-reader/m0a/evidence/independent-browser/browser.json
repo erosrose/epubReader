@@ -1,0 +1,14 @@
+{
+  "schema": "m0a-independent-browser/v1",
+  "timestamp": "2026-12-25T08:00:59.625Z",
+  "node": "v26.15.1",
+  "port": 55905,
+  "browsers": {
+    "chromium": {
+      "name": "chromium",
+      "launched": true,
+      "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at Object.probeSelection (http://127.0.0.1:55905/checks.html:71:7)\n    at eval (eval at evaluate (:302:30), <anonymous>:1:26)\n    at UtilityScript.evaluate (<anonymous>:304:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/verify/browser/run-browser.mjs:74:28",
+      "version": "147.0.7727.15"
+    }
+  }
+}

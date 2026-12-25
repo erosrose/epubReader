@@ -1,0 +1,3 @@
+@charset "euc-kr";
+/* 한국어 테스트: 문자 인코딩 */
+body { font-family: "한국어 테스트: 문자 인코딩"; color: #333; }

@@ -1,0 +1,13 @@
+{
+  "suite": "v3fixed",
+  "browser": "chromium",
+  "version": "147.0.7727.15",
+  "checks": [
+    {
+      "name": "fixed-no-columns",
+      "pass": true,
+      "detail": "{\"location\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/|0:0\",\"page\":0,\"totalPages\":1,\"percentage\":0},\"hasColumns\":false,\"direction\":\"ltr\",\"fixed\":{\"scale\":0.125,\"left\":100,\"top\":0,\"hostWidth\":300,\"hostHeight\":150,\"bookWidth\":800,\"bookHeight\":1200},\"iframeTransform\":\"matrix(0.125, 0, 0, 0.125, 0, 0)\",\"nextReturns\":false}"
+    }
+  ],
+  "pageErrors": []
+}

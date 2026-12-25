@@ -1,0 +1,438 @@
+{
+  "schema": "m0a-node-probe/v1",
+  "timestamp": "2026-12-25T08:57:47.510Z",
+  "node": "v26.15.1 (78.3 ICU)",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "rows": [
+    {
+      "label": "utf-8",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "utf-8",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "436166c3a920e4b8ade69687",
+      "expected": "Café 中文",
+      "decoded": "Café 中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "utf-8",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "utf-16le",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "utf-16le",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "430061006600e90020002d4e8765",
+      "expected": "Café 中文",
+      "decoded": "Café 中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "utf-16le",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "utf-16be",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "utf-16be",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "00430061006600e900204e2d6587",
+      "expected": "Café 中文",
+      "decoded": "Café 中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "utf-16be",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "gbk",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "d6d0cec4b2e2cad4",
+      "expected": "中文测试",
+      "decoded": "中文测试",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "gb18030",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "gb18030",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "d6d0cec4b2e2cad42095328236",
+      "expected": "中文测试 𠀀",
+      "decoded": "中文测试 𠀀",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "gb18030",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "big5",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "big5",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "c163c5e9a4a4a4e5",
+      "expected": "繁體中文",
+      "decoded": "繁體中文",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "big5",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "shift_jis",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "shift_jis",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "shift_jis",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "euc-jp",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "euc-jp",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "c6fccbdcb8ec",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-jp",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "euc-kr",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "euc-kr",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "c7d1b1b9beee",
+      "expected": "한국어",
+      "decoded": "한국어",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-kr",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "iso-8859-1",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "iso-8859-1",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "436166e9",
+      "expected": "Café",
+      "decoded": "Café",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "iso-8859-1",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "windows-1252",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "windows-1252",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "436166e920802096",
+      "expected": "Café € –",
+      "decoded": "Café € –",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "windows-1252",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "cp437",
+      "nativeTextDecoder": false,
+      "resolved": {
+        "codec": "cp437",
+        "fallbackUsed": true,
+        "warnings": [
+          "label \"cp437\" unsupported natively; controlled cp437 table fallback"
+        ]
+      },
+      "resolvedError": null,
+      "bytesHex": "63616682",
+      "expected": "café",
+      "decoded": "café",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "cp437",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [
+          "label \"cp437\" unsupported natively; controlled cp437 table fallback"
+        ],
+        "fallbackUsed": true
+      },
+      "pass": true
+    },
+    {
+      "label": "cp932",
+      "nativeTextDecoder": false,
+      "resolved": {
+        "codec": "shift_jis",
+        "fallbackUsed": true,
+        "warnings": [
+          "label \"cp932\" unsupported natively; controlled fallback to \"shift_jis\""
+        ]
+      },
+      "resolvedError": null,
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "shift_jis",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [
+          "label \"cp932\" unsupported natively; controlled fallback to \"shift_jis\""
+        ],
+        "fallbackUsed": true
+      },
+      "pass": true
+    },
+    {
+      "label": "eucjp",
+      "nativeTextDecoder": false,
+      "resolved": {
+        "codec": "euc-jp",
+        "fallbackUsed": true,
+        "warnings": [
+          "label \"eucjp\" unsupported natively; controlled fallback to \"euc-jp\""
+        ]
+      },
+      "resolvedError": null,
+      "bytesHex": "c6fccbdcb8ec",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-jp",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [
+          "label \"eucjp\" unsupported natively; controlled fallback to \"euc-jp\""
+        ],
+        "fallbackUsed": true
+      },
+      "pass": true
+    },
+    {
+      "label": "gb2312",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "gb18030",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "d6d0cec4b2e2cad4",
+      "expected": "中文测试",
+      "decoded": "中文测试",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "gb18030",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "x-sjis",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "shift_jis",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "93fa967b8cea",
+      "expected": "日本語",
+      "decoded": "日本語",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "shift_jis",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    },
+    {
+      "label": "ks_c_5601-1987",
+      "nativeTextDecoder": true,
+      "resolved": {
+        "codec": "euc-kr",
+        "fallbackUsed": false,
+        "warnings": []
+      },
+      "resolvedError": null,
+      "bytesHex": "c7d1b1b9beee",
+      "expected": "한국어",
+      "decoded": "한국어",
+      "decodeError": null,
+      "diagnostic": {
+        "declared": null,
+        "codec": "euc-kr",
+        "source": "override",
+        "replacementCount": 0,
+        "warnings": [],
+        "fallbackUsed": false
+      },
+      "pass": true
+    }
+  ],
+  "extra": {
+    "fourByte": {
+      "expected": "𠀀",
+      "decoded": "𠀀",
+      "codec": "gb18030",
+      "pass": true
+    },
+    "iso0x80": {
+      "strictIsoExpected": "",
+      "strictIsoDecoded": "",
+      "strictIsoPass": true,
+      "windows1252Expected": "€",
+      "windows1252Decoded": "€",
+      "windows1252Pass": true
+    },
+    "gbkFourByteSameAsGb18030": {
+      "hex": "81308130",
+      "decoded": "",
+      "codePoints": [
+        "U+80"
+      ],
+      "codec": "gb18030",
+      "singleCodePoint": true
+    }
+  }
+}

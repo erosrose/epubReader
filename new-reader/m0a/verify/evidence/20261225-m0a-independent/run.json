@@ -1,0 +1,537 @@
+{
+  "manifest": {
+    "schema": "m0a-independent-run/v1",
+    "runId": "/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/verify/evidence/20261225-m0a-independent",
+    "timestamp": "2026-12-25T08:17:47.010Z",
+    "node": "v26.15.1",
+    "browser": "chromium",
+    "oracleGeneratorSha": "ce0df3e8e71515150e9f12dbd62d62be8d81c428c7f056c0041cf73288ca42d7",
+    "dist": "/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/dist",
+    "apiSurface": [
+      {
+        "path": "/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/dist/index.js",
+        "keys": [
+          "DecodeFailedError",
+          "MiniZip",
+          "OverlayRenderer",
+          "ReaderErrorImpl",
+          "ReaderStateMachine",
+          "SelectionHandle",
+          "StateError",
+          "UnsupportedEncodingError",
+          "ZipError",
+          "anchorPointForRects",
+          "applyColumnsPagination",
+          "applyFixedScale",
+          "applyScrolledMode",
+          "boundingBox",
+          "canonicalizeLabel",
+          "caretRangeAtContentPoint",
+          "cfiFromTextNode",
+          "clampPointToRect",
+          "clearCssHighlights",
+          "clipRectToRect",
+          "columnAxisOf",
+          "columnPageForRect",
+          "computeViewTransform",
+          "contentClientToHost",
+          "contentPoint",
+          "contentPointToHostPoint",
+          "contentRectsFromRange",
+          "contentRectsFromSelection",
+          "contentRootOf",
+          "contentViewportRectInHost",
+          "cp437Decode",
+          "crc32",
+          "createDisposable",
+          "createEventBus",
+          "currentColumnPage",
+          "decodeCss",
+          "decodeHtml",
+          "decodeText",
+          "decodeXmlLike",
+          "decodeZipName",
+          "decodeZipNameWithRecovery",
+          "delay",
+          "detectBom",
+          "detectEncoding",
+          "digestDocument",
+          "ensureKnownZipFallback",
+          "findTextRange",
+          "goToColumnPage",
+          "hasColumnsInjection",
+          "hasCssHighlight",
+          "hitTest",
+          "hitTestAnnotationRanges",
+          "hostClientToContentClient",
+          "hostLayoutPointToVisual",
+          "hostPointToContentPoint",
+          "iso88591Decode",
+          "loadSandboxedIframe",
+          "looksLikeUtf16",
+          "makeRect",
+          "measureColumns",
+          "measureScrolled",
+          "mimeForPath",
+          "nextFrame",
+          "normalizeArchivePath",
+          "normalizeDelivery",
+          "normalizeHtmlDelivery",
+          "normalizeXmlDelivery",
+          "openBook",
+          "parseExtraFields",
+          "parseTagAttributes",
+          "parseViewportMeta",
+          "parseZip",
+          "prepareDocument",
+          "rangeFromCfiLite",
+          "readerError",
+          "readerFactory",
+          "removeCssHighlight",
+          "removePagination",
+          "resolveArchivePath",
+          "resolveCfiLite",
+          "resolveLabel",
+          "rewriteCssUrls",
+          "rewriteXhtmlUrls",
+          "sameDigest",
+          "scrollContentTo",
+          "setCssHighlight",
+          "sniffCssCharsetBytes",
+          "sniffMetaBytes",
+          "sniffXmlDeclBytes",
+          "stripCssCharset",
+          "supportsCssHighlights",
+          "toHostRects",
+          "toReaderError",
+          "transformForIframe",
+          "transformRect",
+          "visualPointToHostLayout",
+          "visualViewportVisibleRect",
+          "waitForStableLayout"
+        ],
+        "error": null
+      }
+    ]
+  },
+  "counts": {
+    "pass": 45,
+    "info": 1
+  },
+  "results": [
+    {
+      "group": "V1",
+      "id": "enc-utf8",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名 Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"UTF-8\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名 Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":230}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-utf8-bom",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名 Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"UTF-8\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名 Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":230}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-utf16le-bom",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名 Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"UTF-16\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-16\"],\"codecIn\":[\"utf-16le\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"UTF-16\"],\"codecIn\":[\"utf-16le\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"UTF-16\"],\"codecIn\":[\"utf-16le\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名 Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":230}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-utf16be-bom",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名 Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"UTF-16\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-16\"],\"codecIn\":[\"utf-16be\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"UTF-16\"],\"codecIn\":[\"utf-16be\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"UTF-16\"],\"codecIn\":[\"utf-16be\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名 Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16be\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16be\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16be\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16be\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-16\",\"codec\":\"utf-16be\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":230}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-gbk",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"gbk\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"gb18030\",\"gbk\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"gb18030\",\"gbk\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"gb18030\",\"gbk\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":227}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-gb18030",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"书名𝄞边界􏿿结束\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"gb18030\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"gb18030\"],\"codecIn\":[\"gb18030\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"gb18030\"],\"codecIn\":[\"gb18030\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"gb18030\"],\"codecIn\":[\"gb18030\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gb18030\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gb18030\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gb18030\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gb18030\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gb18030\",\"codec\":\"gb18030\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":229}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-big5",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"測試書名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：測試文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"細明體\"],\"notContains\":[\"@charset \\\"big5\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"big5\"],\"codecIn\":[\"big5\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"big5\"],\"codecIn\":[\"big5\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"big5\"],\"codecIn\":[\"big5\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"測試書名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"big5\",\"codec\":\"big5\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"big5\",\"codec\":\"big5\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"big5\",\"codec\":\"big5\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"big5\",\"codec\":\"big5\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"big5\",\"codec\":\"big5\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":227}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-shift-jis",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"書名テスト\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：テスト文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"明朝\"],\"notContains\":[\"@charset \\\"shift_jis\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"shift_jis\"],\"codecIn\":[\"shift_jis\",\"sjis\",\"windows-31j\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"shift_jis\"],\"codecIn\":[\"shift_jis\",\"sjis\",\"windows-31j\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"shift_jis\"],\"codecIn\":[\"shift_jis\",\"sjis\",\"windows-31j\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"書名テスト\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"shift_jis\",\"codec\":\"shift_jis\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"shift_jis\",\"codec\":\"shift_jis\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"shift_jis\",\"codec\":\"shift_jis\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"shift_jis\",\"codec\":\"shift_jis\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"shift_jis\",\"codec\":\"shift_jis\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":229}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-euc-jp",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"書名テスト\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：テスト文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"明朝\"],\"notContains\":[\"@charset \\\"euc-jp\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"euc-jp\"],\"codecIn\":[\"euc-jp\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"euc-jp\"],\"codecIn\":[\"euc-jp\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"euc-jp\"],\"codecIn\":[\"euc-jp\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"書名テスト\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"euc-jp\",\"codec\":\"euc-jp\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"euc-jp\",\"codec\":\"euc-jp\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"euc-jp\",\"codec\":\"euc-jp\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"euc-jp\",\"codec\":\"euc-jp\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"euc-jp\",\"codec\":\"euc-jp\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":229}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-euc-kr",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"제목\",\"tocExact\":[\"제1장\"],\"chapterTextContains\":[\"제1장 본문입니다.\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"바탕\"],\"notContains\":[\"@charset \\\"euc-kr\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"euc-kr\"],\"codecIn\":[\"euc-kr\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"euc-kr\"],\"codecIn\":[\"euc-kr\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"euc-kr\"],\"codecIn\":[\"euc-kr\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"제목\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"euc-kr\",\"codec\":\"euc-kr\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"euc-kr\",\"codec\":\"euc-kr\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"euc-kr\",\"codec\":\"euc-kr\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"euc-kr\",\"codec\":\"euc-kr\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"euc-kr\",\"codec\":\"euc-kr\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"제1장\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":226}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-iso-8859-1",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"Café\",\"tocExact\":[\"Chapitre 1\"],\"chapterTextContains\":[\"Café crème\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"Café\"],\"notContains\":[\"@charset \\\"iso-8859-1\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"iso-8859-1\"],\"codecIn\":[\"iso-8859-1\",\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"iso-8859-1\"],\"codecIn\":[\"iso-8859-1\",\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"iso-8859-1\"],\"codecIn\":[\"iso-8859-1\",\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"Chapitre 1\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":235}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-iso-c1",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"Café\",\"tocExact\":[\"Chapitre 1\"],\"chapterTextVariantByCodec\":{\"windows-1252\":\"Café €‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ\",\"iso-8859-1\":\"Café \"},\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"iso-8859-1\"],\"codecIn\":[\"iso-8859-1\",\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[\"C1 control bytes (0x80-0x9F x32) under strict ISO-8859-1; source may actually be windows-1252\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"iso-8859-1\",\"codec\":\"iso-8859-1\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"Chapitre 1\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":262}"
+    },
+    {
+      "group": "V1",
+      "id": "enc-windows-1252",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"Café €\",\"tocExact\":[\"Chapitre 1\"],\"chapterTextContains\":[\"Café € ™\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"Café\"],\"notContains\":[\"@charset \\\"windows-1252\\\"\"]}],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"windows-1252\"],\"codecIn\":[\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"META-INF/container.xml\":{\"declaredIn\":[\"windows-1252\"],\"codecIn\":[\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/toc.ncx\":{\"declaredIn\":[\"windows-1252\"],\"codecIn\":[\"windows-1252\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"Café €\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"windows-1252\",\"codec\":\"windows-1252\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"windows-1252\",\"codec\":\"windows-1252\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"windows-1252\",\"codec\":\"windows-1252\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"windows-1252\",\"codec\":\"windows-1252\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"windows-1252\",\"codec\":\"windows-1252\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"Chapitre 1\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":235}"
+    },
+    {
+      "group": "V1",
+      "id": "html-meta-charset",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/chapter1.html\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"gb18030\"],\"sourceIn\":[\"meta-charset\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.html\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"meta-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":188}"
+    },
+    {
+      "group": "V1",
+      "id": "html-meta-http-equiv",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"測試書名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：測試文字。\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"xml-decl\"],\"replacementCount\":0,\"warningsMin\":0},\"OEBPS/chapter1.html\":{\"declaredIn\":[\"big5\"],\"codecIn\":[\"big5\"],\"sourceIn\":[\"meta-http-equiv\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"測試書名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.html\":{\"declared\":\"big5\",\"codec\":\"big5\",\"source\":\"meta-http-equiv\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":233}"
+    },
+    {
+      "group": "V1",
+      "id": "conflict-bom-utf8-decl-gbk",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名 Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名 Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gbk\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-8 BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gbk\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-8 BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gbk\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-8 BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gbk\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-8 BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gbk\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-8 BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":230}"
+    },
+    {
+      "group": "V1",
+      "id": "conflict-bom-utf16le-decl-gbk",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名 Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"utf-16le\",\"utf-16\"],\"sourceIn\":[\"bom\"],\"replacementCount\":0,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名 Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gbk\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-16LE BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gbk\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-16LE BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gbk\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-16LE BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gbk\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-16LE BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gbk\",\"codec\":\"utf-16le\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[\"bom-decl-conflict: UTF-16LE BOM overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":230}"
+    },
+    {
+      "group": "V1",
+      "id": "nodecl-utf8",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[null],\"codecIn\":[\"utf-8\"],\"sourceIn\":[\"default\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":null,\"codec\":\"utf-8\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":null,\"codec\":\"utf-8\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":null,\"codec\":\"utf-8\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":null,\"codec\":\"utf-8\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":186}"
+    },
+    {
+      "group": "V1",
+      "id": "nodecl-gbk",
+      "run": "default-strict",
+      "status": "pass",
+      "detail": "rejected",
+      "expected": "{\"outcome\":\"error\",\"errorCodeIn\":[\"DECODE_FAILED\",\"OPEN_FAILED\",\"UNSUPPORTED_ENCODING\"],\"encodingsOptional\":{\"OEBPS/content.opf\":{\"replacementCount\":0,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"DECODE_FAILED\",\"errorMessage\":\"Strict decoding failed for codec utf-8: The encoded data was not valid for encoding utf-8\"}"
+    },
+    {
+      "group": "V1",
+      "id": "nodecl-gbk",
+      "run": "defaultEncoding-gbk",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[null],\"codecIn\":[\"gb18030\",\"gbk\"],\"sourceIn\":[\"default\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":null,\"codec\":\"gb18030\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":null,\"codec\":\"gb18030\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":null,\"codec\":\"gb18030\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":null,\"codec\":\"gb18030\",\"source\":\"default\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":188}"
+    },
+    {
+      "group": "V1",
+      "id": "utf32le-bom",
+      "run": "default",
+      "status": "pass",
+      "detail": "rejected with expected code class",
+      "expected": "[\"UNSUPPORTED_ENCODING\",\"DECODE_FAILED\",\"OPEN_FAILED\",\"MISSING_OPF\"]",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"UNSUPPORTED_ENCODING\",\"errorMessage\":\"UTF-32 BOM (utf-32le) is detected but unsupported; refusing to misdecode as UTF-16\"}"
+    },
+    {
+      "group": "V1",
+      "id": "utf32be-bom",
+      "run": "default",
+      "status": "pass",
+      "detail": "rejected with expected code class",
+      "expected": "[\"UNSUPPORTED_ENCODING\",\"DECODE_FAILED\",\"OPEN_FAILED\",\"MISSING_OPF\"]",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"UNSUPPORTED_ENCODING\",\"errorMessage\":\"UTF-32 BOM (utf-32be) is detected but unsupported; refusing to misdecode as UTF-16\"}"
+    },
+    {
+      "group": "V1",
+      "id": "invalid-gbk",
+      "run": "strict",
+      "status": "pass",
+      "detail": "rejected",
+      "expected": "{\"outcome\":\"error\",\"errorCodeIn\":[\"DECODE_FAILED\",\"OPEN_FAILED\",\"MISSING_SECTION\"],\"encodingsOptional\":{\"OEBPS/chapter1.xhtml\":{\"replacementCount\":0,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"DECODE_FAILED\",\"errorMessage\":\"Strict decoding failed for codec gb18030: The encoded data was not valid for encoding gbk\"}"
+    },
+    {
+      "group": "V1",
+      "id": "invalid-gbk",
+      "run": "lenient",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"�\"],\"noFFFD\":false,\"encodingsOptional\":{\"OEBPS/chapter1.xhtml\":{\"replacementCountMin\":1,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":1,\"warnings\":[\"lenient decoding produced 1 replacement character(s) (U+FFFD)\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":228}"
+    },
+    {
+      "group": "V1",
+      "id": "invalid-utf8",
+      "run": "strict",
+      "status": "pass",
+      "detail": "rejected",
+      "expected": "{\"outcome\":\"error\",\"errorCodeIn\":[\"DECODE_FAILED\",\"OPEN_FAILED\",\"MISSING_SECTION\"],\"encodingsOptional\":{\"OEBPS/chapter1.xhtml\":{\"replacementCount\":0,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"DECODE_FAILED\",\"errorMessage\":\"Strict decoding failed for codec utf-8: The encoded data was not valid for encoding utf-8\"}"
+    },
+    {
+      "group": "V1",
+      "id": "invalid-utf8",
+      "run": "lenient",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"�\"],\"noFFFD\":false,\"encodingsOptional\":{\"OEBPS/chapter1.xhtml\":{\"replacementCountMin\":1,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":1,\"warnings\":[\"lenient decoding produced 1 replacement character(s) (U+FFFD)\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":226}"
+    },
+    {
+      "group": "V1",
+      "id": "decl-utf8-actually-gbk",
+      "run": "strict",
+      "status": "pass",
+      "detail": "rejected",
+      "expected": "{\"outcome\":\"error\",\"errorCodeIn\":[\"DECODE_FAILED\",\"OPEN_FAILED\",\"MISSING_SECTION\"],\"encodingsOptional\":{\"OEBPS/chapter1.xhtml\":{\"replacementCount\":0,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"DECODE_FAILED\",\"errorMessage\":\"Strict decoding failed for codec utf-8: The encoded data was not valid for encoding utf-8\"}"
+    },
+    {
+      "group": "V1",
+      "id": "decl-utf8-actually-gbk",
+      "run": "lenient",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"�\"],\"noFFFD\":false,\"encodingsOptional\":{\"OEBPS/chapter1.xhtml\":{\"replacementCountMin\":1,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":12,\"warnings\":[\"lenient decoding produced 12 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 12 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":12,\"warnings\":[\"lenient decoding produced 12 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 12 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":25,\"warnings\":[\"lenient decoding produced 25 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 25 U+FFFD; decoded as gb18030 (1 U+FFFD) and kept declared label\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":4,\"warnings\":[\"lenient decoding produced 4 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 4 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":228}"
+    },
+    {
+      "group": "V1",
+      "id": "decl-utf8-gbk-bytes",
+      "run": "strict",
+      "status": "pass",
+      "detail": "rejected",
+      "expected": "{\"outcome\":\"error\",\"errorCodeIn\":[\"DECODE_FAILED\",\"OPEN_FAILED\"]}",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"DECODE_FAILED\",\"errorMessage\":\"Strict decoding failed for codec utf-8: The encoded data was not valid for encoding utf-8\"}"
+    },
+    {
+      "group": "V1",
+      "id": "decl-utf8-gbk-bytes",
+      "run": "lenient",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"noFFFD\":false,\"encodingsOptional\":{\"OEBPS/content.opf\":{\"replacementCountMin\":1,\"warningsMin\":1}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":12,\"warnings\":[\"lenient decoding produced 12 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 12 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":12,\"warnings\":[\"lenient decoding produced 12 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 12 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":24,\"warnings\":[\"lenient decoding produced 24 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 24 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":4,\"warnings\":[\"lenient decoding produced 4 replacement character(s) (U+FFFD)\",\"lenient recovery: declared utf-8 produced 4 U+FFFD; decoded as gb18030 (0 U+FFFD) and kept declared label\"],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\"}"
+    },
+    {
+      "group": "V1",
+      "id": "decl-unknown-label",
+      "run": "default",
+      "status": "pass",
+      "detail": "rejected with expected code class",
+      "expected": "[\"UNSUPPORTED_ENCODING\",\"DECODE_FAILED\",\"OPEN_FAILED\"]",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"UNSUPPORTED_ENCODING\",\"errorMessage\":\"Unknown encoding label \\\"x-unknown-enc\\\"\"}"
+    },
+    {
+      "group": "V1",
+      "id": "override-priority",
+      "run": "override-opf-only",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"²âÊÔÊéÃû\",\"tocExact\":[\"第一章\"],\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"gbk\"],\"codecIn\":[\"windows-1252\"],\"sourceIn\":[\"override\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"²âÊÔÊéÃû\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gbk\",\"codec\":\"windows-1252\",\"source\":\"override\",\"replacementCount\":0,\"warnings\":[\"override \\\"windows-1252\\\" overrides declared \\\"gbk\\\"\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\"}"
+    },
+    {
+      "group": "V1",
+      "id": "override-beats-bom",
+      "run": "override-windows-1252",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"ä¹¦å\",\"noFFFD\":true,\"encodings\":{\"OEBPS/content.opf\":{\"declaredIn\":[\"UTF-8\"],\"codecIn\":[\"windows-1252\"],\"sourceIn\":[\"override\"],\"replacementCount\":0,\"warningsMin\":0}}}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"ä¹¦å\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"windows-1252\",\"source\":\"override\",\"replacementCount\":0,\"warnings\":[\"override \\\"windows-1252\\\" conflicts with BOM utf-8\",\"override \\\"windows-1252\\\" overrides declared \\\"UTF-8\\\"\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\"}"
+    },
+    {
+      "group": "V1",
+      "id": "css-late-charset",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"测试书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"gbk\\\"\"]}],\"noFFFD\":true}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"测试书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"gbk\",\"codec\":\"gb18030\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":null,\"codec\":\"gb18030\",\"source\":\"hint\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":227}"
+    },
+    {
+      "group": "V1",
+      "id": "css-bom-utf8",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"noFFFD\":true,\"cssContains\":[{\"path\":\"OEBPS/style.css\",\"contains\":[\"宋体\"],\"notContains\":[\"@charset \\\"UTF-8\\\"\"]}]}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/chapter1.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"bom\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\"}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-bit11",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"zipNames\":[{\"rawNameHex\":\"4f454250532fe7acac31e7aba02e7868746d6c\",\"expectedDecoded\":\"OEBPS/第1章.xhtml\",\"warningsMin\":0}]}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/第1章.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":225}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-7075-valid",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"zipNames\":[{\"rawNameHex\":\"4f454250532fb5da31d5c22e7868746d6c\",\"expectedDecoded\":\"OEBPS/第1章.xhtml\",\"warningsMin\":0}]}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/第1章.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":225}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-7075-badcrc",
+      "run": "default",
+      "status": "pass",
+      "detail": "rejected with expected code class",
+      "expected": "[\"MISSING_SECTION\",\"RESOURCE_MISSING\",\"OPEN_FAILED\",\"MISSING_OPF\"]",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"RESOURCE_MISSING\",\"errorMessage\":\"Spine resource not found in archive: OEBPS/第1章.xhtml\"}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-cp437-legacy",
+      "run": "default",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"Café\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"Café crème\"],\"noFFFD\":true,\"zipNames\":[{\"rawNameHex\":\"4f454250532f636166822e7868746d6c\",\"expectedDecoded\":\"OEBPS/café.xhtml\",\"warningsMin\":0}]}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"Café\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/café.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":228}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-gbk-legacy",
+      "run": "default-cp437",
+      "status": "pass",
+      "detail": "rejected with expected code class",
+      "expected": "[\"MISSING_SECTION\",\"RESOURCE_MISSING\",\"OPEN_FAILED\",\"MISSING_OPF\"]",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"RESOURCE_MISSING\",\"errorMessage\":\"Spine resource not found in archive: OEBPS/第1章.xhtml\"}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-gbk-legacy",
+      "run": "fallback-gbk",
+      "status": "pass",
+      "detail": "ok",
+      "expected": "{\"outcome\":\"success\",\"title\":\"书名\",\"tocExact\":[\"第一章\"],\"chapterTextContains\":[\"第一段：测试文字。\"],\"noFFFD\":true,\"zipNames\":[{\"rawNameHex\":\"4f454250532fb5da31d5c22e7868746d6c\",\"expectedDecoded\":\"OEBPS/第1章.xhtml\",\"warningsMin\":1}]}",
+      "actual": "{\"outcome\":\"success\",\"errorCode\":null,\"errorMessage\":null,\"title\":\"书名\",\"encodings\":{\"META-INF/container.xml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: mimetype)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: META-INF/container.xml)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/content.opf)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/toc.ncx)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/style.css)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/第1章.xhtml)\"],\"fallbackUsed\":false},\"OEBPS/content.opf\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: mimetype)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: META-INF/container.xml)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/content.opf)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/toc.ncx)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/style.css)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/第1章.xhtml)\"],\"fallbackUsed\":false},\"OEBPS/toc.ncx\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: mimetype)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: META-INF/container.xml)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/content.opf)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/toc.ncx)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/style.css)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/第1章.xhtml)\"],\"fallbackUsed\":false},\"OEBPS/第1章.xhtml\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"xml-decl\",\"replacementCount\":0,\"warnings\":[\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: mimetype)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: META-INF/container.xml)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/content.opf)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/toc.ncx)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/style.css)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/第1章.xhtml)\"],\"fallbackUsed\":false},\"OEBPS/style.css\":{\"declared\":\"UTF-8\",\"codec\":\"utf-8\",\"source\":\"css-charset\",\"replacementCount\":0,\"warnings\":[\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: mimetype)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: META-INF/container.xml)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/content.opf)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/toc.ncx)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/style.css)\",\"zip-name: entry decoded with explicit fallback (gbk), lossy legacy path (entry: OEBPS/第1章.xhtml)\"],\"fallbackUsed\":false}},\"toc\":[\"第一章\"],\"key\":\"OEBPS/content.opf\",\"chapterTextLength\":225}"
+    },
+    {
+      "group": "V1",
+      "id": "zip-utf8-nobit11",
+      "run": "default",
+      "status": "pass",
+      "detail": "rejected with expected code class",
+      "expected": "[\"MISSING_SECTION\",\"RESOURCE_MISSING\",\"OPEN_FAILED\",\"MISSING_OPF\"]",
+      "actual": "{\"outcome\":\"error\",\"errorCode\":\"RESOURCE_MISSING\",\"errorMessage\":\"Spine resource not found in archive: OEBPS/第1章.xhtml\"}"
+    },
+    {
+      "group": "V7",
+      "id": "surface",
+      "run": "-",
+      "status": "info",
+      "detail": "exported API surface of dist",
+      "expected": "readerFactory / openBook present",
+      "actual": "[{\"path\":\"/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/dist/index.js\",\"keys\":[\"DecodeFailedError\",\"MiniZip\",\"OverlayRenderer\",\"ReaderErrorImpl\",\"ReaderStateMachine\",\"SelectionHandle\",\"StateError\",\"UnsupportedEncodingError\",\"ZipError\",\"anchorPointForRects\",\"applyColumnsPagination\",\"applyFixedScale\",\"applyScrolledMode\",\"boundingBox\",\"canonicalizeLabel\",\"caretRangeAtContentPoint\",\"cfiFromTextNode\",\"clampPointToRect\",\"clearCssHighlights\",\"clipRectToRect\",\"columnAxisOf\",\"columnPageForRect\",\"computeViewTransform\",\"contentClientToHost\",\"contentPoint\",\"contentPointToHostPoint\",\"contentRectsFromRange\",\"contentRectsFromSelection\",\"contentRootOf\",\"contentViewportRectInHost\",\"cp437Decode\",\"crc32\",\"createDisposable\",\"createEventBus\",\"currentColumnPage\",\"decodeCss\",\"decodeHtml\",\"decodeText\",\"decodeXmlLike\",\"decodeZipName\",\"decodeZipNameWithRecovery\",\"delay\",\"detectBom\",\"detectEncoding\",\"digestDocument\",\"ensureKnownZipFallback\",\"findTextRange\",\"goToColumnPage\",\"hasColumnsInjection\",\"hasCssHighlight\",\"hitTest\",\"hitTestAnnotationRanges\",\"hostClientToContentClient\",\"hostLayoutPointToVisual\",\"hostPointToContentPoint\",\"iso88591Decode\",\"loadSandboxedIframe\",\"looksLikeUtf16\",\"makeRect\",\"measureColumns\",\"measureScrolled\",\"mimeForPath\",\"nextFrame\",\"normalizeArchivePath\",\"normalizeDelivery\",\"normalizeHtmlDelivery\",\"normalizeXmlDelivery\",\"openBook\",\"parseExtraFields\",\"parseTagAttributes\",\"parseViewportMeta\",\"parseZip\",\"prepareDocument\",\"rangeFromCfiLite\",\"readerError\",\"readerFactory\",\"removeCssHighlight\",\"removePagination\",\"resolveArchivePath\",\"resolveCfiLite\",\"resolveLabel\",\"rewriteCssUrls\",\"rewriteXhtmlUrls\",\"sameDigest\",\"scrollContentTo\",\"setCssHighlight\",\"sniffCssCharsetBytes\",\"sniffMetaBytes\",\"sniffXmlDeclBytes\",\"stripCssCharset\",\"supportsCssHighlights\",\"toHostRects\",\"toReaderError\",\"transformForIframe\",\"transformRect\",\"visualPointToHostLayout\",\"visualViewportVisibleRect\",\"waitForStableLayout\"]}]"
+    },
+    {
+      "group": "V7",
+      "id": "factory-methods",
+      "run": "-",
+      "status": "pass",
+      "detail": "open=true openBook=true",
+      "expected": "open + openBook",
+      "actual": "{\"hasOpen\":true,\"hasOpenBook\":true}"
+    },
+    {
+      "group": "V7",
+      "id": "eventbus-readonly",
+      "run": "-",
+      "status": "pass",
+      "detail": "event bus members: on,once,off,onAny,size,constructor,__defineGetter__,__defineSetter__,hasOwnProperty,__lookupGetter__,__lookupSetter__,isPrototypeOf,propertyIsEnumerable,toString,valueOf,__proto__,toLocaleString",
+      "expected": "no emit()",
+      "actual": "{\"hasEmit\":false}"
+    },
+    {
+      "group": "V7",
+      "id": "dispose-idempotent",
+      "run": "-",
+      "status": "pass",
+      "detail": "dispose twice concurrently",
+      "expected": "both resolve",
+      "actual": "[\"fulfilled\",\"fulfilled\"]"
+    }
+  ]
+}

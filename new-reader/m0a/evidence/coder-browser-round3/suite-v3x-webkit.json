@@ -1,0 +1,98 @@
+{
+  "suite": "v3x",
+  "browser": "webkit",
+  "version": "26.4",
+  "checks": [
+    {
+      "name": "late-font-paginated",
+      "pass": true,
+      "detail": "{\"flow\":\"paginated\",\"turnsBefore\":5,\"phase1\":{\"faceStatus\":\"loaded\",\"loaded\":true,\"before\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/5|0:0\",\"page\":5,\"totalPages\":22,\"percentage\":0.23809523809523808},\"after\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/4|0:140\",\"page\":6,\"totalPages\":30,\"percentage\":0.20689655172413793},\"sigBefore\":\"6600x150\",\"sigAfter\":\"9000x150\",\"layoutChanged\":true,\"scrollBefore\":0,\"scrollAfter\":0,\"scrollHeld\":true,\"anchorCfi\":\"cfi-lite:/2/5|0:0\",\"anchorParaId\":null,\"anchorTopBefore\":null,\"topParagraphAfter\":\"lf0\",\"anchorRect\":{\"left\":0,\"top\":84,\"right\":11,\"bottom\":105},\"anchorDrift\":null,\"anchorVisible\":true,\"anchoredToAnchor\":false,\"pass\":true},\"phase2\":{\"faceStatus\":\"loaded\",\"loaded\":true,\"before\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/4|0:140\",\"page\":6,\"totalPages\":30,\"percentage\":0.20689655172413793},\"after\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/4|0:55\",\"page\":5,\"totalPages\":29,\"percentage\":0.17857142857142858},\"sigBefore\":\"6600x150\",\"sigAfter\":\"8700x150\",\"layoutChanged\":true,\"scrollBefore\":0,\"scrollAfter\":0,\"scrollHeld\":true,\"anchorCfi\":\"cfi-lite:/2/4|0:140\",\"anchorParaId\":null,\"anchorTopBefore\":null,\"topParagraphAfter\":\"lf0\",\"anchorRect\":{\"left\":198,\"top\":94,\"right\":216,\"bottom\":120},\"anchorDrift\":null,\"anchorVisible\":true,\"anchoredToAnchor\":false,\"pass\":true}}"
+    },
+    {
+      "name": "late-font-scrolled",
+      "pass": true,
+      "detail": "{\"flow\":\"scrolled\",\"turnsBefore\":5,\"phase1\":{\"faceStatus\":\"loaded\",\"loaded\":true,\"before\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/5|0:0\",\"page\":5,\"totalPages\":23,\"percentage\":0.23452157598499063},\"after\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/5|0:0\",\"page\":6,\"totalPages\":29,\"percentage\":0.23014306857424766},\"sigBefore\":\"300x3348\",\"sigAfter\":\"300x4204\",\"layoutChanged\":true,\"scrollBefore\":750,\"scrollAfter\":933,\"scrollHeld\":false,\"anchorCfi\":\"cfi-lite:/2/5|0:0\",\"anchorParaId\":\"lf3\",\"anchorTopBefore\":13,\"topParagraphAfter\":\"lf3\",\"anchorRect\":{\"left\":8,\"top\":19,\"right\":19,\"bottom\":39},\"anchorDrift\":6,\"anchorVisible\":true,\"anchoredToAnchor\":true,\"pass\":true},\"phase2\":{\"faceStatus\":\"loaded\",\"loaded\":true,\"before\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/5|0:0\",\"page\":5,\"totalPages\":23,\"percentage\":0.23420888055034397},\"after\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/2/5|0:0\",\"page\":6,\"totalPages\":26,\"percentage\":0.23110865968008826},\"sigBefore\":\"300x3348\",\"sigAfter\":\"300x3776\",\"layoutChanged\":true,\"scrollBefore\":749,\"scrollAfter\":838,\"scrollHeld\":false,\"anchorCfi\":\"cfi-lite:/2/5|0:0\",\"anchorParaId\":\"lf3\",\"anchorTopBefore\":14,\"topParagraphAfter\":\"lf3\",\"anchorRect\":{\"left\":8,\"top\":20,\"right\":22,\"bottom\":45},\"anchorDrift\":6,\"anchorVisible\":true,\"anchoredToAnchor\":true,\"pass\":true}}"
+    },
+    {
+      "name": "media-paginated",
+      "pass": true,
+      "detail": "{\"flow\":\"paginated\",\"images\":[{\"id\":\"img-no-size\",\"complete\":true,\"naturalWidth\":1,\"w\":320,\"h\":320},{\"id\":\"img-sized\",\"complete\":true,\"naturalWidth\":1,\"w\":120,\"h\":60}],\"table\":{\"w\":545,\"h\":278,\"rows\":7},\"floats\":[{\"cls\":\"fl\",\"w\":90,\"h\":90},{\"cls\":\"fr\",\"w\":90,\"h\":70}],\"blockCount\":31,\"totalPages\":10,\"client\":{\"w\":560,\"h\":400,\"scrollW\":5600,\"scrollH\":400},\"pagination\":{\"pageCount\":10,\"pageWidth\":560,\"overflowPages\":0,\"scrollWidth\":5600,\"scrollHeight\":400},\"verticalOverflow\":0,\"extent\":5600,\"maxRight\":5600,\"minLeft\":0,\"elementsOutsideExtent\":[],\"turns\":9,\"pageSeq\":[0,1,2,3,4,5,6,7,8,9],\"cfiRoundTrip\":{\"ok\":10,\"fail\":0},\"hit\":{\"hits\":10,\"miss\":0},\"uniqueCfi\":9,\"endReached\":true}"
+    },
+    {
+      "name": "media-scrolled",
+      "pass": true,
+      "detail": "{\"flow\":\"scrolled\",\"images\":[{\"id\":\"img-no-size\",\"complete\":true,\"naturalWidth\":1,\"w\":320,\"h\":320},{\"id\":\"img-sized\",\"complete\":true,\"naturalWidth\":1,\"w\":120,\"h\":60}],\"table\":{\"w\":545,\"h\":278,\"rows\":7},\"floats\":[{\"cls\":\"fl\",\"w\":90,\"h\":90},{\"cls\":\"fr\",\"w\":90,\"h\":70}],\"blockCount\":31,\"totalPages\":13,\"client\":{\"w\":560,\"h\":300,\"scrollW\":560,\"scrollH\":3631},\"scroll\":{\"scrollW\":560,\"clientW\":560,\"scrollH\":3631,\"clientH\":300},\"horizontalOverflow\":0,\"elementsOutsideWidth\":[],\"cfiRoundTrip\":{\"count\":7,\"ok\":7,\"fail\":[]},\"displayAnchor\":{\"top\":1,\"bottom\":22,\"visible\":true},\"displayHit\":\"mp10\",\"nextStep\":{\"moved\":true,\"y0\":0,\"y1\":300,\"pageAfter\":1}}"
+    },
+    {
+      "name": "spread-helpers-truth-table",
+      "pass": true,
+      "detail": "{\"total\":27,\"fail\":[]}"
+    },
+    {
+      "name": "spread-none-wide",
+      "pass": true,
+      "detail": "{\"name\":\"spread-none-wide\",\"size\":[900,600],\"expectTwo\":false,\"pagination\":{\"pageCount\":4,\"pageWidth\":900,\"spreadTwoPage\":false,\"spreadPages\":4,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":4,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":900,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":3,\"pageSeq\":[0,1,2,3],\"physSeq\":[0,1,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":900,\"phys\":1},{\"page\":2,\"pos\":1800,\"phys\":2},{\"page\":3,\"pos\":2700,\"phys\":3}],\"uniquePages\":4,\"expectedPhysSeq\":[0,1,2,3],\"last\":{\"page\":3,\"totalPages\":4,\"cfi\":\"cfi-lite:/2/24|0:117\",\"nextAgain\":false}}"
+    },
+    {
+      "name": "spread-auto-wide",
+      "pass": true,
+      "detail": "{\"name\":\"spread-auto-wide\",\"size\":[900,600],\"expectTwo\":true,\"pagination\":{\"pageCount\":5,\"pageWidth\":450,\"spreadTwoPage\":true,\"spreadPages\":3,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":3,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":450,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":2,\"pageSeq\":[0,1,2],\"physSeq\":[0,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":900,\"phys\":2},{\"page\":2,\"pos\":1350,\"phys\":3}],\"uniquePages\":3,\"expectedPhysSeq\":[0,2,3],\"last\":{\"page\":2,\"totalPages\":3,\"cfi\":\"cfi-lite:/2/18|0:0\",\"nextAgain\":false},\"lastPhysicalStart\":3,\"lastSpreadClamped\":true}"
+    },
+    {
+      "name": "spread-auto-narrow",
+      "pass": true,
+      "detail": "{\"name\":\"spread-auto-narrow\",\"size\":[700,600],\"expectTwo\":false,\"pagination\":{\"pageCount\":4,\"pageWidth\":700,\"spreadTwoPage\":false,\"spreadPages\":4,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":4,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":700,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":3,\"pageSeq\":[0,1,2,3],\"physSeq\":[0,1,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":700,\"phys\":1},{\"page\":2,\"pos\":1400,\"phys\":2},{\"page\":3,\"pos\":2100,\"phys\":3}],\"uniquePages\":4,\"expectedPhysSeq\":[0,1,2,3],\"last\":{\"page\":3,\"totalPages\":4,\"cfi\":\"cfi-lite:/2/24|0:0\",\"nextAgain\":false}}"
+    },
+    {
+      "name": "spread-landscape-wide",
+      "pass": true,
+      "detail": "{\"name\":\"spread-landscape-wide\",\"size\":[900,600],\"expectTwo\":true,\"pagination\":{\"pageCount\":5,\"pageWidth\":450,\"spreadTwoPage\":true,\"spreadPages\":3,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":3,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":450,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":2,\"pageSeq\":[0,1,2],\"physSeq\":[0,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":900,\"phys\":2},{\"page\":2,\"pos\":1350,\"phys\":3}],\"uniquePages\":3,\"expectedPhysSeq\":[0,2,3],\"last\":{\"page\":2,\"totalPages\":3,\"cfi\":\"cfi-lite:/2/18|0:0\",\"nextAgain\":false},\"lastPhysicalStart\":3,\"lastSpreadClamped\":true}"
+    },
+    {
+      "name": "spread-landscape-tall",
+      "pass": true,
+      "detail": "{\"name\":\"spread-landscape-tall\",\"size\":[600,900],\"expectTwo\":false,\"pagination\":{\"pageCount\":3,\"pageWidth\":600,\"spreadTwoPage\":false,\"spreadPages\":3,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":3,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":600,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":2,\"pageSeq\":[0,1,2],\"physSeq\":[0,1,2],\"scrollChecks\":[{\"page\":1,\"pos\":600,\"phys\":1},{\"page\":2,\"pos\":1200,\"phys\":2}],\"uniquePages\":3,\"expectedPhysSeq\":[0,1,2],\"last\":{\"page\":2,\"totalPages\":3,\"cfi\":\"cfi-lite:/2/18|0:75\",\"nextAgain\":false}}"
+    },
+    {
+      "name": "spread-portrait-tall",
+      "pass": true,
+      "detail": "{\"name\":\"spread-portrait-tall\",\"size\":[600,900],\"expectTwo\":true,\"pagination\":{\"pageCount\":5,\"pageWidth\":300,\"spreadTwoPage\":true,\"spreadPages\":3,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":3,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":300,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":2,\"pageSeq\":[0,1,2],\"physSeq\":[0,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":600,\"phys\":2},{\"page\":2,\"pos\":900,\"phys\":3}],\"uniquePages\":3,\"expectedPhysSeq\":[0,2,3],\"last\":{\"page\":2,\"totalPages\":3,\"cfi\":\"cfi-lite:/2/18|0:0\",\"nextAgain\":false},\"lastPhysicalStart\":3,\"lastSpreadClamped\":true}"
+    },
+    {
+      "name": "spread-portrait-wide",
+      "pass": true,
+      "detail": "{\"name\":\"spread-portrait-wide\",\"size\":[900,600],\"expectTwo\":false,\"pagination\":{\"pageCount\":4,\"pageWidth\":900,\"spreadTwoPage\":false,\"spreadPages\":4,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":4,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":900,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":3,\"pageSeq\":[0,1,2,3],\"physSeq\":[0,1,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":900,\"phys\":1},{\"page\":2,\"pos\":1800,\"phys\":2},{\"page\":3,\"pos\":2700,\"phys\":3}],\"uniquePages\":4,\"expectedPhysSeq\":[0,1,2,3],\"last\":{\"page\":3,\"totalPages\":4,\"cfi\":\"cfi-lite:/2/24|0:117\",\"nextAgain\":false}}"
+    },
+    {
+      "name": "spread-both-narrow",
+      "pass": true,
+      "detail": "{\"name\":\"spread-both-narrow\",\"size\":[360,600],\"expectTwo\":true,\"pagination\":{\"pageCount\":11,\"pageWidth\":180,\"spreadTwoPage\":true,\"spreadPages\":6,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":6,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":180,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":5,\"pageSeq\":[0,1,2,3,4,5],\"physSeq\":[0,2,4,6,8,9],\"scrollChecks\":[{\"page\":1,\"pos\":360,\"phys\":2},{\"page\":2,\"pos\":720,\"phys\":4},{\"page\":3,\"pos\":1080,\"phys\":6}],\"uniquePages\":6,\"expectedPhysSeq\":[0,2,4,6,8,9],\"last\":{\"page\":5,\"totalPages\":6,\"cfi\":\"cfi-lite:/2/22|0:105\",\"nextAgain\":false},\"lastPhysicalStart\":9,\"lastSpreadClamped\":true}"
+    },
+    {
+      "name": "spread-rtl-two-page",
+      "pass": true,
+      "detail": "{\"name\":\"spread-rtl-two-page\",\"size\":[900,600],\"expectTwo\":true,\"pagination\":{\"pageCount\":5,\"pageWidth\":450,\"spreadTwoPage\":true,\"spreadPages\":3,\"axis\":\"horizontal-rtl\",\"overflowPages\":0},\"page0\":0,\"totalPages\":3,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":450,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":2,\"pageSeq\":[0,1,2],\"physSeq\":[0,2,3],\"scrollChecks\":[{\"page\":1,\"pos\":900,\"phys\":2},{\"page\":2,\"pos\":1350,\"phys\":3}],\"uniquePages\":3,\"expectedPhysSeq\":[0,2,3],\"last\":{\"page\":2,\"totalPages\":3,\"cfi\":\"cfi-lite:/2/18|0:0\",\"nextAgain\":false},\"lastPhysicalStart\":3,\"lastSpreadClamped\":true,\"direction\":\"rtl\",\"axis\":\"horizontal-rtl\"}"
+    },
+    {
+      "name": "spread-single-page",
+      "pass": true,
+      "detail": "{\"name\":\"spread-single-page\",\"size\":[900,600],\"expectTwo\":true,\"pagination\":{\"pageCount\":2,\"pageWidth\":450,\"spreadTwoPage\":true,\"spreadPages\":1,\"axis\":\"horizontal-ltr\",\"overflowPages\":0},\"page0\":0,\"totalPages\":1,\"cfi0\":\"cfi-lite:/2/1|0:0\",\"expectedPageWidth\":450,\"halfWidth\":true,\"cover\":{\"prevReturns\":false,\"page\":0},\"turns\":0,\"pageSeq\":[0],\"physSeq\":[0],\"scrollChecks\":[],\"uniquePages\":1,\"expectedPhysSeq\":[0],\"last\":{\"page\":0,\"totalPages\":1,\"cfi\":\"cfi-lite:/2/1|0:0\",\"nextAgain\":false},\"lastPhysicalStart\":0,\"lastSpreadClamped\":true,\"single\":{\"totalPages\":1,\"pageCount\":2,\"spreadPages\":1,\"next\":false,\"nextAgain\":false}}"
+    },
+    {
+      "name": "spread-odd-last-spread",
+      "pass": true,
+      "detail": "{\"found\":{\"h\":600,\"pageCount\":5},\"physicalPageCount\":5,\"totalSpreads\":3,\"odd\":true,\"lastSpreadExpectedPhys\":3,\"lastSpreadObservedPhys\":3,\"lastPage\":2}"
+    },
+    {
+      "name": "fixed-spread-both-no-columns",
+      "pass": true,
+      "detail": "{\"hasColumnsInjection\":false,\"pagination\":null,\"loc\":{\"index\":0,\"href\":\"OEBPS/chapter.xhtml\",\"cfi\":\"cfi-lite:/|0:0\",\"page\":0,\"totalPages\":1,\"percentage\":0},\"columnWidth\":\"auto\",\"columnCount\":\"auto\",\"iframeTransform\":\"matrix(0.5, 0, 0, 0.5, 0, 0)\",\"fixed\":{\"scale\":0.5,\"left\":200,\"top\":0,\"hostWidth\":800,\"hostHeight\":600,\"bookWidth\":800,\"bookHeight\":1200},\"next\":false,\"afterSetSpread\":{\"pagination\":null,\"hasColumns\":false,\"totalPages\":1}}"
+    },
+    {
+      "name": "setSpread-invalid-args",
+      "pass": true,
+      "detail": "{\"invalidMode\":\"UNSUPPORTED_FORMAT\",\"zeroMinWidth\":\"UNSUPPORTED_FORMAT\",\"negMinWidth\":\"UNSUPPORTED_FORMAT\"}"
+    }
+  ],
+  "pageErrors": []
+}

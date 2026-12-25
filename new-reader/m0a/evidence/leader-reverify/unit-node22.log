@@ -1,0 +1,839 @@
+TAP version 13
+# Subtest: XML delivery rewrites encoding declaration to UTF-8 and keeps body intact
+ok 1 - XML delivery rewrites encoding declaration to UTF-8 and keeps body intact
+  ---
+  duration_ms: 1.644917
+  ...
+# Subtest: XML delivery handles single quotes and missing encoding pseudo-attribute
+ok 2 - XML delivery handles single quotes and missing encoding pseudo-attribute
+  ---
+  duration_ms: 0.208
+  ...
+# Subtest: HTML delivery rewrites meta charset and http-equiv to UTF-8
+ok 3 - HTML delivery rewrites meta charset and http-equiv to UTF-8
+  ---
+  duration_ms: 0.557125
+  ...
+# Subtest: HTML delivery inserts meta charset when absent, inside head only
+ok 4 - HTML delivery inserts meta charset when absent, inside head only
+  ---
+  duration_ms: 0.111417
+  ...
+# Subtest: CSS @charset sniffing is strict; delivery strips a leading legacy @charset
+ok 5 - CSS @charset sniffing is strict; delivery strips a leading legacy @charset
+  ---
+  duration_ms: 0.148792
+  ...
+# Subtest: legacy decode + delivery normalization yields UTF-8-declared XML
+ok 6 - legacy decode + delivery normalization yields UTF-8-declared XML
+  ---
+  duration_ms: 3.212542
+  ...
+# Subtest: V1 fixture xhtml-utf-8
+ok 7 - V1 fixture xhtml-utf-8
+  ---
+  duration_ms: 1.344875
+  ...
+# Subtest: V1 fixture opf-utf-8
+ok 8 - V1 fixture opf-utf-8
+  ---
+  duration_ms: 0.237334
+  ...
+# Subtest: V1 fixture ncx-utf-8
+ok 9 - V1 fixture ncx-utf-8
+  ---
+  duration_ms: 0.15425
+  ...
+# Subtest: V1 fixture css-utf-8
+ok 10 - V1 fixture css-utf-8
+  ---
+  duration_ms: 0.264459
+  ...
+# Subtest: V1 fixture xhtml-utf-16le
+ok 11 - V1 fixture xhtml-utf-16le
+  ---
+  duration_ms: 0.251167
+  ...
+# Subtest: V1 fixture opf-utf-16le
+ok 12 - V1 fixture opf-utf-16le
+  ---
+  duration_ms: 0.157667
+  ...
+# Subtest: V1 fixture ncx-utf-16le
+ok 13 - V1 fixture ncx-utf-16le
+  ---
+  duration_ms: 0.814292
+  ...
+# Subtest: V1 fixture css-utf-16le
+ok 14 - V1 fixture css-utf-16le
+  ---
+  duration_ms: 0.370708
+  ...
+# Subtest: V1 fixture xhtml-utf-16be
+ok 15 - V1 fixture xhtml-utf-16be
+  ---
+  duration_ms: 0.654125
+  ...
+# Subtest: V1 fixture opf-utf-16be
+ok 16 - V1 fixture opf-utf-16be
+  ---
+  duration_ms: 0.39525
+  ...
+# Subtest: V1 fixture ncx-utf-16be
+ok 17 - V1 fixture ncx-utf-16be
+  ---
+  duration_ms: 0.22675
+  ...
+# Subtest: V1 fixture css-utf-16be
+ok 18 - V1 fixture css-utf-16be
+  ---
+  duration_ms: 0.077875
+  ...
+# Subtest: V1 fixture xhtml-gbk
+ok 19 - V1 fixture xhtml-gbk
+  ---
+  duration_ms: 0.389166
+  ...
+# Subtest: V1 fixture opf-gbk
+ok 20 - V1 fixture opf-gbk
+  ---
+  duration_ms: 0.167792
+  ...
+# Subtest: V1 fixture ncx-gbk
+ok 21 - V1 fixture ncx-gbk
+  ---
+  duration_ms: 0.104958
+  ...
+# Subtest: V1 fixture css-gbk
+ok 22 - V1 fixture css-gbk
+  ---
+  duration_ms: 0.103667
+  ...
+# Subtest: V1 fixture xhtml-gb18030
+ok 23 - V1 fixture xhtml-gb18030
+  ---
+  duration_ms: 0.694833
+  ...
+# Subtest: V1 fixture opf-gb18030
+ok 24 - V1 fixture opf-gb18030
+  ---
+  duration_ms: 0.128958
+  ...
+# Subtest: V1 fixture ncx-gb18030
+ok 25 - V1 fixture ncx-gb18030
+  ---
+  duration_ms: 0.082
+  ...
+# Subtest: V1 fixture css-gb18030
+ok 26 - V1 fixture css-gb18030
+  ---
+  duration_ms: 0.0725
+  ...
+# Subtest: V1 fixture xhtml-big5
+ok 27 - V1 fixture xhtml-big5
+  ---
+  duration_ms: 0.6105
+  ...
+# Subtest: V1 fixture opf-big5
+ok 28 - V1 fixture opf-big5
+  ---
+  duration_ms: 0.118166
+  ...
+# Subtest: V1 fixture ncx-big5
+ok 29 - V1 fixture ncx-big5
+  ---
+  duration_ms: 0.128542
+  ...
+# Subtest: V1 fixture css-big5
+ok 30 - V1 fixture css-big5
+  ---
+  duration_ms: 0.096791
+  ...
+# Subtest: V1 fixture xhtml-shift_jis
+ok 31 - V1 fixture xhtml-shift_jis
+  ---
+  duration_ms: 0.461667
+  ...
+# Subtest: V1 fixture opf-shift_jis
+ok 32 - V1 fixture opf-shift_jis
+  ---
+  duration_ms: 0.105
+  ...
+# Subtest: V1 fixture ncx-shift_jis
+ok 33 - V1 fixture ncx-shift_jis
+  ---
+  duration_ms: 0.074083
+  ...
+# Subtest: V1 fixture css-shift_jis
+ok 34 - V1 fixture css-shift_jis
+  ---
+  duration_ms: 0.069958
+  ...
+# Subtest: V1 fixture xhtml-euc-jp
+ok 35 - V1 fixture xhtml-euc-jp
+  ---
+  duration_ms: 0.564
+  ...
+# Subtest: V1 fixture opf-euc-jp
+ok 36 - V1 fixture opf-euc-jp
+  ---
+  duration_ms: 0.138917
+  ...
+# Subtest: V1 fixture ncx-euc-jp
+ok 37 - V1 fixture ncx-euc-jp
+  ---
+  duration_ms: 0.069167
+  ...
+# Subtest: V1 fixture css-euc-jp
+ok 38 - V1 fixture css-euc-jp
+  ---
+  duration_ms: 0.0635
+  ...
+# Subtest: V1 fixture xhtml-euc-kr
+ok 39 - V1 fixture xhtml-euc-kr
+  ---
+  duration_ms: 0.43325
+  ...
+# Subtest: V1 fixture opf-euc-kr
+ok 40 - V1 fixture opf-euc-kr
+  ---
+  duration_ms: 0.138958
+  ...
+# Subtest: V1 fixture ncx-euc-kr
+ok 41 - V1 fixture ncx-euc-kr
+  ---
+  duration_ms: 0.09225
+  ...
+# Subtest: V1 fixture css-euc-kr
+ok 42 - V1 fixture css-euc-kr
+  ---
+  duration_ms: 0.075792
+  ...
+# Subtest: V1 fixture xhtml-iso-8859-1
+ok 43 - V1 fixture xhtml-iso-8859-1
+  ---
+  duration_ms: 0.111666
+  ...
+# Subtest: V1 fixture opf-iso-8859-1
+ok 44 - V1 fixture opf-iso-8859-1
+  ---
+  duration_ms: 0.078791
+  ...
+# Subtest: V1 fixture ncx-iso-8859-1
+ok 45 - V1 fixture ncx-iso-8859-1
+  ---
+  duration_ms: 0.079208
+  ...
+# Subtest: V1 fixture css-iso-8859-1
+ok 46 - V1 fixture css-iso-8859-1
+  ---
+  duration_ms: 0.1195
+  ...
+# Subtest: V1 fixture xhtml-windows-1252
+not ok 47 - V1 fixture xhtml-windows-1252
+  ---
+  duration_ms: 1.046042
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      '<?xml version="1.0" encoding="windows-1252"?>\n' +
+    +   '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Café \x80 naïve \x96 100%</title></head><body><h1>Café \x80 naïve \x96 100%</h1><p id="p">Café \x80 naïve \x96 100% body M0A</p></body></html>'
+    -   '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Café € naïve – 100%</title></head><body><h1>Café € naïve – 100%</h1><p id="p">Café € naïve – 100% body M0A</p></body></html>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Café € naïve – 100%</title></head><body><h1>Café € naïve – 100%</h1><p id="p">Café € naïve – 100% body M0A</p></body></html>
+  actual: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Café  naïve  100%</title></head><body><h1>Café  naïve  100%</h1><p id="p">Café  naïve  100% body M0A</p></body></html>
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:45:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: V1 fixture opf-windows-1252
+not ok 48 - V1 fixture opf-windows-1252
+  ---
+  duration_ms: 0.188375
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      '<?xml version="1.0" encoding="windows-1252"?>\n' +
+    +   '<package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Café \x80 naïve \x96 100%</dc:title></metadata></package>'
+    -   '<package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Café € naïve – 100%</dc:title></metadata></package>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Café € naïve – 100%</dc:title></metadata></package>
+  actual: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <package xmlns="http://www.idpf.org/2007/opf" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Café  naïve  100%</dc:title></metadata></package>
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:45:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: V1 fixture ncx-windows-1252
+not ok 49 - V1 fixture ncx-windows-1252
+  ---
+  duration_ms: 0.184542
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      '<?xml version="1.0" encoding="windows-1252"?>\n' +
+    +   '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><navMap><navPoint id="n1"><navLabel><text>Café \x80 naïve \x96 100%</text></navLabel></navPoint></navMap></ncx>'
+    -   '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><navMap><navPoint id="n1"><navLabel><text>Café € naïve – 100%</text></navLabel></navPoint></navMap></ncx>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><navMap><navPoint id="n1"><navLabel><text>Café € naïve – 100%</text></navLabel></navPoint></navMap></ncx>
+  actual: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><navMap><navPoint id="n1"><navLabel><text>Café  naïve  100%</text></navLabel></navPoint></navMap></ncx>
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:45:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: V1 fixture css-windows-1252
+not ok 50 - V1 fixture css-windows-1252
+  ---
+  duration_ms: 0.11125
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '/* Café \x80 naïve \x96 100% */\n' +
+    +   'body { font-family: "Café \x80 naïve \x96 100%"; color: #333; }\n'
+    - '/* Café € naïve – 100% */\n' +
+    -   'body { font-family: "Café € naïve – 100%"; color: #333; }\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    /* Café € naïve – 100% */
+    body { font-family: "Café € naïve – 100%"; color: #333; }
+    
+  actual: |-
+    /* Café  naïve  100% */
+    body { font-family: "Café  naïve  100%"; color: #333; }
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:45:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: V1 fixture bom-decl-conflict-utf8
+ok 51 - V1 fixture bom-decl-conflict-utf8
+  ---
+  duration_ms: 0.307792
+  ...
+# Subtest: V1 fixture bom-decl-conflict-utf16le
+ok 52 - V1 fixture bom-decl-conflict-utf16le
+  ---
+  duration_ms: 0.112125
+  ...
+# Subtest: V1 fixture utf16le-nobom
+ok 53 - V1 fixture utf16le-nobom
+  ---
+  duration_ms: 0.07675
+  ...
+# Subtest: V1 fixture utf16be-nobom
+ok 54 - V1 fixture utf16be-nobom
+  ---
+  duration_ms: 0.077583
+  ...
+# Subtest: V1 fixture utf32-bom
+ok 55 - V1 fixture utf32-bom
+  ---
+  duration_ms: 0.259292
+  ...
+# Subtest: V1 fixture no-decl-utf8
+ok 56 - V1 fixture no-decl-utf8
+  ---
+  duration_ms: 0.081333
+  ...
+# Subtest: V1 fixture no-decl-default-gbk
+ok 57 - V1 fixture no-decl-default-gbk
+  ---
+  duration_ms: 0.442084
+  ...
+# Subtest: V1 fixture hint-gbk
+ok 58 - V1 fixture hint-gbk
+  ---
+  duration_ms: 0.131208
+  ...
+# Subtest: V1 fixture override-gbk
+ok 59 - V1 fixture override-gbk
+  ---
+  duration_ms: 0.15625
+  ...
+# Subtest: V1 fixture invalid-utf8-strict
+ok 60 - V1 fixture invalid-utf8-strict
+  ---
+  duration_ms: 0.51975
+  ...
+# Subtest: V1 fixture invalid-utf8-lenient
+ok 61 - V1 fixture invalid-utf8-lenient
+  ---
+  duration_ms: 0.147125
+  ...
+# Subtest: V1 fixture gbk-fourbyte
+not ok 62 - V1 fixture gbk-fourbyte
+  ---
+  duration_ms: 0.562334
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: 'Strict decoding failed for codec gb18030: The encoded data was not valid for encoding gbk'
+  code: 'DECODE_FAILED'
+  name: 'DecodeFailedError'
+  stack: |-
+    decodeText (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/dist/encoding/decode.js:64:19)
+    decodeXmlLike (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/dist/encoding/decode.js:79:12)
+    decodeCase (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:25:32)
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:44:34)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: V1 fixture iso-0x80
+ok 63 - V1 fixture iso-0x80
+  ---
+  duration_ms: 0.088542
+  ...
+# Subtest: V1 fixture windows-1252-euro
+not ok 64 - V1 fixture windows-1252-euro
+  ---
+  duration_ms: 0.154292
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:31:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+      '<?xml version="1.0" encoding="windows-1252"?>\n' +
+    +   '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Windows-1252</title></head><body><h1>Windows-1252</h1><p id="p">Café \x80 naïve \x96 100%</p></body></html>'
+    -   '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Windows-1252</title></head><body><h1>Windows-1252</h1><p id="p">Café € naïve – 100%</p></body></html>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Windows-1252</title></head><body><h1>Windows-1252</h1><p id="p">Café € naïve – 100%</p></body></html>
+  actual: |-
+    <?xml version="1.0" encoding="windows-1252"?>
+    <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Windows-1252</title></head><body><h1>Windows-1252</h1><p id="p">Café  naïve  100%</p></body></html>
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:45:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: V1 fixture css-charset-gbk
+ok 65 - V1 fixture css-charset-gbk
+  ---
+  duration_ms: 0.065
+  ...
+# Subtest: V1 fixture html-meta-gbk
+ok 66 - V1 fixture html-meta-gbk
+  ---
+  duration_ms: 0.284042
+  ...
+# Subtest: V1 fixture html-http-equiv-gbk
+ok 67 - V1 fixture html-http-equiv-gbk
+  ---
+  duration_ms: 0.279792
+  ...
+# Subtest: V1 fixture html-meta-after-1024
+ok 68 - V1 fixture html-meta-after-1024
+  ---
+  duration_ms: 0.113208
+  ...
+# Subtest: V1 fixture label-cp932-fallback
+ok 69 - V1 fixture label-cp932-fallback
+  ---
+  duration_ms: 0.18025
+  ...
+# Subtest: V1 fixture label-eucjp-fallback
+ok 70 - V1 fixture label-eucjp-fallback
+  ---
+  duration_ms: 0.0985
+  ...
+# Subtest: V1 fixture unknown-label
+ok 71 - V1 fixture unknown-label
+  ---
+  duration_ms: 0.0655
+  ...
+# Subtest: manifest covers every mandatory encoding for OPF/NCX/XHTML/CSS
+ok 72 - manifest covers every mandatory encoding for OPF/NCX/XHTML/CSS
+  ---
+  duration_ms: 0.110708
+  ...
+# Subtest: crc32 standard vector
+ok 73 - crc32 standard vector
+  ---
+  duration_ms: 0.051583
+  ...
+# Subtest: GBK label is normalized to gb18030 codec while declared label is preserved
+ok 74 - GBK label is normalized to gb18030 codec while declared label is preserved
+  ---
+  duration_ms: 0.03325
+  ...
+# Subtest: ISO-8859-1 is strict 1:1, windows-1252 stays separate
+not ok 75 - ISO-8859-1 is strict 1:1, windows-1252 stays separate
+  ---
+  duration_ms: 0.112167
+  location: '/Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '\x80' !== '€'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '€'
+  actual: '\x80'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/<redacted>/workbench/workspace/products/ebookReader/new-reader/m0a/tests/encoding.test.mjs:106:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: controlled fallbacks set fallbackUsed and unknown labels throw
+ok 76 - controlled fallbacks set fallbackUsed and unknown labels throw
+  ---
+  duration_ms: 0.176709
+  ...
+# Subtest: cp437 table sanity
+ok 77 - cp437 table sanity
+  ---
+  duration_ms: 0.047916
+  ...
+# Subtest: BOM detection order: UTF-32 before UTF-16; BOM-less UTF-16 pattern
+ok 78 - BOM detection order: UTF-32 before UTF-16; BOM-less UTF-16 pattern
+  ---
+  duration_ms: 0.325416
+  ...
+# Subtest: priority: override > BOM > declaration > hint > defaultEncoding > utf-8
+ok 79 - priority: override > BOM > declaration > hint > defaultEncoding > utf-8
+  ---
+  duration_ms: 0.133625
+  ...
+# Subtest: strict decode default rejects invalid bytes with diagnostic
+ok 80 - strict decode default rejects invalid bytes with diagnostic
+  ---
+  duration_ms: 0.081875
+  ...
+# Subtest: detectEncoding override on BOM-less doc keeps bomLength 0
+ok 81 - detectEncoding override on BOM-less doc keeps bomLength 0
+  ---
+  duration_ms: 0.030666
+  ...
+# Subtest: uniform scale transform maps content-client to host-client
+ok 82 - uniform scale transform maps content-client to host-client
+  ---
+  duration_ms: 1.508917
+  ...
+# Subtest: border + padding offsets are scaled into the matrix translation
+ok 83 - border + padding offsets are scaled into the matrix translation
+  ---
+  duration_ms: 0.566792
+  ...
+# Subtest: translation-only transform (fixed layout 1:1) round-trips
+ok 84 - translation-only transform (fixed layout 1:1) round-trips
+  ---
+  duration_ms: 0.272333
+  ...
+# Subtest: inverse round-trips arbitrary points within float tolerance
+ok 85 - inverse round-trips arbitrary points within float tolerance
+  ---
+  duration_ms: 0.207834
+  ...
+# Subtest: zero layout size and singular matrix throw
+ok 86 - zero layout size and singular matrix throw
+  ---
+  duration_ms: 0.51
+  ...
+# Subtest: transformRect returns normalized host-client rect with space tag
+ok 87 - transformRect returns normalized host-client rect with space tag
+  ---
+  duration_ms: 0.156583
+  ...
+# Subtest: VisualViewport mapping is a separate clamp/transform step
+ok 88 - VisualViewport mapping is a separate clamp/transform step
+  ---
+  duration_ms: 0.442458
+  ...
+# Subtest: clampPointToRect clamps with margin and reports clamps
+ok 89 - clampPointToRect clamps with margin and reports clamps
+  ---
+  duration_ms: 0.113959
+  ...
+# Subtest: boundingBox, anchorPointForRects and clipRectToRect
+ok 90 - boundingBox, anchorPointForRects and clipRectToRect
+  ---
+  duration_ms: 0.391375
+  ...
+# Subtest: openBook opens a UTF-8 EPUB: metadata, spine, TOC, chapter text and encodings
+ok 91 - openBook opens a UTF-8 EPUB: metadata, spine, TOC, chapter text and encodings
+  ---
+  duration_ms: 26.390083
+  ...
+# Subtest: section() accepts archive path, spine id and rejects unknown sections with MISSING_SECTION
+ok 92 - section() accepts archive path, spine id and rejects unknown sections with MISSING_SECTION
+  ---
+  duration_ms: 3.29075
+  ...
+# Subtest: encodings expose codec and replacement diagnostics; GBK chapter decodes without U+FFFD
+ok 93 - encodings expose codec and replacement diagnostics; GBK chapter decodes without U+FFFD
+  ---
+  duration_ms: 4.958875
+  ...
+# Subtest: openBook rejects unsupported sources with a stable code; readerFactory.openBook shares the path
+ok 94 - openBook rejects unsupported sources with a stable code; readerFactory.openBook shares the path
+  ---
+  duration_ms: 1.637833
+  ...
+# Subtest: event bus is read-only and dispose is idempotent
+ok 95 - event bus is read-only and dispose is idempotent
+  ---
+  duration_ms: 1.617666
+  ...
+# Subtest: zipNameFallback=gbk opens a legacy GBK-named chapter and records a fallback warning
+ok 96 - zipNameFallback=gbk opens a legacy GBK-named chapter and records a fallback warning
+  ---
+  duration_ms: 0.772333
+  ...
+# Subtest: resolveTwoPageSpread: draft SpreadMode resolution for both/all container sizes
+ok 97 - resolveTwoPageSpread: draft SpreadMode resolution for both/all container sizes
+  ---
+  duration_ms: 0.368333
+  ...
+# Subtest: spreadCountOf / spreadPhysicalStart / spreadPagesOf: single and two-page incl. odd totals
+ok 98 - spreadCountOf / spreadPhysicalStart / spreadPagesOf: single and two-page incl. odd totals
+  ---
+  duration_ms: 0.538458
+  ...
+# Subtest: spreadForPhysicalPage: round-trips the displayed spread for even and odd totals
+ok 99 - spreadForPhysicalPage: round-trips the displayed spread for even and odd totals
+  ---
+  duration_ms: 0.325125
+  ...
+# Subtest: readerFactory exposes setSpread on the public entry (type + runtime)
+ok 100 - readerFactory exposes setSpread on the public entry (type + runtime)
+  ---
+  duration_ms: 0.045459
+  ...
+# Subtest: late-font-real fixture: spine, manifest font and anchor paragraph
+ok 101 - late-font-real fixture: spine, manifest font and anchor paragraph
+  ---
+  duration_ms: 26.813459
+  ...
+# Subtest: media fixture: unsized image, sized image, wide table, floats/clear and anchor
+ok 102 - media fixture: unsized image, sized image, wide table, floats/clear and anchor
+  ---
+  duration_ms: 2.497167
+  ...
+# Subtest: spread and spread-rtl fixtures: single spine, rtl direction and anchor
+ok 103 - spread and spread-rtl fixtures: single spine, rtl direction and anchor
+  ---
+  duration_ms: 5.12925
+  ...
+# Subtest: read-only event bus hides emit and supports on/once/off/onAny/dispose
+ok 104 - read-only event bus hides emit and supports on/once/off/onAny/dispose
+  ---
+  duration_ms: 2.908667
+  ...
+# Subtest: createDisposable runs cleanup once
+ok 105 - createDisposable runs cleanup once
+  ---
+  duration_ms: 0.225209
+  ...
+# Subtest: open resolves only after first displayed location; event order is started -> ready -> displayed
+ok 106 - open resolves only after first displayed location; event order is started -> ready -> displayed
+  ---
+  duration_ms: 5.129209
+  ...
+# Subtest: open while not idle rejects INVALID_STATE
+ok 107 - open while not idle rejects INVALID_STATE
+  ---
+  duration_ms: 0.169417
+  ...
+# Subtest: open failure moves to failed and emits reader:error
+ok 108 - open failure moves to failed and emits reader:error
+  ---
+  duration_ms: 0.293875
+  ...
+# Subtest: navigation serialization with controllable promises
+ok 109 - navigation serialization with controllable promises
+  ---
+  duration_ms: 4.427125
+  ...
+# Subtest: pending navigation superseded before in-flight settles rejects immediately
+ok 110 - pending navigation superseded before in-flight settles rejects immediately
+  ---
+  duration_ms: 0.81725
+  ...
+# Subtest: dispose is idempotent: aborts pending open, rejects later calls, emits once
+ok 111 - dispose is idempotent: aborts pending open, rejects later calls, emits once
+  ---
+  duration_ms: 0.720708
+  ...
+# Subtest: dispose waits for driver.dispose before resolving and emits once
+ok 112 - dispose waits for driver.dispose before resolving and emits once
+  ---
+  duration_ms: 1.66175
+  ...
+# Subtest: dispose during navigation aborts it with DISPOSED/ABORTED and rejects pending
+ok 113 - dispose during navigation aborts it with DISPOSED/ABORTED and rejects pending
+  ---
+  duration_ms: 1.869166
+  ...
+# Subtest: SelectionHandle: clone range, abort signal on invalidate, null afterwards
+ok 114 - SelectionHandle: clone range, abort signal on invalidate, null afterwards
+  ---
+  duration_ms: 0.173
+  ...
+# Subtest: SelectionHandle returns null when underlying range is gone
+ok 115 - SelectionHandle returns null when underlying range is gone
+  ---
+  duration_ms: 0.047333
+  ...
+# Subtest: ZIP filename chain bit11-utf8
+ok 116 - ZIP filename chain bit11-utf8
+  ---
+  duration_ms: 26.349833
+  ...
+# Subtest: ZIP filename chain 7075-valid-crc
+ok 117 - ZIP filename chain 7075-valid-crc
+  ---
+  duration_ms: 1.029916
+  ...
+# Subtest: ZIP filename chain 7075-bad-crc
+ok 118 - ZIP filename chain 7075-bad-crc
+  ---
+  duration_ms: 1.310834
+  ...
+# Subtest: ZIP filename chain cp437-fallback
+ok 119 - ZIP filename chain cp437-fallback
+  ---
+  duration_ms: 0.805542
+  ...
+# Subtest: ZIP filename chain gbk-explicit
+ok 120 - ZIP filename chain gbk-explicit
+  ---
+  duration_ms: 1.0375
+  ...
+# Subtest: ZIP filename chain utf8-noflag-recovery
+ok 121 - ZIP filename chain utf8-noflag-recovery
+  ---
+  duration_ms: 0.613625
+  ...
+# Subtest: ZIP filename chain utf8-noflag-no-guess
+ok 122 - ZIP filename chain utf8-noflag-no-guess
+  ---
+  duration_ms: 0.524834
+  ...
+# Subtest: ZIP filename chain 7075-malformed
+ok 123 - ZIP filename chain 7075-malformed
+  ---
+  duration_ms: 0.613917
+  ...
+# Subtest: no-flag UTF-8 name without manifest match is never guessed as UTF-8
+ok 124 - no-flag UTF-8 name without manifest match is never guessed as UTF-8
+  ---
+  duration_ms: 0.405834
+  ...
+# Subtest: 0x7075 with bad CRC / wrong version / invalid UTF-8 is ignored with warnings
+ok 125 - 0x7075 with bad CRC / wrong version / invalid UTF-8 is ignored with warnings
+  ---
+  duration_ms: 0.469209
+  ...
+# Subtest: bit 11 with invalid UTF-8 throws DECODE_FAILED
+ok 126 - bit 11 with invalid UTF-8 throws DECODE_FAILED
+  ---
+  duration_ms: 0.270167
+  ...
+# Subtest: explicit gbk fallback rejects invalid GBK bytes
+ok 127 - explicit gbk fallback rejects invalid GBK bytes
+  ---
+  duration_ms: 0.081833
+  ...
+# Subtest: recovery tries UTF-8 then GBK only when manifest does not contain primary name
+ok 128 - recovery tries UTF-8 then GBK only when manifest does not contain primary name
+  ---
+  duration_ms: 0.098834
+  ...
+# Subtest: parseExtraFields tolerates malformed trailing bytes
+ok 129 - parseExtraFields tolerates malformed trailing bytes
+  ---
+  duration_ms: 0.305459
+  ...
+# Subtest: invalid archive and ZIP64 are rejected with stable codes
+ok 130 - invalid archive and ZIP64 are rejected with stable codes
+  ---
+  duration_ms: 0.104458
+  ...
+# Subtest: ensureKnownZipFallback only accepts cp437 / gbk
+ok 131 - ensureKnownZipFallback only accepts cp437 / gbk
+  ---
+  duration_ms: 0.057083
+  ...
+1..131
+# tests 131
+# suites 0
+# pass 124
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.834084

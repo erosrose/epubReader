@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>M0a independent Round-3 gap suites (v3x, v5overlay, v7)</title>
+<!--
+  Tester-owned Round-3 gap suites (runId 20261225-m0a-reverify2).
+  Expectations are derived by the Tester from the user-visible contract and computed from the
+  browser's own layout; only public reader API + public dist helpers are used. Coder JSON counts
+  are not consulted here.
+  - v3x: late font (arrival + replacement) position hold, media (img/table/float) paginated+scrolled,
+         spread matrix (two/single page boundaries, direction, cover, last page, fixed no columns).
+  - v5overlay: CSS Highlight capability genuinely removed from the content window (see run-browser.mjs
+         init script) -> overlay fallback end to end.
+  - v7: SelectionContext invalidation + AbortSignal, async action cancellation, registerAction semantics.
+-->
+<body>
+<div id="host" style="position:absolute;left:0;top:0"></div>
+<pre id="out"></pre>
+<script type="module">
+const api = await import('/dist/index.js');
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const sleep = wait;
+function digestDoc(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const t = [];
+  let n;
+  while ((n = walker.nextNode())) t.push(n.nodeValue);
+  return { count: t.length, joined: t.join('') };
+}
+function findRange(doc, needle) {
+  const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const i = n.nodeValue.indexOf(needle);
+    if (i >= 0) {
+      const r = doc.createRange();
+      r.setStart(n, i); r.setEnd(n, i + needle.length);
+      return r;
+    }
+  }
+  return null;
+}
+function visibleInViewport(rect, doc) {
+  const de = doc.documentElement;
+  const W = de.clientWidth, H = de.clientHeight;
+  return rect.right > 0 && rect.left < W && rect.bottom > 0 && rect.top < H && rect.width > 0 && rect.height > 0;
+}
+function fullyInViewport(rect, doc, tol = 2) {
+  const de = doc.documentElement;
+  const W = de.clientWidth, H = de.clientHeight;
+  return rect.left >= -tol && rect.right <= W + tol && rect.top >= -tol && rect.bottom <= H + tol;
+}
+async function pollFn(fn, timeout = 5000, step = 50) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    try { const v = await fn(); if (v) return v; } catch { /* retry */ }
+    await sleep(step);
+  }
+  return null;
+}
+async function openSized(fid, opts, prefix, w = 300, h = 150) {
+  const base = prefix ?? '/fixtures';
+  const resp = await fetch(`${base}/${fid}.epub`);
+  if (!resp.ok) throw new Error(`fixture ${fid} HTTP ${resp.status}`);
+  const ab = await resp.arrayBuffer();
+  const host = document.getElementById('host');
+  host.innerHTML = '';
+  host.style.width = `${w}px`;
+  host.style.height = `${h}px`;
+  const reader = await api.readerFactory.open({
+    source: { type: 'arrayBuffer', data: ab },
+    container: host,
+    ...(opts ? { config: opts } : {}),
+  });
+  const iframe = host.querySelector('iframe');
+  const doc = iframe?.contentDocument ?? null;
+  return { reader, host, iframe, doc };
+}
+const rid = x => (typeof x === 'string' ? x : JSON.stringify(x));
+
+/* ====================== V3x ====================== */
+
+async function lateFontPhase(doc, reader, content, flow, family, bytes) {
+  const win = doc.defaultView;
+  const de = doc.documentElement;
+  const before = await reader.currentLocation();
+  const sigBefore = `${de.scrollWidth}x${de.scrollHeight}`;
+  const H = de.clientHeight;
+  const scrollBefore = Math.round(de.scrollTop);
+  // Reading-position anchor = the first text block whose top is in view (top reading position),
+  // not the first merely intersecting block: the top of the viewport is what the reader is looking at.
+  let anchorCfi = null;
+  let anchorParaId = null;
+  let anchorTopBefore = null;
+  if (flow === 'paginated') {
+    anchorCfi = before.cfi;
+  } else {
+    const ps = [...doc.querySelectorAll('p')];
+    const p = ps.find(el => { const r = el.getBoundingClientRect(); return r.bottom > 2 && r.top < H - 2; });
+    anchorParaId = p?.id ?? null;
+    const tn = p ? firstTextNode(p) : null;
+    if (tn) anchorCfi = content.cfiFromNode(tn, 0);
+    if (p) anchorTopBefore = Math.round(p.getBoundingClientRect().top);
+  }
+  const face = new win.FontFace(family, bytes);
+  win.document.fonts.add(face);
+  let loaded = false;
+  try {
+    const l = await Promise.race([face.load().then(f => f && f.status === 'loaded'), sleep(4000).then(() => false)]);
+    loaded = l === true || face.status === 'loaded';
+  } catch { loaded = face.status === 'loaded'; }
+  // Wait for BOTH signals to settle (scrolled: layout signature; paginated: totalPages + CFI rect),
+  // so the 'after' snapshot is taken after the reader's remeasure has committed, not mid-flight.
+  const layoutSig = () => `${de.scrollWidth}x${de.scrollHeight}`;
+  let changed = null;
+  const t0 = Date.now();
+  let stableSince = 0, lastSig = '';
+  while (Date.now() - t0 < 6000) {
+    const l = await reader.currentLocation();
+    const sig = layoutSig();
+    const layoutChanged = sig !== sigBefore || l.totalPages !== before.totalPages;
+    if (layoutChanged) {
+      if (sig === lastSig) { if (!stableSince) stableSince = Date.now(); } else { lastSig = sig; stableSince = 0; }
+      if (stableSince && Date.now() - stableSince >= 250) { changed = { l, sig }; break; }
+    } else { lastSig = sig; stableSince = 0; }
+    await sleep(60);
+  }
+  const after = await reader.currentLocation();
+  const sigAfter = layoutSig();
+  const scrollAfter = Math.round(de.scrollTop);
+  let anchorVisible = false;
+  let anchorRect = null;
+  let anchorDrift = null;
+  if (anchorCfi) {
+    try {
+      const rg = reader.getRange(anchorCfi);
+      const r = rg ? rectOf(rg) : null;
+      anchorRect = r ? { left: Math.round(r.left), top: Math.round(r.top), right: Math.round(r.right), bottom: Math.round(r.bottom) } : null;
+      anchorVisible = !!r && visibleInViewport(r, doc);
+      if (flow === 'scrolled' && anchorTopBefore !== null && r) anchorDrift = Math.round(r.top - anchorTopBefore);
+    } catch { /* recorded as false */ }
+  }
+  // Position hold for scrolled (reading order anchor): the viewer must show the anchor paragraph at the
+  // top of the viewport (drift within one line box), OR keep the viewport anchored to the same content
+  // offset (scrollTop unchanged) — a plain scrollTop freeze alone is not a reading-position hold when
+  // the text above the anchor grew. Evidence is recorded per-case.
+  const driftTol = anchorRect ? Math.max(Math.abs(anchorRect.bottom - anchorRect.top), Math.abs((anchorRect.right - anchorRect.left))) + 8 : 8;
+  const anchoredToAnchor = anchorVisible && anchorDrift !== null && Math.abs(anchorDrift) <= driftTol;
+  const topParagraphVisible = (() => {
+    const ps = [...doc.querySelectorAll('p')];
+    const top = ps.find(el => { const r = el.getBoundingClientRect(); return r.bottom > 2 && r.top < H - 2; });
+    return top?.id ?? null;
+  })();
+  const pass = flow === 'scrolled'
+    ? !!(loaded && changed && after.totalPages > 0 && sigAfter === changed.sig && anchoredToAnchor)
+    : !!(loaded && changed && anchorVisible);
+  return { faceStatus: face.status, loaded, before, after, sigBefore, sigAfter,
+    layoutChanged: sigAfter !== sigBefore || after.totalPages !== before.totalPages,
+    scrollBefore, scrollAfter, scrollHeld: Math.abs(scrollAfter - scrollBefore) <= 2,
+    anchorCfi, anchorParaId, anchorTopBefore, topParagraphAfter: topParagraphVisible,
+    anchorRect, anchorDrift, anchorVisible, anchoredToAnchor, pass };
+}
+
+async function lateFontCase(flow) {
+  const out = [];
+  const detail = { flow };
+  let pass = true;
+  let reader;
+  try {
+    const r = await openSized('late-font-real', { rendition: { flow } }, '/coder-fixtures', 300, 150);
+    reader = r.reader;
+    const { doc, iframe } = r;
+    const content = reader.contents?.()[0];
+    await sleep(250);
+    // move away from the first page so "position hold" is non-trivial
+    let turns = 0;
+    while (turns < 5 && await reader.next()) turns++;
+    await sleep(150);
+    const bufA = await (await fetch('/fixtures/fonts-late-a.ttf')).arrayBuffer();
+    const bufB = await (await fetch('/fixtures/fonts-late-b.ttf')).arrayBuffer();
+    const p1 = await lateFontPhase(doc, reader, content, flow, 'M0aLate', bufA);
+    detail.turnsBefore = turns;
+    detail.phase1 = p1;
+    if (!(p1.loaded && p1.layoutChanged && p1.anchorVisible && p1.pass)) pass = false;
+    // Replacement: delete the first face and register a second, wider face under the same family.
+    try {
+      const faces = [];
+      doc.defaultView.document.fonts.forEach(f => faces.push(f));
+      for (const f of faces) doc.defaultView.document.fonts.delete(f);
+    } catch { /* ignore */ }
+    await sleep(80);
+    const p2 = await lateFontPhase(doc, reader, content, flow, 'M0aLate', bufB);
+    detail.phase2 = p2;
+    if (!(p2.loaded && p2.layoutChanged && p2.anchorVisible && p2.pass)) pass = false;
+  } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+  out.push({ name: `late-font-${flow}`, pass, detail: JSON.stringify(detail) });
+  try { await reader?.dispose?.(); } catch {}
+  return out;
+}
+function firstTextNode(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  return w.nextNode();
+}
+function rectOf(range) {
+  const rects = range.getClientRects();
+  return rects.length ? rects[0] : range.getBoundingClientRect();
+}
+
+async function mediaCase(flow) {
+  const out = [];
+  const detail = { flow };
+  let pass = true;
+  let reader;
+  try {
+    const [w, h] = flow === 'paginated' ? [560, 400] : [560, 300];
+    const r = await openSized('media', { rendition: { flow } }, '/coder-fixtures', w, h);
+    reader = r.reader;
+    const { doc } = r;
+    const content = reader.contents?.()[0];
+    await sleep(350);
+    const de = doc.documentElement;
+    const imgs = [...doc.querySelectorAll('img')].map(i => ({
+      id: i.id, complete: i.complete, naturalWidth: i.naturalWidth,
+      w: Math.round(i.getBoundingClientRect().width), h: Math.round(i.getBoundingClientRect().height) }));
+    detail.images = imgs;
+    if (imgs.length < 2 || !imgs.every(i => i.complete && i.naturalWidth > 0 && i.w > 0 && i.h > 0)) pass = false;
+    const table = doc.querySelector('table');
+    const tr = table?.getBoundingClientRect();
+    detail.table = tr ? { w: Math.round(tr.width), h: Math.round(tr.height), rows: table.querySelectorAll('tr').length } : null;
+    if (!tr || tr.width <= 0 || tr.height <= 0) pass = false;
+    const floats = [...doc.querySelectorAll('.fl, .fr')].map(f => {
+      const b = f.getBoundingClientRect(); return { cls: f.className, w: Math.round(b.width), h: Math.round(b.height) };
+    });
+    detail.floats = floats;
+    if (floats.length < 2 || !floats.every(f => f.w > 0 && f.h > 0)) pass = false;
+    const blocks = [...doc.querySelectorAll('h1, p, table, img, .fl, .fr, .cb')];
+    detail.blockCount = blocks.length;
+    const loc0 = await reader.currentLocation();
+    detail.totalPages = loc0.totalPages;
+    detail.client = { w: de.clientWidth, h: de.clientHeight, scrollW: de.scrollWidth, scrollH: de.scrollHeight };
+    if (flow === 'paginated') {
+      const pg = reader.pagination?.() ?? null;
+      detail.pagination = pg ? { pageCount: pg.pageCount, pageWidth: pg.pageWidth, overflowPages: pg.overflowPages, scrollWidth: pg.scrollWidth, scrollHeight: pg.scrollHeight } : null;
+      if (!pg || !(pg.pageCount > 1)) pass = false;
+      // no vertical overflow beyond the page box; no content outside the measured column extent
+      detail.verticalOverflow = de.scrollHeight - de.clientHeight;
+      if (de.scrollHeight > de.clientHeight + 1) pass = false;
+      const extent = pg ? pg.pageCount * pg.pageWidth : de.scrollWidth;
+      let maxRight = 0, minLeft = Infinity, over = [];
+      for (const b of blocks) {
+        const br = b.getBoundingClientRect();
+        maxRight = Math.max(maxRight, br.right); minLeft = Math.min(minLeft, br.left);
+        if (br.right > extent + 1 || br.left < -1) over.push({ tag: b.tagName, id: b.id || b.className, left: Math.round(br.left), right: Math.round(br.right) });
+      }
+      detail.extent = extent; detail.maxRight = Math.round(maxRight); detail.minLeft = Math.round(minLeft);
+      detail.elementsOutsideExtent = over.slice(0, 5);
+      if (over.length > 0 || pg.overflowPages > 0) pass = false;
+      // page-turn walk: CFI round trip + hit test at every in-view boundary
+      let turns = 0, steps = [], pageSeq = [loc0.page], rtOk = 0, rtFail = 0, hits = 0, miss = 0, seen = new Set();
+      while (turns < 60) {
+        const loc = await reader.currentLocation();
+        if (loc.cfi) {
+          if (!seen.has(loc.cfi)) {
+            seen.add(loc.cfi);
+            const rg = reader.getRange(loc.cfi);
+            if (rg && content.cfiFromRange(rg) === loc.cfi) rtOk++; else rtFail++;
+            const rc = rg ? rectOf(rg) : null;
+            if (rc && fullyInViewport(rc, doc, 3)) {
+              const x = Math.min(de.clientWidth - 1, Math.max(1, rc.right - 1));
+              const y = Math.min(de.clientHeight - 1, Math.max(1, (rc.top + rc.bottom) / 2));
+              const el = doc.elementFromPoint(x, y);
+              const owner = el?.closest?.('p, table, td, th, h1, div, img') ?? null;
+              if (owner) hits++; else miss++;
+            }
+          }
+        }
+        const moved = await reader.next();
+        if (!moved) break;
+        turns++;
+        const l2 = await reader.currentLocation();
+        steps.push(l2.cfi); pageSeq.push(l2.page);
+      }
+      detail.turns = turns; detail.pageSeq = pageSeq;
+      detail.cfiRoundTrip = { ok: rtOk, fail: rtFail };
+      detail.hit = { hits, miss };
+      detail.uniqueCfi = new Set(steps.filter(Boolean)).size;
+      detail.endReached = (await reader.currentLocation()).page === loc0.totalPages - 1;
+      if (rtFail > 0 || rtOk < 2 || miss > 0 || hits < 2) pass = false;
+      if (detail.uniqueCfi < steps.filter(Boolean).length) pass = false;
+      if (!detail.endReached) pass = false;
+    } else {
+      detail.scroll = { scrollW: de.scrollWidth, clientW: de.clientWidth, scrollH: de.scrollHeight, clientH: de.clientHeight };
+      if (!(de.scrollHeight > de.clientHeight)) pass = false;
+      detail.horizontalOverflow = de.scrollWidth - de.clientWidth;
+      if (de.scrollWidth > de.clientWidth + 1) pass = false;
+      // elements stay within the column width (scrolled block axis)
+      let over = [];
+      for (const b of blocks) {
+        const br = b.getBoundingClientRect();
+        if (br.right > de.clientWidth + 1 || br.left < -1) over.push({ tag: b.tagName, id: b.id || b.className, left: Math.round(br.left), right: Math.round(br.right) });
+      }
+      detail.elementsOutsideWidth = over.slice(0, 5);
+      if (over.length > 0) pass = false;
+      // CFI round trip on sampled text nodes (scrolled location.cfi is null by prototype design)
+      const ids = ['m0', 'm1', 'm2', 'mp1', 'mp5', 'mp10', 'mp18'];
+      const rt = [];
+      for (const id of ids) {
+        const el = doc.getElementById(id);
+        const tn = el ? firstTextNode(el) : null;
+        if (!tn) continue;
+        const c = content.cfiFromNode(tn, 0);
+        const rg = reader.getRange(c);
+        rt.push({ id, ok: !!rg && content.cfiFromRange(rg) === c });
+      }
+      detail.cfiRoundTrip = { count: rt.length, ok: rt.filter(x => x.ok).length, fail: rt.filter(x => !x.ok).map(x => x.id) };
+      if (rt.length < 5 || rt.some(x => !x.ok)) pass = false;
+      // display(cfi) scroll anchor + hit
+      const tn10 = firstTextNode(doc.getElementById('mp10'));
+      const c10 = tn10 ? content.cfiFromNode(tn10, 0) : null;
+      if (c10) {
+        await reader.display(c10);
+        await sleep(120);
+        const rg = reader.getRange(c10);
+        const rc = rg ? rectOf(rg) : null;
+        detail.displayAnchor = rc ? { top: Math.round(rc.top), bottom: Math.round(rc.bottom), visible: visibleInViewport(rc, doc) } : null;
+        if (!rc || !visibleInViewport(rc, doc)) pass = false;
+        const el = doc.elementFromPoint(Math.min(de.clientWidth - 2, Math.max(1, rc.left + 2)), Math.min(de.clientHeight - 2, Math.max(1, (rc.top + rc.bottom) / 2)));
+        detail.displayHit = el ? (el.closest('[id]')?.id ?? el.tagName) : null;
+        if (!el) pass = false;
+      } else pass = false;
+      // next/prev advance scrollTop
+      await reader.display({ page: 0 });
+      await sleep(100);
+      const y0 = doc.scrollingElement?.scrollTop ?? doc.defaultView?.scrollY ?? 0;
+      const moved = await reader.next();
+      await sleep(80);
+      const y1 = doc.scrollingElement?.scrollTop ?? doc.defaultView?.scrollY ?? 0;
+      detail.nextStep = { moved, y0: Math.round(y0), y1: Math.round(y1), pageAfter: (await reader.currentLocation()).page };
+      if (!moved || !(y1 > y0)) pass = false;
+    }
+  } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+  out.push({ name: `media-${flow}`, pass, detail: JSON.stringify(detail) });
+  try { await reader?.dispose?.(); } catch {}
+  return out;
+}
+
+async function spreadScenario(c) {
+  const detail = { name: c.name, size: c.size, expectTwo: c.expectTwo };
+  let pass = true;
+  let reader;
+  try {
+    const opts = { rendition: { flow: 'paginated', ...(c.rendition ?? {}) } };
+    const r = await openSized(c.fid ?? 'spread', opts, c.prefix ?? '/coder-fixtures', c.size[0], c.size[1]);
+    reader = r.reader;
+    const { doc } = r;
+    await sleep(250);
+    const pg = reader.pagination?.();
+    const loc = await reader.currentLocation();
+    const total = loc.totalPages;
+    detail.pagination = pg ? { pageCount: pg.pageCount, pageWidth: pg.pageWidth, spreadTwoPage: pg.spreadTwoPage, spreadPages: pg.spreadPages, axis: pg.axis, overflowPages: pg.overflowPages } : null;
+    detail.page0 = loc.page;
+    detail.totalPages = total;
+    detail.cfi0 = loc.cfi;
+    const two = pg?.spreadTwoPage === true;
+    if (two !== c.expectTwo) pass = false;
+    const expectedTotal = pg ? api.spreadCountOf(pg.pageCount, two) : null;
+    if (pg && total !== expectedTotal) pass = false;
+    if (pg && two && pg.spreadPages !== expectedTotal) pass = false;
+    // page geometry: two-page halves the column width
+    if (pg) {
+      const expectedPageW = two ? Math.floor(c.size[0] / 2) : c.size[0];
+      detail.expectedPageWidth = expectedPageW;
+      if (Math.abs(pg.pageWidth - expectedPageW) > 1) pass = false;
+      detail.halfWidth = doc.querySelectorAll('p').length > 0 && pg.pageWidth < c.size[0] + 1;
+    }
+    // prev at cover must stay at page 0 and return false
+    const prev0 = await reader.prev();
+    const locPrev = await reader.currentLocation();
+    detail.cover = { prevReturns: prev0, page: locPrev.page };
+    if (prev0 !== false || locPrev.page !== 0) pass = false;
+    // walk forward: every spread, check physical start via scroll offset
+    const axis = pg?.axis ?? 'horizontal-ltr';
+    const pageW = pg?.pageWidth ?? 0;
+    const physSeq = [0];
+    const pageSeq = [loc.page];
+    let turns = 0, lastCfi = loc.cfi, stuck = false, scrollChecks = [];
+    while (turns < 200) {
+      const ok = await reader.next();
+      if (!ok) break;
+      turns++;
+      const l2 = await reader.currentLocation();
+      pageSeq.push(l2.page);
+      if (l2.cfi && l2.cfi === lastCfi) { stuck = true; break; }
+      lastCfi = l2.cfi;
+      if (pg && pageW > 0) {
+        const s = doc.scrollingElement ?? doc.documentElement;
+        const pos = axis === 'vertical' ? Math.abs(s.scrollTop) : Math.abs(s.scrollLeft);
+        physSeq.push(Math.round(pos / pageW));
+        if (turns <= 3) scrollChecks.push({ page: l2.page, pos: Math.round(pos), phys: pos / pageW });
+      }
+    }
+    detail.turns = turns;
+    detail.pageSeq = pageSeq;
+    detail.physSeq = physSeq;
+    detail.scrollChecks = scrollChecks;
+    detail.uniquePages = new Set(pageSeq).size;
+    if (pg) {
+      // expected physical start sequence
+      const expPhys = [];
+      for (let s = 0; s < total; s++) expPhys.push(api.spreadPhysicalStart(s, pg.pageCount, two));
+      detail.expectedPhysSeq = expPhys;
+      if (turns !== total - 1) pass = false;
+      if (JSON.stringify(physSeq) !== JSON.stringify(expPhys)) pass = false;
+      if (JSON.stringify(pageSeq) !== JSON.stringify(Array.from({ length: total }, (_, i) => i))) pass = false;
+      const end = await reader.currentLocation();
+      detail.last = { page: end.page, totalPages: end.totalPages, cfi: end.cfi, nextAgain: await reader.next() };
+      if (end.page !== total - 1 || detail.last.nextAgain !== false) pass = false;
+      // last spread physical start rule: min(last*2, P-2) when two-page
+      if (two) {
+        const lastStart = expPhys[expPhys.length - 1];
+        detail.lastPhysicalStart = lastStart;
+        detail.lastSpreadClamped = pg.pageCount % 2 === 1 ? lastStart === Math.max(0, pg.pageCount - 2) : true;
+        if (!detail.lastSpreadClamped) pass = false;
+      }
+    }
+    if (c.rtl) {
+      detail.direction = getComputedStyle(doc.documentElement).direction;
+      if (detail.direction !== 'rtl') pass = false;
+      detail.axis = axis;
+      if (axis !== 'horizontal-rtl') pass = false;
+    }
+    if (c.single) {
+      // A single spread may still hold 2 physical columns (pageCount 2 -> 1 spread); next() must stop.
+      detail.single = { totalPages: total, pageCount: pg?.pageCount ?? null, spreadPages: pg?.spreadPages ?? null, next: await reader.next(), nextAgain: await reader.next() };
+      const colsOk = pg ? (pg.pageCount === total || (two && pg.pageCount === total * 2)) : false;
+      if (!(total === 1 && colsOk && detail.single.next === false)) pass = false;
+    }
+    if (c.noSlope) { /* placeholder */ }
+  } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+  try { await reader?.dispose?.(); } catch {}
+  return { name: c.name, pass, detail: JSON.stringify(detail) };
+}
+
+async function runV3x() {
+  const out = [];
+  out.push(...await lateFontCase('paginated'));
+  out.push(...await lateFontCase('scrolled'));
+  out.push(...await mediaCase('paginated'));
+  out.push(...await mediaCase('scrolled'));
+
+  // ---- pure spread helper truth table (independent expectations) ----
+  const helper = [];
+  const H = (name, got, want) => helper.push({ name, got, want, ok: got === want });
+  H('resolve-none', api.resolveTwoPageSpread('none', 900, 600, 800), false);
+  H('resolve-both-small', api.resolveTwoPageSpread('both', 100, 100, 800), true);
+  H('resolve-landscape-wide', api.resolveTwoPageSpread('landscape', 900, 600, 800), true);
+  H('resolve-landscape-tall', api.resolveTwoPageSpread('landscape', 600, 900, 800), false);
+  H('resolve-portrait-tall', api.resolveTwoPageSpread('portrait', 600, 900, 800), true);
+  H('resolve-portrait-wide', api.resolveTwoPageSpread('portrait', 900, 600, 800), false);
+  H('resolve-auto-ge', api.resolveTwoPageSpread('auto', 800, 600, 800), true);
+  H('resolve-auto-lt', api.resolveTwoPageSpread('auto', 799, 600, 800), false);
+  H('resolve-auto-default-min', api.resolveTwoPageSpread('auto', 800, 600), true);
+  H('resolve-auto-default-min-lt', api.resolveTwoPageSpread('auto', 799, 600), false);
+  H('count-5-two', api.spreadCountOf(5, true), 3);
+  H('count-4-two', api.spreadCountOf(4, true), 2);
+  H('count-5-one', api.spreadCountOf(5, false), 5);
+  H('count-0-two', api.spreadCountOf(0, true), 1);
+  H('start-2-of-5', api.spreadPhysicalStart(2, 5, true), 3);
+  H('start-1-of-4', api.spreadPhysicalStart(1, 4, true), 2);
+  H('start-9-of-5', api.spreadPhysicalStart(9, 5, true), 3);
+  H('start-3-of-5-one', api.spreadPhysicalStart(3, 5, false), 3);
+  H('pages-2-of-5', JSON.stringify(api.spreadPagesOf(2, 5, true)), JSON.stringify([3, 4]));
+  H('pages-1-of-4', JSON.stringify(api.spreadPagesOf(1, 4, true)), JSON.stringify([2, 3]));
+  H('pages-2-of-1', JSON.stringify(api.spreadPagesOf(0, 1, true)), JSON.stringify([0]));
+  H('for-3-of-5', api.spreadForPhysicalPage(3, 5, true), 2);
+  H('for-4-of-5', api.spreadForPhysicalPage(4, 5, true), 2);
+  H('for-2-of-5', api.spreadForPhysicalPage(2, 5, true), 1);
+  H('for-1-of-4', api.spreadForPhysicalPage(1, 4, true), 0);
+  H('for-3-of-5-one', api.spreadForPhysicalPage(3, 5, false), 3);
+  H('default-min-width', api.DEFAULT_MIN_SPREAD_WIDTH, 800);
+  const hFail = helper.filter(x => !x.ok);
+  out.push({ name: 'spread-helpers-truth-table', pass: hFail.length === 0,
+    detail: JSON.stringify({ total: helper.length, fail: hFail.slice(0, 5) }) });
+
+  // ---- spread matrix ----
+  const cases = [
+    { name: 'spread-none-wide', rendition: { spread: 'none' }, size: [900, 600], expectTwo: false },
+    { name: 'spread-auto-wide', rendition: { spread: 'auto', minSpreadWidth: 800 }, size: [900, 600], expectTwo: true },
+    { name: 'spread-auto-narrow', rendition: { spread: 'auto', minSpreadWidth: 800 }, size: [700, 600], expectTwo: false },
+    { name: 'spread-landscape-wide', rendition: { spread: 'landscape' }, size: [900, 600], expectTwo: true },
+    { name: 'spread-landscape-tall', rendition: { spread: 'landscape' }, size: [600, 900], expectTwo: false },
+    { name: 'spread-portrait-tall', rendition: { spread: 'portrait' }, size: [600, 900], expectTwo: true },
+    { name: 'spread-portrait-wide', rendition: { spread: 'portrait' }, size: [900, 600], expectTwo: false },
+    { name: 'spread-both-narrow', rendition: { spread: 'both' }, size: [360, 600], expectTwo: true },
+    { name: 'spread-rtl-two-page', fid: 'spread-rtl', rendition: { spread: 'auto', minSpreadWidth: 800 }, size: [900, 600], expectTwo: true, rtl: true },
+    { name: 'spread-single-page', fid: 'enc-utf8', prefix: '/fixtures', rendition: { spread: 'both' }, size: [900, 600], expectTwo: true, single: true },
+  ];
+  for (const c of cases) out.push(await spreadScenario(c));
+
+  // ---- odd physical page count: final spread is clamped to P-2 ----
+  {
+    const detail = {}; let pass = true; let reader;
+    try {
+      const r = await openSized('spread', { rendition: { flow: 'paginated', spread: 'auto', minSpreadWidth: 800 } }, '/coder-fixtures', 900, 600);
+      reader = r.reader;
+      const heights = [600, 580, 560, 540, 520, 500, 480, 460, 440];
+      let found = null;
+      for (const h of heights) {
+        await reader.resize(900, h);
+        await sleep(120);
+        const pg = reader.pagination();
+        if (pg.pageCount % 2 === 1 && pg.pageCount >= 3) { found = { h, pageCount: pg.pageCount }; break; }
+        if (pg.pageCount % 2 === 0 && pg.pageCount >= 4) { found = { h, pageCount: pg.pageCount }; /* keep looking for odd */ }
+      }
+      detail.found = found;
+      if (!reader.pagination().spreadTwoPage) pass = false;
+      const pg = reader.pagination();
+      const total = (await reader.currentLocation()).totalPages;
+      const expLast = api.spreadPhysicalStart(total - 1, pg.pageCount, true);
+      let turns = 0;
+      while (turns < 100) { if (!(await reader.next())) break; turns++; }
+      const s = r.doc.scrollingElement ?? r.doc.documentElement;
+      const axis = pg.axis;
+      const pos = axis === 'vertical' ? Math.abs(s.scrollTop) : Math.abs(s.scrollLeft);
+      const phys = Math.round(pos / pg.pageWidth);
+      const end = await reader.currentLocation();
+      detail.physicalPageCount = pg.pageCount; detail.totalSpreads = total;
+      detail.odd = pg.pageCount % 2 === 1; detail.lastSpreadExpectedPhys = expLast;
+      detail.lastSpreadObservedPhys = phys; detail.lastPage = end.page;
+      if (end.page !== total - 1 || phys !== expLast) pass = false;
+      if (pg.pageCount % 2 === 1 && expLast !== pg.pageCount - 2) pass = false;
+    } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+    out.push({ name: 'spread-odd-last-spread', pass, detail: JSON.stringify(detail) });
+    try { await reader?.dispose?.(); } catch {}
+  }
+
+  // ---- fixed-layout must never use columns even with spread both ----
+  {
+    const detail = {}; let pass = true; let reader;
+    try {
+      const r = await openSized('fixed', { rendition: { spread: 'both' } }, '/coder-fixtures', 800, 600);
+      reader = r.reader;
+      const { doc, iframe } = r;
+      await sleep(150);
+      detail.hasColumnsInjection = api.hasColumnsInjection(doc);
+      detail.pagination = reader.pagination?.() ?? null;
+      detail.loc = await reader.currentLocation();
+      detail.columnWidth = getComputedStyle(doc.documentElement).columnWidth;
+      detail.columnCount = getComputedStyle(doc.documentElement).columnCount;
+      detail.iframeTransform = getComputedStyle(iframe).transform;
+      detail.fixed = reader.fixed?.() ?? null;
+      detail.next = await reader.next();
+      if (detail.hasColumnsInjection !== false) pass = false;
+      if (detail.pagination !== null) pass = false;
+      if (detail.loc.totalPages !== 1) pass = false;
+      if (detail.columnWidth !== 'auto') pass = false;
+      if (String(detail.iframeTransform).startsWith('matrix') && !/^matrix\(0\.5, 0, 0, 0\.5/.test(detail.iframeTransform)) pass = false;
+      if (detail.next !== false) pass = false;
+      // setSpread on fixed stays fixed
+      await reader.setSpread('none');
+      detail.afterSetSpread = { pagination: reader.pagination?.() ?? null, hasColumns: api.hasColumnsInjection(doc), totalPages: (await reader.currentLocation()).totalPages };
+      if (detail.afterSetSpread.pagination !== null || detail.afterSetSpread.hasColumns !== false) pass = false;
+    } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+    out.push({ name: 'fixed-spread-both-no-columns', pass, detail: JSON.stringify(detail) });
+    try { await reader?.dispose?.(); } catch {}
+  }
+
+  // ---- setSpread invalid arguments ----
+  {
+    const detail = {}; let pass = true; let reader;
+    try {
+      const r = await openSized('spread', { rendition: { flow: 'paginated' } }, '/coder-fixtures', 600, 400);
+      reader = r.reader;
+      const codeOf = async fn => { try { await fn(); return null; } catch (e) { return e?.code ?? String(e?.message ?? e); } };
+      detail.invalidMode = await codeOf(() => reader.setSpread('diagonal'));
+      detail.zeroMinWidth = await codeOf(() => reader.setSpread('auto', 0));
+      detail.negMinWidth = await codeOf(() => reader.setSpread('auto', -5));
+      if (detail.invalidMode !== 'UNSUPPORTED_FORMAT') pass = false;
+      if (detail.zeroMinWidth !== 'UNSUPPORTED_FORMAT' || detail.negMinWidth !== 'UNSUPPORTED_FORMAT') pass = false;
+    } catch (e) { detail.error = String(e?.stack ?? e); pass = false; }
+    out.push({ name: 'setSpread-invalid-args', pass, detail: JSON.stringify(detail) });
+    try { await reader?.dispose?.(); } catch {}
+  }
+  return out;
+}
+
+/* ====================== V5 overlay fallback ====================== */
+
+function overlayRectsFor(id) {
+  const els = [...document.querySelectorAll(`[data-m0a-overlay-id="${id}"]`)];
+  if (!els.length) return { count: 0, box: null };
+  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+  for (const el of els) {
+    const rc = el.getBoundingClientRect();
+    l = Math.min(l, rc.left); t = Math.min(t, rc.top); r = Math.max(r, rc.right); b = Math.max(b, rc.bottom);
+  }
+  return { count: els.length, box: { left: l, top: t, right: r, bottom: b } };
+}
+function expectedHostBox(iframe, range) {
+  const transform = api.transformForIframe(iframe, window);
+  const clip = api.contentViewportRectInHost(iframe, transform);
+  const rects = api.contentRectsFromRange(range);
+  const host = api.toHostRects(rects, transform);
+  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity, n = 0;
+  for (const hr of host) {
+    const c = api.clipRectToRect(hr, clip);
+    if (!c) continue;
+    n++; l = Math.min(l, c.left); t = Math.min(t, c.top); r = Math.max(r, c.right); b = Math.max(b, c.bottom);
+  }
+  return { count: n, box: n ? { left: l, top: t, right: r, bottom: b } : null };
+}
+function boxErr(a, b) {
+  if (!a || !b) return Infinity;
+  return Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top), Math.abs(a.right - b.right), Math.abs(a.bottom - b.bottom));
+}
+
+async function runV5Overlay() {
+  const out = [];
+  const detail = {};
+  let pass = true;
+  let reader;
+  try {
+    const r = await openSized('v3-multi', { rendition: { flow: 'paginated' } }, '/fixtures', 400, 240);
+    reader = r.reader;
+    const { host, iframe, doc } = r;
+    await sleep(200);
+    const win = doc.defaultView;
+    detail.forced = {
+      iframeHasHighlight: typeof win.Highlight,
+      iframeHasRegistry: !!win.CSS?.highlights,
+      hostHasHighlight: typeof window.Highlight,
+      hostHasRegistry: !!window.CSS?.highlights,
+    };
+    out.push({ name: 'forced-css-highlight-disabled-in-content-window',
+      pass: detail.forced.iframeHasHighlight === 'undefined' && detail.forced.iframeHasRegistry === false,
+      detail: JSON.stringify(detail.forced) });
+    detail.renderer = reader.annotations?.renderer ?? null;
+    out.push({ name: 'renderer-is-overlay', pass: detail.renderer === 'overlay', detail: `renderer=${detail.renderer}` });
+
+    const before = digestDoc(doc.body);
+    const rangeA = findRange(doc, '第01段');
+    const rangeB = findRange(doc, '第36段');
+    const content = reader.contents?.()[0];
+    const cfiA = content.cfiFromRange(rangeA);
+    const cfiB = content.cfiFromRange(rangeB);
+    detail.cfis = { cfiA, cfiB };
+    const overlayLayer = document.querySelector('[data-m0a-overlay]');
+    detail.layerExists = !!overlayLayer;
+
+    // (1) add (interface-draft AnnotationInput)
+    let annA = null, err = null;
+    try { annA = await reader.annotations.add({ type: 'highlight', cfiRange: cfiA, href: 'chapter1.xhtml', text: '第01段', color: '#ff0' }); }
+    catch (e) { err = String(e?.stack ?? e); }
+    await sleep(150);
+    const idA = annA?.id ?? null;
+    const rectsA = idA ? overlayRectsFor(idA) : { count: 0, box: null };
+    // The draft shape {cfiRange} is stored as expandRangeForCfi(cfiRange) (1-char range, see dist annotations.add),
+    // so the overlay geometry must be compared against the annotation's stored range, not the 4-char display range.
+    const storedA = reader.annotations.get?.(idA)?.ranges?.[0] ?? reader.getRange(cfiA);
+    detail.storedA = { fromDisplayRange: content.cfiFromRange(rangeA), fromStoredRange: content.cfiFromRange(storedA),
+      storedText: storedA?.toString?.() ?? null };
+    const expA = expectedHostBox(iframe, storedA);
+    detail.add = { err, idA, listed: (reader.annotations.list?.() ?? []).some(a => a.id === idA),
+      overlayCount: rectsA.count, expectedCount: expA.count, boxErr: boxErr(rectsA.box, expA.box),
+      styleEls: doc.querySelectorAll('style[data-m0a-highlight]').length, layerChildren: overlayLayer?.childElementCount ?? -1 };
+    out.push({ name: 'overlay-add-shows-elements', pass: err === null && typeof idA === 'string' && detail.add.listed && rectsA.count > 0 && detail.add.styleEls === 0,
+      detail: JSON.stringify(detail.add) });
+    out.push({ name: 'overlay-rects-match-geometry', pass: rectsA.count === expA.count && boxErr(rectsA.box, expA.box) <= 1.5,
+      detail: `overlay=${rectsA.count} expected=${expA.count} boxErr=${boxErr(rectsA.box, expA.box).toFixed(3)}` });
+
+    // (2) DOM text + CFI unchanged
+    const d1 = digestDoc(doc.body);
+    const cfiA2 = content.cfiFromRange(findRange(doc, '第01段'));
+    out.push({ name: 'dom-text-and-cfi-unchanged-after-add',
+      pass: d1.count === before.count && d1.joined === before.joined && cfiA2 === cfiA,
+      detail: `nodes ${before.count}->${d1.count} joinedEqual=${d1.joined === before.joined} cfiEqual=${cfiA2 === cfiA}` });
+
+    // (3) hit test (content-client point inside the annotation's stored range)
+    const rAh = storedA.getClientRects()[0];
+    const hitIn = reader.annotations.hitTest({ x: rAh.left + rAh.width / 2, y: rAh.top + rAh.height / 2 });
+    const hitOut = reader.annotations.hitTest({ x: rAh.left - 300, y: rAh.top - 300 });
+    // Also probe the 4th character of the display range (outside the stored 1-char range): documents the stored granularity.
+    const aRects = rangeA.getClientRects();
+    const rAhLast = aRects[aRects.length - 1];
+    const hitLastChar = reader.annotations.hitTest({ x: rAhLast.left + rAhLast.width / 2, y: rAhLast.top + rAhLast.height / 2 });
+    out.push({ name: 'overlay-hit-test', pass: hitIn?.id === idA && hitOut === null,
+      detail: `in=${hitIn?.id ?? null} out=${hitOut?.id ?? null} storedText=${storedA.toString()} lastCharHit=${hitLastChar?.id ?? null}` });
+
+    // (4) theme switch -> overlay re-projected, digest/cfi unchanged
+    await reader.themes.select('dark');
+    await sleep(200);
+    const rectsDark = idA ? overlayRectsFor(idA) : { count: 0, box: null };
+    const expDark = expectedHostBox(iframe, storedA);
+    const d2 = digestDoc(doc.body);
+    const cfiDark = content.cfiFromRange(findRange(doc, '第01段'));
+    detail.theme = { renderer: reader.annotations.renderer, overlayCount: rectsDark.count, boxErr: boxErr(rectsDark.box, expDark.box),
+      digestEqual: d2.count === before.count && d2.joined === before.joined, cfiEqual: cfiDark === cfiA,
+      bg: getComputedStyle(doc.body).backgroundColor };
+    out.push({ name: 'overlay-after-theme-switch', pass: reader.annotations.renderer === 'overlay' && rectsDark.count > 0 && boxErr(rectsDark.box, expDark.box) <= 1.5 && detail.theme.digestEqual && detail.theme.cfiEqual,
+      detail: JSON.stringify(detail.theme) });
+
+    // (5) reflow (font size) -> layout changes, overlay rects track new geometry, digest/cfi unchanged
+    const beforeReflow = { total: (await reader.currentLocation()).totalPages, rect: rectOf(reader.getRange(cfiA)) };
+    await reader.themes.setFontSize(26);
+    await sleep(250);
+    const afterReflowLoc = await reader.currentLocation();
+    const rectsReflow = idA ? overlayRectsFor(idA) : { count: 0, box: null };
+    const expReflow = expectedHostBox(iframe, storedA);
+    const d3 = digestDoc(doc.body);
+    const cfiReflow = content.cfiFromRange(findRange(doc, '第01段'));
+    detail.reflow = { totalBefore: beforeReflow.total, totalAfter: afterReflowLoc.totalPages,
+      overlayCount: rectsReflow.count, expectedCount: expReflow.count, boxErr: boxErr(rectsReflow.box, expReflow.box),
+      digestEqual: d3.count === before.count && d3.joined === before.joined, cfiEqual: cfiReflow === cfiA };
+    out.push({ name: 'overlay-after-reflow', pass: reader.annotations.renderer === 'overlay' && rectsReflow.count > 0 && rectsReflow.count === expReflow.count && boxErr(rectsReflow.box, expReflow.box) <= 1.5 && detail.reflow.digestEqual && detail.reflow.cfiEqual,
+      detail: JSON.stringify(detail.reflow) });
+
+    // (6) add second annotation on a later page, navigate there: B visible, A clipped away
+    const annB = await reader.annotations.add({ id: 'ov-b', ranges: [rangeB], color: '#0ff' });
+    await sleep(120);
+    const rectsB0 = overlayRectsFor('ov-b');
+    const rectsA0 = overlayRectsFor(idA);
+    await reader.display(cfiB);
+    await sleep(200);
+    const locB = await reader.currentLocation();
+    const rectsB1 = overlayRectsFor('ov-b');
+    const storedB = reader.annotations.get?.('ov-b')?.ranges?.[0] ?? rangeB;
+    const expB1 = expectedHostBox(iframe, storedB);
+    const rectsA1 = overlayRectsFor(idA);
+    const expA1 = expectedHostBox(iframe, storedA);
+    const d4 = digestDoc(doc.body);
+    detail.pageTurn = { pageB: locB.page, before: { b: rectsB0.count, a: rectsA0.count }, after: { b: rectsB1.count, a: rectsA1.count },
+      expB: expB1.count, expA: expA1.count, boxErrB: boxErr(rectsB1.box, expB1.box),
+      digestEqual: d4.count === before.count && d4.joined === before.joined };
+    out.push({ name: 'overlay-after-page-turn', pass: rectsB1.count > 0 && rectsB1.count === expB1.count && boxErr(rectsB1.box, expB1.box) <= 1.5 && rectsA1.count === expA1.count && detail.pageTurn.digestEqual,
+      detail: JSON.stringify(detail.pageTurn) });
+
+    // (7) hit test still works on the visible page (B), and after page turn hit for B
+    const rBh = rangeB.getClientRects()[0];
+    const hitB = (rectsB1.count > 0 && fullyInViewport(rBh, doc, 2))
+      ? reader.annotations.hitTest({ x: rBh.left + rBh.width / 2, y: rBh.top + rBh.height / 2 }) : null;
+    out.push({ name: 'overlay-hit-test-after-turn', pass: hitB?.id === 'ov-b', detail: `hit=${hitB?.id ?? null}` });
+
+    // (8) remove -> overlay elements gone, digest/cfi unchanged
+    await reader.annotations.remove('ov-b');
+    await sleep(120);
+    const rectsBGone = overlayRectsFor('ov-b');
+    const list = reader.annotations.list?.() ?? [];
+    const d5 = digestDoc(doc.body);
+    out.push({ name: 'overlay-remove', pass: rectsBGone.count === 0 && !list.some(a => a.id === 'ov-b') && d5.count === before.count && d5.joined === before.joined,
+      detail: `overlayCount=${rectsBGone.count} list=${list.map(a => a.id).join(',')} nodes=${d5.count}` });
+    // remove A too (was on an offscreen page); list empty
+    if (idA) { await reader.annotations.remove(idA); await sleep(100); }
+    detail.finalList = (reader.annotations.list?.() ?? []).map(a => a.id);
+    detail.finalOverlayChildren = overlayLayer?.childElementCount ?? -1;
+    out.push({ name: 'overlay-clean-after-remove-all', pass: detail.finalList.length === 0 && detail.finalOverlayChildren === 0,
+      detail: JSON.stringify({ finalList: detail.finalList, finalOverlayChildren: detail.finalOverlayChildren }) });
+    out.push({ name: 'overlay-layer-present', pass: detail.layerExists === true && reader.annotations.renderer === 'overlay', detail: `layer=${detail.layerExists} renderer=${reader.annotations.renderer}` });
+  } catch (e) { detail.error = String(e?.stack ?? e); pass = false; out.push({ name: 'suite-exception', pass: false, detail: JSON.stringify(detail) }); }
+  try { await reader?.dispose?.(); } catch {}
+  return out;
+}
+
+/* ====================== V7 behaviors ====================== */
+
+async function makeSelection(doc, needle) {
+  const win = doc.defaultView;
+  const r = findRange(doc, needle);
+  if (!r) throw new Error(`needle not found: ${needle}`);
+  const sel = win.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+  return r;
+}
+async function waitCtx(reader, ms = 3000) {
+  return pollFn(() => reader.selection?.context ?? null, ms, 40);
+}
+function codeOfErr(e) { return e?.code ?? (e && typeof e === 'object' ? e.name : String(e)); }
+async function invokeErrCode(reader, target) {
+  try { await reader.selection.invoke(target); return { code: null, err: null }; }
+  catch (e) { return { code: codeOfErr(e), message: String(e?.message ?? e) }; }
+}
+
+async function runV7() {
+  const out = [];
+  let reader;
+  try {
+    const r = await openSized('v3-multi', { rendition: { flow: 'paginated' } }, '/fixtures', 360, 240);
+    reader = r.reader;
+    const { iframe, doc } = r;
+    await sleep(150);
+    const sel = reader.selection;
+    // selectionBus recorder (menu / action / change events live on selection.events)
+    const selLog = [];
+    const mainLog = [];
+    let evSeq = 0;
+    reader.events.onAny((t, p) => {
+      if (String(t) === 'selection:invalidated') mainLog.push({ seq: evSeq++, t: Math.round(performance.now()), bus: 'reader', type: String(t), reason: p?.reason ?? null, ctxId: p?.id ?? null });
+    });
+    // Native mutation log: records WHO clears/changes the content selection (e.g. page-turn scroll vs stray input).
+    const mutLog = [];
+    doc.addEventListener('selectionchange', () => {
+      let rc = -1, txt = '';
+      try { const ns = doc.defaultView.getSelection(); rc = ns.rangeCount; txt = rc ? String(ns.getRangeAt(0)).slice(0, 12) : ''; } catch {}
+      mutLog.push({ seq: evSeq++, t: Math.round(performance.now()), rc, txt, docScrollLeft: Math.round(doc.scrollingElement?.scrollLeft ?? 0) });
+    });
+    // Deterministic barrier for the navigation-invalidation case: while active, the reader's rAF selection
+    // poll (nextFrame(iframe.contentWindow)) is deferred until release(). `selectionchange` is NOT suppressed.
+    const pollBarrier = { held: false, queue: [] };
+    if (iframe.contentWindow) {
+      const origRAF = iframe.contentWindow.requestAnimationFrame.bind(iframe.contentWindow);
+      iframe.contentWindow.requestAnimationFrame = (cb) => {
+        if (pollBarrier.held) { pollBarrier.queue.push(cb); return 0; }
+        return origRAF(cb);
+      };
+    }
+    const holdPoll = () => { pollBarrier.held = true; };
+    const releasePoll = () => {
+      pollBarrier.held = false;
+      const q = pollBarrier.queue.splice(0);
+      // fire each deferred callback on the next animation frame (same semantics as a normal rAF tick)
+      const origRAF = iframe.contentWindow.requestAnimationFrame.bind(iframe.contentWindow);
+      for (const cb of q) origRAF(() => { try { cb(performance.now()); } catch {} });
+    };
+    if (sel?.events?.onAny) {
+      sel.events.onAny((t, p) => selLog.push({
+        seq: evSeq++, t: Math.round(performance.now()), bus: 'selection', i: selLog.length, type: String(t), reason: p?.reason ?? null, source: p?.source ?? null,
+        actionId: p?.action?.id ?? null, ctxId: p?.ctx?.id ?? null,
+        errorMsg: p?.error ? String(p.error.message ?? p.error) : null,
+        actions: Array.isArray(p?.actions) ? p.actions.map(a => a.id) : null,
+      }));
+    }
+    const apiKeys = sel ? Object.keys(sel).sort() : [];
+    out.push({ name: 'selection-surface', pass: ['registerAction', 'unregisterAction', 'listActions', 'invoke', 'open', 'close'].every(k => typeof sel?.[k] === 'function'),
+      detail: `keys=${apiKeys.join(',')} contextGetter=${sel ? typeof Object.getOwnPropertyDescriptor(Object.getPrototypeOf(sel), 'context')?.get : 'n/a'}` });
+
+    // events recorder (main reader bus)
+    const events = [];
+    reader.events.onAny((type, payload) => {
+      if (String(type).startsWith('selection:')) events.push({ type: String(type), at: events.length, payload });
+    });
+    // register one action so invoke() reaches the context check
+    reader.selection.registerAction({ id: 'probe', label: 'Probe', run() {} });
+
+    // ---- (1) context creation + fields ----
+    await makeSelection(doc, '第05段');
+    const ctx1 = await waitCtx(reader);
+    const d = {};
+    let pass = true;
+    if (!ctx1) { pass = false; d.error = 'no selection context after native selection'; }
+    else {
+      const rg = ctx1.range();
+      d.ctx = { id: ctx1.id, revision: ctx1.revision, text: ctx1.text, cfiRange: ctx1.cfiRange,
+        signalIsAbortSignal: typeof ctx1.signal?.aborted === 'boolean' && typeof ctx1.signal?.addEventListener === 'function',
+        aborted: ctx1.signal.aborted, isAlive: ctx1.isAlive(),
+        rangeIsRange: rg && typeof rg.cloneRange === 'function', rangeText: rg?.toString?.() ?? null,
+        anchor: ctx1.anchor, flow: ctx1.flow, layout: ctx1.layout,
+        hasHitTestAt: typeof ctx1.hitTestAt === 'function', hasClear: typeof ctx1.clear === 'function' };
+      const want = { text: '第05段', cfiStart: ctx1.cfiRange?.startsWith('cfi-lite:') && ctx1.cfiRange.includes('..'),
+        anchorHref: ctx1.anchor?.href === (reader.currentLocation ? (await reader.currentLocation()).href : null) && typeof ctx1.anchor?.href === 'string', anchorSection: ctx1.anchor?.sectionIndex === 'spine-0',
+        flow: ctx1.flow === 'paginated', layout: ctx1.layout === 'reflowable' };
+      d.want = want;
+      if (!(d.ctx.signalIsAbortSignal && d.ctx.aborted === false && d.ctx.isAlive === true && d.ctx.rangeIsRange && d.ctx.rangeText === '第05段'
+        && want.text && want.cfiStart && want.anchorHref && want.anchorSection && want.flow && want.layout && d.ctx.hasHitTestAt && d.ctx.hasClear)) pass = false;
+    }
+    out.push({ name: 'selection-context-created-with-fields', pass, detail: JSON.stringify(d) });
+
+    // ---- (2) invalidation on page turn: signal abort + event + stale context behavior ----
+    {
+      const d2 = {};
+      let ok = true;
+      let abortCount = 0;
+      const inval = [];
+      const offAbort = () => {};
+      if (ctx1) {
+        ctx1.signal.addEventListener('abort', () => { abortCount++; });
+        const sub = reader.events.on('selection:invalidated', p => inval.push(p));
+        await reader.next();
+        await sleep(120);
+        d2.abortCount = abortCount; d2.aborted = ctx1.signal.aborted; d2.isAlive = ctx1.isAlive();
+        d2.rangeAfter = ctx1.range(); d2.invalidation = inval;
+        d2.selectionContextAfter = reader.selection.context;
+        d2.hitTestAtAfter = ctx1.hitTestAt({ x: 0, y: 0 });
+        d2.clearAfterNoThrow = (() => { try { ctx1.clear(); return true; } catch { return false; } })();
+        const inv = await invokeErrCode(reader, { id: 'probe' });
+        d2.invokeAfterAbort = inv;
+        const reabortCountBefore = abortCount;
+        // abort listener must not fire again on repeated invalidations
+        await reader.next();
+        d2.abortCountStable = abortCount === reabortCountBefore;
+        try { sub.dispose?.(); } catch {}
+        if (!(abortCount === 1 && ctx1.signal.aborted === true && ctx1.isAlive() === false && ctx1.range() === null
+          && inval.some(x => x.id === ctx1.id && x.reason === 'page-change') && reader.selection.context === null
+          && d2.hitTestAtAfter === null && d2.clearAfterNoThrow === true && inv.code === 'ABORTED' && d2.abortCountStable)) ok = false;
+      } else ok = false;
+      out.push({ name: 'invalidate-on-page-turn-signal-and-stale-ctx', pass: ok, detail: JSON.stringify(d2) });
+    }
+
+    // ---- (3) invalidation on reflow (font size) ----
+    {
+      const d3 = {}; let ok = true;
+      await reader.display({ page: 0 });
+      await makeSelection(doc, '第06段');
+      const ctx2 = await waitCtx(reader);
+      if (ctx2) {
+        const ev = [];
+        const sub = reader.events.on('selection:invalidated', p => ev.push(p));
+        await reader.themes.setFontSize(20);
+        await sleep(120);
+        d3.signalAborted = ctx2.signal.aborted; d3.isAlive = ctx2.isAlive();
+        d3.event = ev.find(x => x.id === ctx2.id) ?? null;
+        d3.contextAfter = reader.selection.context;
+        try { sub.dispose?.(); } catch {}
+        if (!(ctx2.signal.aborted && ctx2.isAlive() === false && d3.event?.reason === 'page-change' && reader.selection.context === null)) ok = false;
+      } else { ok = false; d3.error = 'no ctx2'; }
+      out.push({ name: 'invalidate-on-reflow', pass: ok, detail: JSON.stringify(d3) });
+    }
+
+    // ---- (4) invalidation on native selection clear ----
+    {
+      const d4 = {}; let ok = true;
+      await reader.themes.setFontSize(14);
+      await makeSelection(doc, '第07段');
+      const ctx3 = await waitCtx(reader);
+      if (ctx3) {
+        const ev = [];
+        const sub = reader.events.on('selection:invalidated', p => ev.push(p));
+        doc.defaultView.getSelection().removeAllRanges();
+        const seen = await pollFn(() => ev.find(x => x.id === ctx3.id) ?? null, 3000, 40);
+        await sleep(80);
+        d4.signalAborted = ctx3.signal.aborted; d4.isAlive = ctx3.isAlive();
+        d4.event = seen; d4.contextAfter = reader.selection.context;
+        try { sub.dispose?.(); } catch {}
+        if (!(seen?.reason === 'selection-clear' && ctx3.signal.aborted === true && ctx3.isAlive() === false && reader.selection.context === null)) ok = false;
+      } else { ok = false; d4.error = 'no ctx3'; }
+      out.push({ name: 'invalidate-on-native-selection-clear', pass: ok, detail: JSON.stringify(d4) });
+    }
+
+    // ---- (5) new selection invalidates the old context without clearing the native one ----
+    {
+      const d5 = {}; let ok = true;
+      await makeSelection(doc, '第08段');
+      const ctxA = await waitCtx(reader);
+      if (ctxA) {
+        const ev = [];
+        const sub = reader.events.on('selection:invalidated', p => ev.push(p));
+        await makeSelection(doc, '第12段');
+        const ctxB = await pollFn(() => { const c = reader.selection?.context ?? null; return c && c.id !== ctxA.id ? c : null; }, 3000, 40);
+        await sleep(100);
+        d5.oldAborted = ctxA.signal.aborted; d5.oldAlive = ctxA.isAlive();
+        d5.event = ev.find(x => x.id === ctxA.id) ?? null;
+        d5.newCtx = ctxB ? { id: ctxB.id, revision: ctxB.revision, text: ctxB.text, alive: ctxB.isAlive() } : null;
+        d5.revisionIncreased = !!ctxB && ctxB.revision > ctxA.revision;
+        d5.nativeKept = (doc.defaultView.getSelection()?.toString?.() ?? '') === '第12段';
+        try { sub.dispose?.(); } catch {}
+        if (!(ctxA.signal.aborted && ctxA.isAlive() === false && d5.event?.reason === 'selection-clear' && ctxB && ctxB !== ctxA
+          && ctxB.isAlive() && ctxB.text === '第12段' && d5.revisionIncreased && d5.nativeKept)) ok = false;
+      } else { ok = false; d5.error = 'no ctxA'; }
+      out.push({ name: 'replaced-selection-invalidates-old', pass: ok, detail: JSON.stringify(d5) });
+    }
+
+    // ---- (6) registerAction / replace / unregister / listActions / dispose ----
+    {
+      const d6 = {}; let ok = true;
+      // start from a clean registry except 'probe': unregister it first
+      reader.selection.unregisterAction('probe');
+      d6.afterUnregisterProbe = reader.selection.listActions().map(a => a.id);
+      if (d6.afterUnregisterProbe.length !== 0) ok = false;
+      const act1 = { id: 'a1', label: 'A1', run() { return 'one'; } };
+      const h1 = reader.selection.registerAction(act1);
+      d6.handleHasDispose = typeof h1?.dispose === 'function';
+      const list1 = reader.selection.listActions();
+      d6.list1 = list1.map(a => ({ id: a.id, label: a.label, sameObject: a === act1 }));
+      if (!d6.handleHasDispose || list1.length !== 1 || list1[0] !== act1) ok = false;
+      const errs = {};
+      for (const [k, fn] of Object.entries({
+        nullAction: () => reader.selection.registerAction(null),
+        emptyId: () => reader.selection.registerAction({ id: '', label: 'x' }),
+        noLabel: () => reader.selection.registerAction({ id: 'a2' }),
+        numericLabel: () => reader.selection.registerAction({ id: 'a2', label: 123 }),
+        duplicate: () => reader.selection.registerAction({ id: 'a1', label: 'A1-dup' }),
+      })) {
+        try { fn(); errs[k] = 'NO_THROW'; } catch (e) { errs[k] = codeOfErr(e); }
+      }
+      d6.errors = errs;
+      if (Object.values(errs).some(v => v !== 'UNSUPPORTED_FORMAT')) ok = false;
+      d6.afterErrors = reader.selection.listActions().map(a => a.id);
+      if (JSON.stringify(d6.afterErrors) !== JSON.stringify(['a1'])) ok = false;
+      const act1b = { id: 'a1', label: 'A1-new', run() { return 'two'; } };
+      let replaceErr = null;
+      try { reader.selection.registerAction(act1b, { replace: true }); } catch (e) { replaceErr = codeOfErr(e); }
+      const listR = reader.selection.listActions();
+      d6.replace = { replaceErr, ids: listR.map(a => a.id), entryIsNew: listR[0] === act1b };
+      if (replaceErr !== null || listR.length !== 1 || listR[0] !== act1b) ok = false;
+      // disposing the OLD registration must not remove the replacement
+      h1.dispose();
+      const listAfterOldDispose = reader.selection.listActions();
+      d6.oldHandleDisposeKeepsReplacement = listAfterOldDispose.length === 1 && listAfterOldDispose[0] === act1b;
+      if (!d6.oldHandleDisposeKeepsReplacement) ok = false;
+      reader.selection.unregisterAction('a1');
+      d6.afterUnregister = reader.selection.listActions().map(a => a.id);
+      if (d6.afterUnregister.length !== 0) ok = false;
+      // re-register two, dispose one handle
+      const b1 = { id: 'b1', label: 'B1' }; const b2 = { id: 'b2', label: 'B2' };
+      const hb1 = reader.selection.registerAction(b1); reader.selection.registerAction(b2);
+      d6.order = reader.selection.listActions().map(a => a.id);
+      hb1.dispose();
+      d6.afterHandleDispose = reader.selection.listActions().map(a => a.id);
+      if (JSON.stringify(d6.order) !== JSON.stringify(['b1', 'b2']) || JSON.stringify(d6.afterHandleDispose) !== JSON.stringify(['b2'])) ok = false;
+      // unknown unregister is harmless
+      let unkErr = null; try { reader.selection.unregisterAction('nope'); } catch (e) { unkErr = String(e); }
+      d6.unknownUnregisterErr = unkErr;
+      if (unkErr !== null) ok = false;
+      reader.selection.unregisterAction('b2');
+      out.push({ name: 'registerAction-replace-unregister-listActions', pass: ok, detail: JSON.stringify(d6) });
+    }
+
+    // ---- (7) invoke runs with the live context, closes the menu ----
+    {
+      const d7 = {}; let ok = true;
+      await reader.themes.setFontSize(14);
+      await reader.display({ page: 0 });
+      await makeSelection(doc, '第09段');
+      const ctx4 = await waitCtx(reader);
+      const calls = [];
+      reader.selection.registerAction({ id: 'sync-act', label: ctx => `Run ${ctx?.text ?? ''}`, run(ctx) {
+        calls.push({ same: ctx === ctx4, text: ctx?.text, cfiRange: ctx?.cfiRange, id: ctx?.id,
+          signalAborted: ctx?.signal?.aborted, alive: ctx?.isAlive(), flow: ctx?.flow, layout: ctx?.layout,
+          rangeText: ctx?.range?.()?.toString?.() ?? null, props: Object.keys(ctx ?? {}).sort() });
+      } });
+      const mark = selLog.length;
+      const opened = await reader.selection.open();
+      d7.open = opened; d7.isOpen = reader.selection.isOpen;
+      const unknown = await invokeErrCode(reader, { id: 'does-not-exist' });
+      d7.unknownAction = unknown;
+      await reader.selection.invoke({ id: 'sync-act' });
+      await sleep(80);
+      const evs = selLog.slice(mark);
+      d7.calls = calls;
+      d7.actionEvents = evs.filter(e => e.type.startsWith('selection:action'));
+      d7.isOpenAfter = reader.selection.isOpen;
+      d7.menuEvents = evs.filter(e => e.type.startsWith('selection:menu'));
+      if (!(opened === true && d7.isOpen === true && unknown.code === 'UNSUPPORTED_FORMAT' && calls.length === 1
+        && calls[0].same === true && calls[0].text === '第09段' && calls[0].signalAborted === false && calls[0].alive === true
+        && calls[0].flow === 'paginated' && calls[0].layout === 'reflowable' && calls[0].rangeText === '第09段'
+        && d7.actionEvents.some(e => e.type === 'selection:action:invoke' && e.actionId === 'sync-act' && e.ctxId === ctx4?.id)
+        && d7.isOpenAfter === false
+        && d7.menuEvents.some(e => e.type === 'selection:menu:open' && e.source === 'selection' && (e.actions ?? []).includes('sync-act'))
+        && d7.menuEvents.some(e => e.type === 'selection:menu:close' && e.reason === 'action'))) ok = false;
+      out.push({ name: 'invoke-runs-with-live-context', pass: ok, detail: JSON.stringify(d7) });
+    }
+
+    // ---- (8) async action invalidated by navigation: cancelled/ineffective, menu not updated ----
+    {
+      const d8 = {}; let ok = true;
+      await makeSelection(doc, '第10段');
+      const ctx5 = await waitCtx(reader);
+      const rec = { called: 0, same: false, aliveStart: null, abortedStart: null, aliveEnd: null, abortedEnd: null, abortedDuring: null };
+      reader.selection.registerAction({ id: 'slow-nav', label: 'Slow', closeOnRun: false, async run(ctx) {
+        rec.called++; rec.same = ctx === ctx5; rec.aliveStart = ctx.isAlive(); rec.abortedStart = ctx.signal.aborted;
+        ctx.signal.addEventListener('abort', () => { rec.abortedDuring = true; });
+        await new Promise(res => setTimeout(res, 180));
+        rec.aliveEnd = ctx.isAlive(); rec.abortedEnd = ctx.signal.aborted;
+      } });
+      const mark = selLog.length, markM = mainLog.length, markMut = mutLog.length;
+      const nativeRangeCount = () => { try { return doc.defaultView.getSelection().rangeCount; } catch { return -1; } };
+      const opened = await reader.selection.open();
+      const nOpen = nativeRangeCount();
+      const p = reader.selection.invoke({ id: 'slow-nav' });
+      const nInvoke = nativeRangeCount();
+      await sleep(25);
+      const nBeforeNext = nativeRangeCount();
+      const ctxBeforeNext = reader.selection.context?.id ?? null;
+      const nextRet = await reader.next();
+      const nAfterNext = nativeRangeCount();
+      await p;
+      await sleep(160);
+      d8.trace = { nOpen, nInvoke, nBeforeNext, ctxBeforeNext, nextRet, nAfterNext };
+      const evs = selLog.slice(mark);
+      const merged = [...evs, ...mainLog.slice(markM)].sort((a, b) => a.seq - b.seq);
+      d8.mut = mutLog.slice(markMut);
+      const invIdx = merged.findIndex(e => e.type === 'selection:invalidated' && e.ctxId === ctx5?.id);
+      const afterSettle = invIdx >= 0 ? merged.slice(invIdx + 1) : merged;
+      d8.opened = opened; d8.rec = rec; d8.events = merged;
+      d8.afterInvalidationEvents = afterSettle;
+      d8.isOpenAfter = reader.selection.isOpen;
+      d8.contextAfter = reader.selection.context;
+      if (!(opened === true && rec.called === 1 && rec.same === true && rec.aliveStart === true && rec.abortedStart === false
+        && rec.abortedEnd === true && rec.aliveEnd === false && rec.abortedDuring === true && invIdx >= 0
+        // The stray clear can be classified as 'selection-clear' (before next() drains) or 'page-change';
+        // the deterministic classification is asserted by async-action-invalidated-by-navigation-deterministic.
+        && ['page-change', 'selection-clear'].includes(merged[invIdx].reason)
+        && merged.slice(0, invIdx).some(e => e.bus === 'selection' && e.type === 'selection:menu:open' && e.ctxId === ctx5?.id)
+        && !afterSettle.some(e => e.bus === 'selection' && e.type === 'selection:menu:open')
+        && !afterSettle.some(e => e.bus === 'selection' && e.type === 'selection:menu:close' && e.reason === 'action')
+        && !afterSettle.some(e => e.bus === 'selection' && e.type.startsWith('selection:action'))
+        && reader.selection.isOpen === false && reader.selection.context === null)) ok = false;
+      out.push({ name: 'async-action-invalidated-by-navigation', pass: ok, detail: JSON.stringify(d8) });
+    }
+
+    // ---- (8b) deterministic: page turn invalidates the live context while an async action runs, even when the
+    //           selection poll is deferred (rAF) and the ONLY native mutation is the reader's own page-change clear ----
+    {
+      const d = {}; let ok = true;
+      reader.selection.unregisterAction('slow-nav');
+      await reader.themes.setFontSize(14);
+      await reader.display({ page: 0 });
+      await makeSelection(doc, '第02段');
+      const ctx6 = await pollFn(() => { const c = reader.selection.context; return c && c.text === '第02段' ? c : null; }, 3000, 40);
+      const rec = { called: 0, same: false, aliveStart: null, abortedStart: null, aliveEnd: null, abortedEnd: null, abortedDuring: null };
+      reader.selection.registerAction({ id: 'slow-nav2', label: 'Slow2', closeOnRun: false, async run(ctx) {
+        rec.called++; rec.same = ctx === ctx6; rec.aliveStart = ctx.isAlive(); rec.abortedStart = ctx.signal.aborted;
+        ctx.signal.addEventListener('abort', () => { rec.abortedDuring = true; });
+        await new Promise(res => setTimeout(res, 180));
+        rec.aliveEnd = ctx.isAlive(); rec.abortedEnd = ctx.signal.aborted;
+      } });
+      const mark = selLog.length, markM = mainLog.length, markMut = mutLog.length;
+      const opened = await reader.selection.open();
+      holdPoll();
+      const nHeldBefore = doc.defaultView.getSelection().rangeCount;
+      const p = reader.selection.invoke({ id: 'slow-nav2' });
+      await sleep(25);
+      const nBeforeNext = doc.defaultView.getSelection().rangeCount;
+      const ctxBeforeNext = reader.selection.context?.id ?? null;
+      const nextRet = await reader.next();
+      const invSync = mainLog.slice(markM).find(e => e.ctxId === ctx6?.id);
+      const nAfterNext = doc.defaultView.getSelection().rangeCount;
+      let rAFRequestsWhileHeld = 0;
+      releasePoll();
+      await p;
+      await sleep(160);
+      const evs = selLog.slice(mark);
+      const merged = [...evs, ...mainLog.slice(markM)].sort((a, b) => a.seq - b.seq);
+      const invIdx = merged.findIndex(e => e.type === 'selection:invalidated' && e.ctxId === ctx6?.id);
+      const afterSettle = invIdx >= 0 ? merged.slice(invIdx + 1) : merged;
+      const mut = mutLog.slice(markMut);
+      d.ctxId = ctx6?.id ?? null; d.opened = opened; d.rec = rec;
+      d.trace = { nHeldBefore: nHeldBefore, nBeforeNext, ctxBeforeNext, nextRet, invReasonAtReturnOfNext: invSync?.reason ?? null, nAfterNext };
+      d.events = merged; d.afterInvalidationEvents = afterSettle; d.mut = mut;
+      d.isOpenAfter = reader.selection.isOpen; d.contextAfter = reader.selection.context;
+      if (!(opened === true && ctx6 && rec.called === 1 && rec.same === true && rec.abortedStart === false && rec.abortedDuring === true
+        && rec.abortedEnd === true && rec.aliveEnd === false
+        && d.trace.nHeldBefore === 1 && d.trace.nBeforeNext === 1 && ctxBeforeNext === ctx6.id
+        && nextRet === true && d.trace.invReasonAtReturnOfNext === 'page-change'
+        && invIdx >= 0 && merged[invIdx].reason === 'page-change'
+        && merged.slice(0, invIdx).some(e => e.bus === 'selection' && e.type === 'selection:menu:open' && e.ctxId === ctx6.id)
+        && !afterSettle.some(e => e.bus === 'selection' && e.type === 'selection:menu:open')
+        && !afterSettle.some(e => e.bus === 'selection' && e.type === 'selection:menu:close' && e.reason === 'action')
+        && !afterSettle.some(e => e.bus === 'selection' && e.type.startsWith('selection:action'))
+        && reader.selection.isOpen === false && reader.selection.context === null)) ok = false;
+      out.push({ name: 'async-action-invalidated-by-navigation-deterministic', pass: ok, detail: JSON.stringify(d) });
+      reader.selection.unregisterAction('slow-nav2');
+    }
+
+    // ---- (8c) control: same flow without holding the poll (documents the race when a stray/early native clear
+    //           lands before next() drains) — the action must still be aborted/ineffective and the menu closed ----
+    {
+      const d = {}; let ok = true;
+      await reader.display({ page: 0 });
+      await makeSelection(doc, '第03段');
+      const ctx7 = await pollFn(() => { const c = reader.selection.context; return c && c.text === '第03段' ? c : null; }, 3000, 40);
+      const rec = { called: 0, same: false, abortedDuring: null, abortedEnd: null, aliveEnd: null };
+      reader.selection.registerAction({ id: 'slow-nav3', label: 'Slow3', closeOnRun: false, async run(ctx) {
+        rec.called++; rec.same = ctx === ctx7;
+        ctx.signal.addEventListener('abort', () => { rec.abortedDuring = true; });
+        await new Promise(res => setTimeout(res, 180));
+        rec.aliveEnd = ctx.isAlive(); rec.abortedEnd = ctx.signal.aborted;
+      } });
+      const mark = selLog.length, markM = mainLog.length, markMut = mutLog.length;
+      const opened = await reader.selection.open();
+      const p = reader.selection.invoke({ id: 'slow-nav3' });
+      await sleep(25);
+      const nBeforeNext = doc.defaultView.getSelection().rangeCount;
+      const nextRet = await reader.next();
+      await p; await sleep(160);
+      const merged = [...selLog.slice(mark), ...mainLog.slice(markM)].sort((a, b) => a.seq - b.seq);
+      const invs = merged.filter(e => e.type === 'selection:invalidated' && e.ctxId === ctx7?.id);
+      d.ctxId = ctx7?.id ?? null; d.opened = opened; d.rec = rec; d.nBeforeNext = nBeforeNext; d.nextRet = nextRet;
+      d.invalidations = invs; d.events = merged; d.mut = mutLog.slice(markMut);
+      d.isOpenAfter = reader.selection.isOpen; d.contextAfter = reader.selection.context;
+      const allowed = (invs.length === 1 && ['page-change', 'selection-clear'].includes(invs[0].reason))
+        || (invs.length === 2 && invs[0].reason === 'selection-clear' && invs[1].reason === 'page-change');
+      if (!(opened === true && ctx7 && rec.called === 1 && rec.same === true && rec.abortedDuring === true && rec.abortedEnd === true
+        && rec.aliveEnd === false && nextRet === true && allowed
+        && reader.selection.isOpen === false && reader.selection.context === null
+        && !merged.some(e => e.type === 'selection:menu:close' && e.reason === 'action'))) ok = false;
+      out.push({ name: 'async-action-navigation-unbarriered-no-action-menu', pass: ok, detail: JSON.stringify(d) });
+      reader.selection.unregisterAction('slow-nav3');
+    }
+
+    // ---- (9) async action still alive at completion: closeOnRun:false re-emits menu:open ----
+    {
+      const d9 = {}; let ok = true;
+      await makeSelection(doc, '第11段');
+      await waitCtx(reader);
+      reader.selection.unregisterAction('slow-nav');
+      reader.selection.registerAction({ id: 'slow-keep', label: 'SlowKeep', closeOnRun: false, async run(ctx) {
+        await new Promise(res => setTimeout(res, 120));
+        d9.aliveAfterRun = ctx.isAlive();
+      } });
+      const mark = selLog.length;
+      await reader.selection.open();
+      const p = reader.selection.invoke({ id: 'slow-keep' });
+      await p; await sleep(60);
+      const evs = selLog.slice(mark);
+      d9.isOpenAfter = reader.selection.isOpen;
+      d9.menuEvents = evs.filter(e => e.type.startsWith('selection:menu'));
+      d9.aliveAfterRun = d9.aliveAfterRun === true;
+      if (!(d9.aliveAfterRun === true && d9.isOpenAfter === true
+        && d9.menuEvents.filter(e => e.type === 'selection:menu:open').length === 2)) ok = false;
+      out.push({ name: 'async-action-alive-runs-to-completion', pass: ok, detail: JSON.stringify(d9) });
+      reader.selection.close();
+    }
+
+    // ---- (10) action error -> selection:action:error emitted, invoke resolves, menu closes ----
+    {
+      const d10 = {}; let ok = true;
+      reader.selection.registerAction({ id: 'boom', label: 'Boom', async run() { throw new Error('boom-err'); } });
+      const mark = selLog.length;
+      let threw = null;
+      try { await reader.selection.invoke({ id: 'boom' }); } catch (e) { threw = String(e); }
+      await sleep(50);
+      let evs = selLog.slice(mark);
+      const errs = evs.filter(e => e.type === 'selection:action:error');
+      d10.threw = threw; d10.errs = errs; d10.isOpenAfter = reader.selection.isOpen;
+      d10.menuEvents = evs.filter(e => e.type.startsWith('selection:menu'));
+      if (!(threw === null && errs.length === 1 && errs[0].actionId === 'boom' && errs[0].errorMsg === 'boom-err' && reader.selection.isOpen === false)) ok = false;
+      await makeSelection(doc, '第14段'); await waitCtx(reader);
+      const mark2 = selLog.length;
+      await reader.selection.open();
+      let threw2 = null;
+      try { await reader.selection.invoke({ id: 'boom' }); } catch (e) { threw2 = String(e); }
+      await sleep(60);
+      const evs2 = selLog.slice(mark2);
+      d10.threw2 = threw2; d10.errs2 = evs2.filter(e => e.type === 'selection:action:error').length; d10.isOpenAfter2 = reader.selection.isOpen;
+      d10.menuAfterErr = evs2.filter(e => e.type.startsWith('selection:menu'));
+      if (!(threw2 === null && d10.errs2 === 1 && d10.isOpenAfter2 === false && d10.menuAfterErr.some(e => e.type === 'selection:menu:close' && e.reason === 'action'))) ok = false;
+      out.push({ name: 'action-error-is-reported-not-thrown', pass: ok, detail: JSON.stringify(d10) });
+      reader.selection.unregisterAction('boom');
+    }
+
+    // ---- (11) no selection: open() false, invoke() ABORTED ----
+    {
+      const d11 = {}; let ok = true;
+      doc.defaultView.getSelection().removeAllRanges();
+      const closed = await pollFn(() => reader.selection.context === null, 2500, 40);
+      d11.contextNull = closed === true;
+      d11.open = await reader.selection.open();
+      const inv = await invokeErrCode(reader, { id: 'sync-act' });
+      d11.invoke = inv;
+      if (!(closed === true && d11.open === false && inv.code === 'ABORTED')) ok = false;
+      out.push({ name: 'no-selection-open-false-invoke-aborted', pass: ok, detail: JSON.stringify(d11) });
+    }
+
+    // ---- (12) dispose: context aborted (reason dispose), actions cleared ----
+    {
+      const d12 = {}; let ok = true;
+      await makeSelection(doc, '第13段');
+      const ctxD = await waitCtx(reader);
+      const ev = [];
+      const sub = reader.events.on('selection:invalidated', p => ev.push(p));
+      d12.actionsBefore = reader.selection.listActions().map(a => a.id);
+      await reader.dispose();
+      await sleep(80);
+      d12.signalAborted = ctxD?.signal.aborted ?? null;
+      d12.isAlive = ctxD?.isAlive?.() ?? null;
+      d12.event = ev.find(x => x.id === ctxD?.id) ?? null;
+      d12.contextAfter = reader.selection.context;
+      d12.actionsAfter = reader.selection.listActions().map(a => a.id);
+      try { sub.dispose?.(); } catch {}
+      if (!(ctxD && ctxD.signal.aborted === true && ctxD.isAlive() === false && d12.event?.reason === 'dispose'
+        && reader.selection.context === null && d12.actionsAfter.length === 0)) ok = false;
+      out.push({ name: 'dispose-invalidates-context-and-clears-actions', pass: ok, detail: JSON.stringify(d12) });
+      reader = null;
+    }
+  } catch (e) { out.push({ name: 'suite-exception', pass: false, detail: String(e?.stack ?? e) }); }
+  try { await reader?.dispose?.(); } catch {}
+  return out;
+}
+
+/* ====================== Round-4: scrolled slow path (public setFontSize / theme / display) ====================== */
+
+function topBlockInfo(doc) {
+  const de = doc.documentElement;
+  const H = de.clientHeight;
+  const blocks = [...doc.querySelectorAll('p')];
+  const first = blocks.find(el => { const r = el.getBoundingClientRect(); return r.bottom > 2 && r.top < H - 2; });
+  if (!first) return { id: null, top: null };
+  const tn = firstTextNode(first);
+  return { id: first.id || null, top: Math.round(first.getBoundingClientRect().top), cfi: tn ? null : null, node: tn };
+}
+
+async function scrolledSlowCase() {
+  const out = [];
+  const d = { steps: [] };
+  let reader;
+  try {
+    const r = await openSized('v3-multi', { rendition: { flow: 'scrolled' } }, '/tester-fixtures', 360, 240);
+    reader = r.reader;
+    const { doc } = r;
+    const content = reader.contents?.()[0];
+    await sleep(200);
+    // move to page 3 so the top block is not the first paragraph
+    for (let i = 0; i < 3; i++) await reader.next();
+    await sleep(150);
+    const loc0 = await reader.currentLocation();
+    const topFn = () => {
+      const de = doc.documentElement, H = de.clientHeight;
+      const ps = [...doc.querySelectorAll('p')];
+      const el = ps.find(x => { const rr = x.getBoundingClientRect(); return rr.bottom > 2 && rr.top < H - 2; });
+      if (!el) return null;
+      const tn = firstTextNode(el);
+      return { id: el.id ?? null, text: (el.textContent || '').slice(0, 6), top: Math.round(el.getBoundingClientRect().top), cfi: tn ? content.cfiFromNode(tn, 0) : null };
+    };
+    const before = topFn();
+    const scroll0 = Math.round(doc.documentElement.scrollTop);
+    // A) slow path: setFontSize
+    await reader.themes.setFontSize(22);
+    await sleep(450);
+    const locA = await reader.currentLocation();
+    const afterA = topFn();
+    const scrollA = Math.round(doc.documentElement.scrollTop);
+    d.steps.push({ step: 'setFontSize(22)', loc0: { page: loc0.page, cfi: loc0.cfi }, locAfter: { page: locA.page, cfi: locA.cfi },
+      before, after: afterA, scroll0, scrollAfter: scrollA });
+    // B) slow path: theme switch
+    const beforeB = topFn(); const scrollB0 = Math.round(doc.documentElement.scrollTop);
+    await reader.themes.select('dark');
+    await sleep(400);
+    const locB = await reader.currentLocation();
+    const afterB = topFn();
+    const scrollB = Math.round(doc.documentElement.scrollTop);
+    d.steps.push({ step: 'themes.select(dark)', locBefore: { page: locA.page, cfi: locA.cfi }, locAfter: { page: locB.page, cfi: locB.cfi },
+      before: beforeB, after: afterB, scroll0: scrollB0, scrollAfter: scrollB });
+    // C) public applyRendition path: display(cfi from before) restores scroll position for that CFI
+    await reader.display(loc0.cfi);
+    await sleep(250);
+    const locC = await reader.currentLocation();
+    const afterC = topFn();
+    const scrollC = Math.round(doc.documentElement.scrollTop);
+    d.steps.push({ step: 'display(loc0.cfi)', target: loc0.cfi, locAfter: { page: locC.page, cfi: locC.cfi }, before: before, after: afterC, scroll0, scrollAfter: scrollC });
+    d.bg = getComputedStyle(doc.body).backgroundColor;
+    // Assertions: anchor block identity (id + first-chars text) unchanged after A/B, and C returns to loc0 page.
+    const sameBlock = (x, y) => !!x && !!y && x.id === y.id && x.text === y.text;
+    const okA = sameBlock(before, afterA) && locA.page >= loc0.page;
+    const okB = sameBlock(beforeB, afterB) && locB.page >= locA.page;
+    // C: display(loc0.cfi) should land on the same page as loc0 (page can differ by 1 due to rounding/theme changes)
+    const okC = afterC?.text === before?.text;
+    d.checks = { okA, okB, okC, afterCBlock: afterC?.id ?? null, afterCText: afterC?.text ?? null };
+    out.push({ name: 'scrolled-slowpath-anchor-hold', pass: okA && okB && okC, detail: JSON.stringify(d) });
+  } catch (e) { out.push({ name: 'suite-exception', pass: false, detail: String(e?.stack ?? e) }); }
+  try { await reader?.dispose?.(); } catch {}
+  return out;
+}
+
+window.__runScrolledSlowPath = async () => {
+  try { return await scrolledSlowCase(); }
+  catch (e) { return [{ name: 'suite-exception', pass: false, detail: String(e?.stack ?? e) }]; }
+};
+
+window.__runSuite = async (suite) => {
+  try {
+    if (suite === 'v3x') return await runV3x();
+    if (suite === 'v5overlay') return await runV5Overlay();
+    if (suite === 'v7') return await runV7();
+    return [];
+  } catch (e) {
+    return [{ name: 'suite-exception', pass: false, detail: String(e?.stack ?? e) }];
+  }
+};
+window.__suiteReady = true;
+</script>
+</body>

@@ -1,0 +1,43 @@
+{
+  "suite": "v5",
+  "browser": "webkit",
+  "version": "26.4",
+  "checks": [
+    {
+      "name": "cfi-from-range",
+      "pass": true,
+      "detail": "A=cfi-lite:/2/2|0:0 B=cfi-lite:/2/2|0:4"
+    },
+    {
+      "name": "annotations-add-interface-draft-shape",
+      "pass": false,
+      "detail": "throws: Spread syntax requires ...iterable not be null or undefined (drift: prototype add() expects {id,ranges,color}; interface draft v1.2 AnnotationInput is {type,cfiRange,href,text})"
+    },
+    {
+      "name": "add-annotations-prototype-shape",
+      "pass": true,
+      "detail": "ids=hl-a,hl-b renderer=css-highlight"
+    },
+    {
+      "name": "css-highlight-registry",
+      "pass": true,
+      "detail": "hasA=true hasB=true styleEls=2"
+    },
+    {
+      "name": "dom-text-unchanged-after-add",
+      "pass": true,
+      "detail": "ids=2 textNodes 2->2 joinedEqual=true"
+    },
+    {
+      "name": "remove-one-keeps-other",
+      "pass": true,
+      "detail": "remaining=hl-b hasA=false hasB=true nodes=2"
+    },
+    {
+      "name": "hit-test",
+      "pass": true,
+      "detail": "inside=hl-b outside=null"
+    }
+  ],
+  "pageErrors": []
+}

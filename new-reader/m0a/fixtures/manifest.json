@@ -1,0 +1,1249 @@
+{
+  "generatedBy": "scripts/gen-fixtures.py",
+  "pythonVersion": "3.14.10",
+  "docCases": [
+    {
+      "id": "xhtml-utf-8",
+      "path": "text/xhtml-utf-8.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文标题：编码测试 Café</title></head><body><h1>中文标题：编码测试 Café</h1><p id=\"p\">中文标题：编码测试 Café body M0A</p></body></html>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-utf-8",
+      "path": "text/opf-utf-8.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>中文标题：编码测试 Café</dc:title></metadata></package>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-utf-8",
+      "path": "text/ncx-utf-8.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>中文标题：编码测试 Café</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-utf-8",
+      "path": "text/css-utf-8.css",
+      "kind": "css",
+      "expectedText": "/* 中文标题：编码测试 Café */\nbody { font-family: \"中文标题：编码测试 Café\"; color: #333; }\n",
+      "expectedCodec": "utf-8",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-utf-16le",
+      "path": "text/xhtml-utf-16le.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16LE\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文标题：编码测试 Café</title></head><body><h1>中文标题：编码测试 Café</h1><p id=\"p\">中文标题：编码测试 Café body M0A</p></body></html>",
+      "expectedCodec": "utf-16le",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16LE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-utf-16le",
+      "path": "text/opf-utf-16le.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16LE\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>中文标题：编码测试 Café</dc:title></metadata></package>",
+      "expectedCodec": "utf-16le",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16LE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-utf-16le",
+      "path": "text/ncx-utf-16le.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16LE\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>中文标题：编码测试 Café</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "utf-16le",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16LE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-utf-16le",
+      "path": "text/css-utf-16le.css",
+      "kind": "css",
+      "expectedText": "/* 中文标题：编码测试 Café */\nbody { font-family: \"中文标题：编码测试 Café\"; color: #333; }\n",
+      "expectedCodec": "utf-16le",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16LE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-utf-16be",
+      "path": "text/xhtml-utf-16be.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16BE\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文标题：编码测试 Café</title></head><body><h1>中文标题：编码测试 Café</h1><p id=\"p\">中文标题：编码测试 Café body M0A</p></body></html>",
+      "expectedCodec": "utf-16be",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16BE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-utf-16be",
+      "path": "text/opf-utf-16be.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16BE\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>中文标题：编码测试 Café</dc:title></metadata></package>",
+      "expectedCodec": "utf-16be",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16BE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-utf-16be",
+      "path": "text/ncx-utf-16be.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16BE\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>中文标题：编码测试 Café</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "utf-16be",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16BE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-utf-16be",
+      "path": "text/css-utf-16be.css",
+      "kind": "css",
+      "expectedText": "/* 中文标题：编码测试 Café */\nbody { font-family: \"中文标题：编码测试 Café\"; color: #333; }\n",
+      "expectedCodec": "utf-16be",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16BE",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-gbk",
+      "path": "text/xhtml-gbk.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gbk\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文标题：编码测试</title></head><body><h1>中文标题：编码测试</h1><p id=\"p\">中文标题：编码测试 body M0A</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-gbk",
+      "path": "text/opf-gbk.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gbk\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>中文标题：编码测试</dc:title></metadata></package>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-gbk",
+      "path": "text/ncx-gbk.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gbk\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>中文标题：编码测试</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-gbk",
+      "path": "text/css-gbk.css",
+      "kind": "css",
+      "expectedText": "/* 中文标题：编码测试 */\nbody { font-family: \"中文标题：编码测试\"; color: #333; }\n",
+      "expectedCodec": "gb18030",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-gb18030",
+      "path": "text/xhtml-gb18030.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gb18030\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文标题：编码测试 𠀀</title></head><body><h1>中文标题：编码测试 𠀀</h1><p id=\"p\">中文标题：编码测试 𠀀 body M0A</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gb18030",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-gb18030",
+      "path": "text/opf-gb18030.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gb18030\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>中文标题：编码测试 𠀀</dc:title></metadata></package>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gb18030",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-gb18030",
+      "path": "text/ncx-gb18030.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gb18030\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>中文标题：编码测试 𠀀</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gb18030",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-gb18030",
+      "path": "text/css-gb18030.css",
+      "kind": "css",
+      "expectedText": "/* 中文标题：编码测试 𠀀 */\nbody { font-family: \"中文标题：编码测试 𠀀\"; color: #333; }\n",
+      "expectedCodec": "gb18030",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "gb18030",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-big5",
+      "path": "text/xhtml-big5.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"big5\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>繁體中文標題：編碼測試</title></head><body><h1>繁體中文標題：編碼測試</h1><p id=\"p\">繁體中文標題：編碼測試 body M0A</p></body></html>",
+      "expectedCodec": "big5",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "big5",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-big5",
+      "path": "text/opf-big5.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"big5\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>繁體中文標題：編碼測試</dc:title></metadata></package>",
+      "expectedCodec": "big5",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "big5",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-big5",
+      "path": "text/ncx-big5.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"big5\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>繁體中文標題：編碼測試</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "big5",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "big5",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-big5",
+      "path": "text/css-big5.css",
+      "kind": "css",
+      "expectedText": "/* 繁體中文標題：編碼測試 */\nbody { font-family: \"繁體中文標題：編碼測試\"; color: #333; }\n",
+      "expectedCodec": "big5",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "big5",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-shift_jis",
+      "path": "text/xhtml-shift_jis.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"shift_jis\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>日本語のテスト：文字コード</title></head><body><h1>日本語のテスト：文字コード</h1><p id=\"p\">日本語のテスト：文字コード body M0A</p></body></html>",
+      "expectedCodec": "shift_jis",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "shift_jis",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-shift_jis",
+      "path": "text/opf-shift_jis.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"shift_jis\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>日本語のテスト：文字コード</dc:title></metadata></package>",
+      "expectedCodec": "shift_jis",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "shift_jis",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-shift_jis",
+      "path": "text/ncx-shift_jis.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"shift_jis\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>日本語のテスト：文字コード</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "shift_jis",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "shift_jis",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-shift_jis",
+      "path": "text/css-shift_jis.css",
+      "kind": "css",
+      "expectedText": "/* 日本語のテスト：文字コード */\nbody { font-family: \"日本語のテスト：文字コード\"; color: #333; }\n",
+      "expectedCodec": "shift_jis",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "shift_jis",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-euc-jp",
+      "path": "text/xhtml-euc-jp.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"euc-jp\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>日本語のテスト：文字コード</title></head><body><h1>日本語のテスト：文字コード</h1><p id=\"p\">日本語のテスト：文字コード body M0A</p></body></html>",
+      "expectedCodec": "euc-jp",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "euc-jp",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-euc-jp",
+      "path": "text/opf-euc-jp.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"euc-jp\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>日本語のテスト：文字コード</dc:title></metadata></package>",
+      "expectedCodec": "euc-jp",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "euc-jp",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-euc-jp",
+      "path": "text/ncx-euc-jp.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"euc-jp\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>日本語のテスト：文字コード</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "euc-jp",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "euc-jp",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-euc-jp",
+      "path": "text/css-euc-jp.css",
+      "kind": "css",
+      "expectedText": "/* 日本語のテスト：文字コード */\nbody { font-family: \"日本語のテスト：文字コード\"; color: #333; }\n",
+      "expectedCodec": "euc-jp",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "euc-jp",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-euc-kr",
+      "path": "text/xhtml-euc-kr.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"euc-kr\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>한국어 테스트: 문자 인코딩</title></head><body><h1>한국어 테스트: 문자 인코딩</h1><p id=\"p\">한국어 테스트: 문자 인코딩 body M0A</p></body></html>",
+      "expectedCodec": "euc-kr",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "euc-kr",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-euc-kr",
+      "path": "text/opf-euc-kr.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"euc-kr\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>한국어 테스트: 문자 인코딩</dc:title></metadata></package>",
+      "expectedCodec": "euc-kr",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "euc-kr",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-euc-kr",
+      "path": "text/ncx-euc-kr.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"euc-kr\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>한국어 테스트: 문자 인코딩</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "euc-kr",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "euc-kr",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-euc-kr",
+      "path": "text/css-euc-kr.css",
+      "kind": "css",
+      "expectedText": "/* 한국어 테스트: 문자 인코딩 */\nbody { font-family: \"한국어 테스트: 문자 인코딩\"; color: #333; }\n",
+      "expectedCodec": "euc-kr",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "euc-kr",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-iso-8859-1",
+      "path": "text/xhtml-iso-8859-1.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Café naïve résumé 100%</title></head><body><h1>Café naïve résumé 100%</h1><p id=\"p\">Café naïve résumé 100% body M0A</p></body></html>",
+      "expectedCodec": "iso-8859-1",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "iso-8859-1",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-iso-8859-1",
+      "path": "text/opf-iso-8859-1.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Café naïve résumé 100%</dc:title></metadata></package>",
+      "expectedCodec": "iso-8859-1",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "iso-8859-1",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-iso-8859-1",
+      "path": "text/ncx-iso-8859-1.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>Café naïve résumé 100%</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "iso-8859-1",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "iso-8859-1",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-iso-8859-1",
+      "path": "text/css-iso-8859-1.css",
+      "kind": "css",
+      "expectedText": "/* Café naïve résumé 100% */\nbody { font-family: \"Café naïve résumé 100%\"; color: #333; }\n",
+      "expectedCodec": "iso-8859-1",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "iso-8859-1",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "xhtml-windows-1252",
+      "path": "text/xhtml-windows-1252.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"windows-1252\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Café € naïve – 100%</title></head><body><h1>Café € naïve – 100%</h1><p id=\"p\">Café € naïve – 100% body M0A</p></body></html>",
+      "expectedCodec": "windows-1252",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "windows-1252",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "opf-windows-1252",
+      "path": "text/opf-windows-1252.opf",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"windows-1252\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Café € naïve – 100%</dc:title></metadata></package>",
+      "expectedCodec": "windows-1252",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "windows-1252",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "ncx-windows-1252",
+      "path": "text/ncx-windows-1252.ncx",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"windows-1252\"?>\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\"><navMap><navPoint id=\"n1\"><navLabel><text>Café € naïve – 100%</text></navLabel></navPoint></navMap></ncx>",
+      "expectedCodec": "windows-1252",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "windows-1252",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-windows-1252",
+      "path": "text/css-windows-1252.css",
+      "kind": "css",
+      "expectedText": "/* Café € naïve – 100% */\nbody { font-family: \"Café € naïve – 100%\"; color: #333; }\n",
+      "expectedCodec": "windows-1252",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "windows-1252",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "bom-decl-conflict-utf8",
+      "path": "text/edge-bom-decl-conflict-utf8.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gbk\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文冲突</title></head><body><h1>中文冲突</h1><p id=\"p\">BOM 优先于声明</p></body></html>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "bom",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "bom-decl-conflict",
+        "overrides declared \"gbk\""
+      ]
+    },
+    {
+      "id": "bom-decl-conflict-utf16le",
+      "path": "text/edge-bom-decl-conflict-utf16le.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文冲突</title></head><body><h1>中文冲突</h1><p id=\"p\">UTF16 BOM 优先</p></body></html>",
+      "expectedCodec": "utf-16le",
+      "expectedSource": "bom",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "bom-decl-conflict",
+        "overrides declared \"utf-8\""
+      ]
+    },
+    {
+      "id": "utf16le-nobom",
+      "path": "text/edge-utf16le-nobom.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16LE\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文无BOM</title></head><body><h1>中文无BOM</h1><p id=\"p\">UTF-16LE pattern</p></body></html>",
+      "expectedCodec": "utf-16le",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16LE",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "without BOM"
+      ]
+    },
+    {
+      "id": "utf16be-nobom",
+      "path": "text/edge-utf16be-nobom.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"UTF-16BE\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>中文无BOM</title></head><body><h1>中文无BOM</h1><p id=\"p\">UTF-16BE pattern</p></body></html>",
+      "expectedCodec": "utf-16be",
+      "expectedSource": "bom",
+      "expectedDeclared": "UTF-16BE",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "without BOM"
+      ]
+    },
+    {
+      "id": "utf32-bom",
+      "path": "text/edge-utf32-bom.xhtml",
+      "kind": "xml",
+      "expectError": "UNSUPPORTED_ENCODING"
+    },
+    {
+      "id": "no-decl-utf8",
+      "path": "text/edge-no-decl-utf8.xhtml",
+      "kind": "xml",
+      "expectedText": "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>无声明中文</title></head><body><h1>无声明中文</h1><p id=\"p\">默认 UTF-8 测试</p></body></html>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "default",
+      "expectedDeclared": null,
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "no-decl-default-gbk",
+      "path": "text/edge-no-decl-default-gbk.xhtml",
+      "kind": "xml",
+      "options": {
+        "defaultEncoding": "gbk"
+      },
+      "expectedText": "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>无声明中文</title></head><body><h1>无声明中文</h1><p id=\"p\">默认编码 GBK 测试</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "default",
+      "expectedDeclared": null,
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "hint-gbk",
+      "path": "text/edge-hint-gbk.xhtml",
+      "kind": "xml",
+      "options": {
+        "hint": "gbk"
+      },
+      "expectedText": "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>无声明中文</title></head><body><h1>无声明中文</h1><p id=\"p\">默认编码 GBK 测试</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "hint",
+      "expectedDeclared": null,
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "override-gbk",
+      "path": "text/edge-override-gbk.xhtml",
+      "kind": "xml",
+      "options": {
+        "override": "gbk"
+      },
+      "expectedText": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>覆盖编码</title></head><body><h1>覆盖编码</h1><p id=\"p\">实际 GBK 但声明 utf-8</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "override",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "overrides declared"
+      ]
+    },
+    {
+      "id": "invalid-utf8-strict",
+      "path": "text/edge-invalid-utf8.xhtml",
+      "kind": "xml",
+      "expectError": "DECODE_FAILED"
+    },
+    {
+      "id": "invalid-utf8-lenient",
+      "path": "text/edge-invalid-utf8.xhtml",
+      "kind": "xml",
+      "options": {
+        "lenient": true
+      },
+      "expectedText": "<?xml version=\"1.0\" encoding=\"utf-8\"?><html><body><p>ok�bad</p></body></html>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "utf-8",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "lenient decoding",
+        "replacement"
+      ],
+      "expectedReplacementMin": 1
+    },
+    {
+      "id": "gbk-fourbyte",
+      "path": "text/edge-gbk-fourbyte.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"gbk\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>GBK声明四字节</title></head><body><h1>GBK声明四字节</h1><p id=\"p\">汉字 𠀀 与 𠮷 测试</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "iso-0x80",
+      "path": "text/edge-iso-0x80.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?><html><body><p>AZ</p></body></html>",
+      "expectedCodec": "iso-8859-1",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "iso-8859-1",
+      "expectedFallbackUsed": false,
+      "expectedWarningsContain": [
+        "C1 control"
+      ]
+    },
+    {
+      "id": "windows-1252-euro",
+      "path": "text/edge-windows-1252.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"windows-1252\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Windows-1252</title></head><body><h1>Windows-1252</h1><p id=\"p\">Café € naïve – 100%</p></body></html>",
+      "expectedCodec": "windows-1252",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "windows-1252",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "css-charset-gbk",
+      "path": "text/edge-css-charset-gbk.css",
+      "kind": "css",
+      "expectedText": "/* 中文样式 */\nbody { font-family: \"中文标题\"; color: #333; }\n",
+      "expectedCodec": "gb18030",
+      "expectedSource": "css-charset",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "html-meta-gbk",
+      "path": "text/edge-html-meta-gbk.html",
+      "kind": "html",
+      "expectedText": "<!DOCTYPE html><html><head><meta charset=\"gbk\"><title>HTML元声明</title></head><body><p>中文 HTML 正文测试</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "meta-charset",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "html-http-equiv-gbk",
+      "path": "text/edge-html-http-equiv-gbk.html",
+      "kind": "html",
+      "expectedText": "<!DOCTYPE html><html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=gbk\"><title>HTML equiv</title></head><body><p>中文 http-equiv 正文</p></body></html>",
+      "expectedCodec": "gb18030",
+      "expectedSource": "meta-http-equiv",
+      "expectedDeclared": "gbk",
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "html-meta-after-1024",
+      "path": "text/edge-html-meta-after-1024.html",
+      "kind": "html",
+      "expectedText": "<!DOCTYPE html><html><head><!--aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa--><meta charset=\"gbk\"><title>late</title></head><body><p>UTF-8 正文，meta 位于 1024 字节之后</p></body></html>",
+      "expectedCodec": "utf-8",
+      "expectedSource": "default",
+      "expectedDeclared": null,
+      "expectedFallbackUsed": false
+    },
+    {
+      "id": "label-cp932-fallback",
+      "path": "text/edge-label-cp932.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"cp932\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>日本語</title></head><body><h1>日本語</h1><p id=\"p\">Shift_JIS の本文</p></body></html>",
+      "expectedCodec": "shift_jis",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "cp932",
+      "expectedFallbackUsed": true,
+      "expectedWarningsContain": [
+        "controlled fallback"
+      ]
+    },
+    {
+      "id": "label-eucjp-fallback",
+      "path": "text/edge-label-eucjp.xhtml",
+      "kind": "xml",
+      "expectedText": "<?xml version=\"1.0\" encoding=\"eucjp\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>日本語</title></head><body><h1>日本語</h1><p id=\"p\">EUC-JP の本文</p></body></html>",
+      "expectedCodec": "euc-jp",
+      "expectedSource": "xml-decl",
+      "expectedDeclared": "eucjp",
+      "expectedFallbackUsed": true,
+      "expectedWarningsContain": [
+        "controlled fallback"
+      ]
+    },
+    {
+      "id": "unknown-label",
+      "path": "text/edge-unknown-label.xhtml",
+      "kind": "xml",
+      "expectError": "UNSUPPORTED_ENCODING"
+    }
+  ],
+  "zipCases": [
+    {
+      "id": "bit11-utf8",
+      "path": "zip/names-bit11-utf8.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "中文.txt",
+          "source": "bit11",
+          "dataText": "payload:bit11"
+        }
+      ]
+    },
+    {
+      "id": "7075-valid-crc",
+      "path": "zip/names-7075-valid-gbk.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "中文路径.txt",
+          "source": "extra-0x7075",
+          "dataText": "payload:7075"
+        }
+      ]
+    },
+    {
+      "id": "7075-bad-crc",
+      "path": "zip/names-7075-bad-crc.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "╓╨╬─┬╖╛╢.txt",
+          "source": "fallback-cp437",
+          "dataText": "payload:badcrc",
+          "warningsContain": [
+            "CRC mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cp437-fallback",
+      "path": "zip/names-cp437.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "café.txt",
+          "source": "fallback-cp437",
+          "dataText": "payload:cp437"
+        }
+      ]
+    },
+    {
+      "id": "gbk-explicit",
+      "path": "zip/names-gbk-explicit.zip",
+      "fallback": "gbk",
+      "entries": [
+        {
+          "path": "中文路径.txt",
+          "source": "fallback-gbk",
+          "dataText": "payload:gbk"
+        }
+      ]
+    },
+    {
+      "id": "utf8-noflag-recovery",
+      "path": "zip/names-utf8-noflag-recovery.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "中文恢复.txt",
+          "source": "recovery-utf8",
+          "dataText": "payload:recovery",
+          "warningsContain": [
+            "recovery path"
+          ]
+        }
+      ],
+      "manifestNames": [
+        "中文恢复.txt"
+      ]
+    },
+    {
+      "id": "utf8-noflag-no-guess",
+      "path": "zip/names-utf8-noflag-no-guess.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "Σ╕¡µûçµüóσñì.txt",
+          "source": "fallback-cp437",
+          "dataText": "payload:noguess"
+        }
+      ]
+    },
+    {
+      "id": "7075-malformed",
+      "path": "zip/names-7075-malformed.zip",
+      "fallback": "cp437",
+      "entries": [
+        {
+          "path": "bad-extra.txt",
+          "source": "fallback-cp437",
+          "dataText": "payload:malformed",
+          "warningsContain": [
+            "malformed 0x7075"
+          ]
+        }
+      ]
+    }
+  ],
+  "epubs": [
+    "epub/render.epub",
+    "epub/reflow-zh.epub",
+    "epub/reflow-en.epub",
+    "epub/rtl-ar.epub",
+    "epub/vertical-zh.epub",
+    "epub/late-font.epub",
+    "epub/fixed.epub",
+    "epub/highlight.epub",
+    "epub/late-font-real.epub",
+    "epub/media.epub",
+    "epub/spread.epub",
+    "epub/spread-rtl.epub"
+  ],
+  "probe": "probe/vectors.json",
+  "files": [
+    {
+      "path": "epub/fixed.epub",
+      "bytes": 1939,
+      "sha256": "34338449f6a9f981172fa09e1543e064bc038a1e340cf131a519fbd10eed7b09"
+    },
+    {
+      "path": "epub/highlight.epub",
+      "bytes": 1890,
+      "sha256": "f122ad5f406fdcb74d2fc772d274266887dd5c286e412d78817faa49d26ae1fc"
+    },
+    {
+      "path": "epub/late-font-real.epub",
+      "bytes": 2525,
+      "sha256": "ad24b04e1e1189ad744aa1791c9c1540c9f504d37bb2b11089be3c93f8d5648a"
+    },
+    {
+      "path": "epub/late-font.epub",
+      "bytes": 1820,
+      "sha256": "2adacfdd83ce5f157211a3d5d777d65b8839d7b01889e2e622d07f75d19f57f3"
+    },
+    {
+      "path": "epub/media.epub",
+      "bytes": 3252,
+      "sha256": "76cd5a13d205e7c3e11a706db3d7ed3ba34eb20228da6db309191205dd931d42"
+    },
+    {
+      "path": "epub/reflow-en.epub",
+      "bytes": 1870,
+      "sha256": "fa0a707bee3a72bbc30152cc9a7e0f0a58faa7bf8249751e22eced615fdd63d8"
+    },
+    {
+      "path": "epub/reflow-zh.epub",
+      "bytes": 2074,
+      "sha256": "7af240cc024038316f0d88a7eb3ecad238c8a68e8a3a21a8f484244a8055b0c8"
+    },
+    {
+      "path": "epub/render.epub",
+      "bytes": 2185,
+      "sha256": "01a9400e1dba5a266ac53b493c6637b3014db4a1f2be50f8b9dc1a30adf8ff1d"
+    },
+    {
+      "path": "epub/rtl-ar.epub",
+      "bytes": 1865,
+      "sha256": "b7995606fd894ee9611b14553d9edf1b434e163965ffb7ee888145de717db4a8"
+    },
+    {
+      "path": "epub/spread-rtl.epub",
+      "bytes": 1911,
+      "sha256": "9a01c951ce5510495f5abc1034d13a3e184ceb905cab7291d026bef3d74e5f68"
+    },
+    {
+      "path": "epub/spread.epub",
+      "bytes": 1873,
+      "sha256": "422107ae3045961a0427abe9433fd6b85bec916a29c8894afa13a1494611a272"
+    },
+    {
+      "path": "epub/vertical-zh.epub",
+      "bytes": 1848,
+      "sha256": "e532cf638553f8ca83aeb1ff2301df2e87c481e2bf97c18302ba402e9478bc65"
+    },
+    {
+      "path": "fonts/m0a-late.ttf",
+      "bytes": 42832,
+      "sha256": "162d4e153bcdbabb2945fcec29d67158d6092f5e8eea331f639dbccf52b123c1"
+    },
+    {
+      "path": "probe/vectors.json",
+      "bytes": 2087,
+      "sha256": "85c84a1cbfe0884f350ff09e523b08ceeb6efa8ab1c7bd315c2f94b0198ece81"
+    },
+    {
+      "path": "text/css-big5.css",
+      "bytes": 107,
+      "sha256": "02552c29b21b9ba97e83d110472571f6cac45d7f5e65ad5809e6637107592447"
+    },
+    {
+      "path": "text/css-euc-jp.css",
+      "bytes": 117,
+      "sha256": "cd440391d4cadd54071d1ca478f2c215eb8f94c9899d74fe071e1ab0274c565d"
+    },
+    {
+      "path": "text/css-euc-kr.css",
+      "bytes": 117,
+      "sha256": "11f7f1ffc71d09fac1f8bf7d57b2b19f8defaa4714128099f50e358adaabdb77"
+    },
+    {
+      "path": "text/css-gb18030.css",
+      "bytes": 112,
+      "sha256": "2dff2849ef165773d040f814bf1f2cac8cbdf37cae92a9f82f7febcb6b193cae"
+    },
+    {
+      "path": "text/css-gbk.css",
+      "bytes": 98,
+      "sha256": "e4450002b11725109a79ec3f0e87209be5e1fdfb39632ed3179b56623523d4f4"
+    },
+    {
+      "path": "text/css-iso-8859-1.css",
+      "bytes": 113,
+      "sha256": "a4f4bc6bc5aa2968691034ef18e450a87f6959bc49a4a308b29152350e25fbf7"
+    },
+    {
+      "path": "text/css-shift_jis.css",
+      "bytes": 120,
+      "sha256": "0c1193b92c7c0d0cdeb6a6a19faa2916a941478bc5b760731785c447ca36d8c7"
+    },
+    {
+      "path": "text/css-utf-16be.css",
+      "bytes": 192,
+      "sha256": "603d422e9af47d13b737d73c0f4f9a899311a9ab172469f7981a064c23f85590"
+    },
+    {
+      "path": "text/css-utf-16le.css",
+      "bytes": 192,
+      "sha256": "b9742fcd6ef77f7bdba962314fb7389752266d792e300ba16524147c636f902b"
+    },
+    {
+      "path": "text/css-utf-8.css",
+      "bytes": 130,
+      "sha256": "5bd21f3f48a89c2b78008d5b66c37819f4b60413246383ab9a8e67d25293107a"
+    },
+    {
+      "path": "text/css-windows-1252.css",
+      "bytes": 109,
+      "sha256": "c16fedc3f5fcb4e49c0de8c27e9ecdda5596ae9ab38bf9a844f8f6827f636ab0"
+    },
+    {
+      "path": "text/edge-bom-decl-conflict-utf16le.xhtml",
+      "bytes": 348,
+      "sha256": "057260c141a21f3afba6a04400b34bde4e2bf7a10065a81bf3ab7526d5d2378c"
+    },
+    {
+      "path": "text/edge-bom-decl-conflict-utf8.xhtml",
+      "bytes": 197,
+      "sha256": "e12c6cb1ccc8d3fe865b54d50da58759068b6849af2c388408a617784495a934"
+    },
+    {
+      "path": "text/edge-css-charset-gbk.css",
+      "bytes": 78,
+      "sha256": "32d20524cc3589a6504136bec7aa48b5b893cb9d77ac41b5f0d9885e958a4057"
+    },
+    {
+      "path": "text/edge-gbk-fourbyte.xhtml",
+      "bytes": 199,
+      "sha256": "00d7e8ec11a90b51480c2e88d3b68d60388c2faac77c8d930f44564d0c772ca0"
+    },
+    {
+      "path": "text/edge-hint-gbk.xhtml",
+      "bytes": 151,
+      "sha256": "e56820a81676a60b0f95ff9bdc9e5bae177e97e35d0d9011d09e548a7adfa9f5"
+    },
+    {
+      "path": "text/edge-html-http-equiv-gbk.html",
+      "bytes": 171,
+      "sha256": "3001e716447c26eae90b3f560bbff297d17e7ecef11dff36a369027b37139c7e"
+    },
+    {
+      "path": "text/edge-html-meta-after-1024.html",
+      "bytes": 1251,
+      "sha256": "fb4eb59f551878270bca79ba2afab7c488e6d5b2b426c7d35b20a5e6317caf0b"
+    },
+    {
+      "path": "text/edge-html-meta-gbk.html",
+      "bytes": 124,
+      "sha256": "f5848bae1785f4c8c960cfc82e4e0fad5ccc3f400cb6d1ca173efee3e4019bc7"
+    },
+    {
+      "path": "text/edge-invalid-utf8.xhtml",
+      "bytes": 77,
+      "sha256": "649c2d7bcdfc41a4537b65aa619b66c1eacad799b1db50e581cad88c2b0c0905"
+    },
+    {
+      "path": "text/edge-invalid-utf8.xhtml",
+      "bytes": 77,
+      "sha256": "649c2d7bcdfc41a4537b65aa619b66c1eacad799b1db50e581cad88c2b0c0905"
+    },
+    {
+      "path": "text/edge-iso-0x80.xhtml",
+      "bytes": 80,
+      "sha256": "60ca8584959901d2663e5bc9546643c3fd3e0b33c1e1d17657a548fc6dbd53a8"
+    },
+    {
+      "path": "text/edge-label-cp932.xhtml",
+      "bytes": 181,
+      "sha256": "dc5b78b01b37e33fce6e05936ae10cca9a77a436e44b3c5d0997873ef3ad0f51"
+    },
+    {
+      "path": "text/edge-label-eucjp.xhtml",
+      "bytes": 178,
+      "sha256": "922a2eeca2b99126d2b2ea599e99d2503eec39e217f0cbb548e3f8b39b20a6e1"
+    },
+    {
+      "path": "text/edge-no-decl-default-gbk.xhtml",
+      "bytes": 151,
+      "sha256": "e56820a81676a60b0f95ff9bdc9e5bae177e97e35d0d9011d09e548a7adfa9f5"
+    },
+    {
+      "path": "text/edge-no-decl-utf8.xhtml",
+      "bytes": 163,
+      "sha256": "57b3ba3c5c85b1e00b9e0540c1023a7c1dcf43932b890a937138e1344e3a1556"
+    },
+    {
+      "path": "text/edge-override-gbk.xhtml",
+      "bytes": 190,
+      "sha256": "f4624adf80b50f6fd3d65d8963b299a5f86a71684e3076ae11baf134dceb023f"
+    },
+    {
+      "path": "text/edge-unknown-label.xhtml",
+      "bytes": 192,
+      "sha256": "686eae351a044b82e8d4fe18215e3c7e696db5de5a44019a776febe754e1c35c"
+    },
+    {
+      "path": "text/edge-utf16be-nobom.xhtml",
+      "bytes": 368,
+      "sha256": "f9a762ce482f61668599a178ccf4b732a7595a9083f2f84e36e81a8e21c99470"
+    },
+    {
+      "path": "text/edge-utf16le-nobom.xhtml",
+      "bytes": 368,
+      "sha256": "b5ec8ba89b6acff64b47532401fd615c587c1a55cc9d402d2ed0104609750492"
+    },
+    {
+      "path": "text/edge-utf32-bom.xhtml",
+      "bytes": 20,
+      "sha256": "6fe57c9ecf66d6783f77d6d1adad36c00038659e441e9d57a43aa7412d14d493"
+    },
+    {
+      "path": "text/edge-windows-1252.xhtml",
+      "bytes": 203,
+      "sha256": "d14fc46a2567219eee9dc9a3657e5755407e89da1de8d6a784499fd335a1f223"
+    },
+    {
+      "path": "text/ncx-big5.ncx",
+      "bytes": 213,
+      "sha256": "fd9da9cea1e29994063942759bb193a858f53816bedaadf9397d1f9bd34243a7"
+    },
+    {
+      "path": "text/ncx-euc-jp.ncx",
+      "bytes": 219,
+      "sha256": "56e420360d3805af0136700382b0b842e8fc4a5f33a617bed8aff5f7644d76de"
+    },
+    {
+      "path": "text/ncx-euc-kr.ncx",
+      "bytes": 219,
+      "sha256": "58502bcacf59862f40412a7fe8eca5667be8e5a1f4248bd8c8df652de401dac2"
+    },
+    {
+      "path": "text/ncx-gb18030.ncx",
+      "bytes": 217,
+      "sha256": "5401ab1252533942c161cf880f302730514506b7b10be48d32d607c46171a5f7"
+    },
+    {
+      "path": "text/ncx-gbk.ncx",
+      "bytes": 208,
+      "sha256": "fa18166212d898b0231e589039696d947a462001cc5cc3b922454ab02cfdb32c"
+    },
+    {
+      "path": "text/ncx-iso-8859-1.ncx",
+      "bytes": 219,
+      "sha256": "463b170ab608f64db739b7103fd90dbc1ba6858e8666db4c80b61f6b8afcc788"
+    },
+    {
+      "path": "text/ncx-shift_jis.ncx",
+      "bytes": 222,
+      "sha256": "9d19c5edb8e51fd5e163c3362615cba42744d9901c18fc4f2ce2406d86321342"
+    },
+    {
+      "path": "text/ncx-utf-16be.ncx",
+      "bytes": 420,
+      "sha256": "a132e9c43e7d7103138af0cf31616ddf730ef319124209844d236d1e2a298e76"
+    },
+    {
+      "path": "text/ncx-utf-16le.ncx",
+      "bytes": 420,
+      "sha256": "701f444c819d89dba87a6f1909adc849397e26269bcf9fe1c338db23fcf97b70"
+    },
+    {
+      "path": "text/ncx-utf-8.ncx",
+      "bytes": 225,
+      "sha256": "0d802a4ab111b09abdb0d0b9bae241293daffb61d56f2634797c79d98d8a3076"
+    },
+    {
+      "path": "text/ncx-windows-1252.ncx",
+      "bytes": 218,
+      "sha256": "629a1c3275ee0b54fcd0af805359a28f0293e0a5130130198c630c566fe3ef21"
+    },
+    {
+      "path": "text/opf-big5.opf",
+      "bytes": 216,
+      "sha256": "e34968ba9fff806165797361631ad51de32c616180373ec222116c66fc629b97"
+    },
+    {
+      "path": "text/opf-euc-jp.opf",
+      "bytes": 222,
+      "sha256": "075fbb87c96d7c931b9fd7c21ecae06c80bd6ee4184d039438e93417a02ae465"
+    },
+    {
+      "path": "text/opf-euc-kr.opf",
+      "bytes": 222,
+      "sha256": "2fe523114135748881fcde16abae4bd721af46df5d748a91caa1b9196a7999c3"
+    },
+    {
+      "path": "text/opf-gb18030.opf",
+      "bytes": 220,
+      "sha256": "628006ed8f6015ba3c4592f432acc616fa9bd7e042b6867013a538b6d6ccb74b"
+    },
+    {
+      "path": "text/opf-gbk.opf",
+      "bytes": 211,
+      "sha256": "33d5047c00dde608ffdee2f18835f79745aea394835a740f1295a7fd9a5426a2"
+    },
+    {
+      "path": "text/opf-iso-8859-1.opf",
+      "bytes": 222,
+      "sha256": "a80cd271fce198fdd3120d815187866bd693612d25e36a5e54153f7635ca26eb"
+    },
+    {
+      "path": "text/opf-shift_jis.opf",
+      "bytes": 225,
+      "sha256": "e9115e91ef606cefbbdcb0763c6a292f28c21291db6ba76020a79805528a1f92"
+    },
+    {
+      "path": "text/opf-utf-16be.opf",
+      "bytes": 426,
+      "sha256": "df75ec5eef3080aa2969664c9f6ceeee1238385b038e16012f90c870c1bbbdea"
+    },
+    {
+      "path": "text/opf-utf-16le.opf",
+      "bytes": 426,
+      "sha256": "2e53ab492c0bf0974ab2ca9c336178fba3a3ac084cca2e3de2aaab3df12361d5"
+    },
+    {
+      "path": "text/opf-utf-8.opf",
+      "bytes": 228,
+      "sha256": "eb063b5199d3576fc11ea1d95e7a00fef99e63066217816cdd4637e36d508e2a"
+    },
+    {
+      "path": "text/opf-windows-1252.opf",
+      "bytes": 221,
+      "sha256": "36aa3b3547fc8921cfdbc8304889d6824c04c98c8df951c287110535360203c2"
+    },
+    {
+      "path": "text/xhtml-big5.xhtml",
+      "bytes": 227,
+      "sha256": "2518906376bbb98d64ee129a223ec03f0b7d8a3ba8c07e3e9a50f97009e4f938"
+    },
+    {
+      "path": "text/xhtml-euc-jp.xhtml",
+      "bytes": 241,
+      "sha256": "58557abae357bbb3186819937abe548dcde1e094ebce061c7135a9d9c721d338"
+    },
+    {
+      "path": "text/xhtml-euc-kr.xhtml",
+      "bytes": 241,
+      "sha256": "4acb5d72c32def48d2328efe00cff3aa8d85769e3422f496b35194a1d877e3b6"
+    },
+    {
+      "path": "text/xhtml-gb18030.xhtml",
+      "bytes": 233,
+      "sha256": "d7b09434a2865beb5a88bec8f7135c7bc105839ced0c63702424a54ff2700957"
+    },
+    {
+      "path": "text/xhtml-gbk.xhtml",
+      "bytes": 214,
+      "sha256": "70a220eae1033e1fb56afc333ff8db1f89111c0aed2ee4473107894388e1910b"
+    },
+    {
+      "path": "text/xhtml-iso-8859-1.xhtml",
+      "bytes": 233,
+      "sha256": "dc9af8827e33399d153bde79f5e65f3e2d06502fd6baec4ec6bfc2f14ad90156"
+    },
+    {
+      "path": "text/xhtml-shift_jis.xhtml",
+      "bytes": 244,
+      "sha256": "a1b89911359c1a802e293cde6b53d0028600d79e3ad5fa9630dae665c2211d1c"
+    },
+    {
+      "path": "text/xhtml-utf-16be.xhtml",
+      "bytes": 416,
+      "sha256": "2d63ce9e959961489d9fc4089eee88916b09e35f081f7a9b752aeb11dc3c3d5c"
+    },
+    {
+      "path": "text/xhtml-utf-16le.xhtml",
+      "bytes": 416,
+      "sha256": "e5117ba9a19673990937834c89601ce501ba00496f54ce90406d797145b9d27c"
+    },
+    {
+      "path": "text/xhtml-utf-8.xhtml",
+      "bytes": 261,
+      "sha256": "21fb334959adac535bb61d30b619185ca4b25cabe7f065e04a60a6c094183892"
+    },
+    {
+      "path": "text/xhtml-windows-1252.xhtml",
+      "bytes": 226,
+      "sha256": "9dab3332d34f80e81d50a6629c683f2aeb2937a06ea46baf0a28713ab14aac1f"
+    },
+    {
+      "path": "zip/names-7075-bad-crc.zip",
+      "bytes": 188,
+      "sha256": "a2cc66b52e01403d0cd88b909d9a9101262e03c77ecc079c300ddcd45749b2c5"
+    },
+    {
+      "path": "zip/names-7075-malformed.zip",
+      "bytes": 157,
+      "sha256": "add5d07ee7a86845f7265bd6621f0af27945eaff9f16581e92dcfc0658ec5eef"
+    },
+    {
+      "path": "zip/names-7075-valid-gbk.zip",
+      "bytes": 186,
+      "sha256": "79ac3387af2e2f799e6b0f0106b7afdd707240ca694f7904d732c76560f0c287"
+    },
+    {
+      "path": "zip/names-bit11-utf8.zip",
+      "bytes": 133,
+      "sha256": "8f567d62be57cdb5d95fbdcce68e3a0fa5b4d29b5db0427d92497e78f27b2bc7"
+    },
+    {
+      "path": "zip/names-cp437.zip",
+      "bytes": 129,
+      "sha256": "e101a592db5c77c2729eb93e9a5a29a8d8038fd4f560d02b85b9a37d1e9261e3"
+    },
+    {
+      "path": "zip/names-gbk-explicit.zip",
+      "bytes": 135,
+      "sha256": "936cf64bf58e482eb570c5361c5d030e7aef92e93ebd8b8c811e370080912655"
+    },
+    {
+      "path": "zip/names-utf8-noflag-no-guess.zip",
+      "bytes": 147,
+      "sha256": "6a5c47c1b89ee072f002265f7c1cb8b33ad717a790579e5dd738380f1f9f77ff"
+    },
+    {
+      "path": "zip/names-utf8-noflag-recovery.zip",
+      "bytes": 148,
+      "sha256": "3522bd30dd0cd79749bb9ec3f97ba5c1c8682b3da722fe8b4d554a1c5c7ea7be"
+    }
+  ]
+}

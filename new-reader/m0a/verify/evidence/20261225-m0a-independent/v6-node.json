@@ -1,0 +1,102 @@
+{
+  "schema": "m0a-independent-v6-node/v1",
+  "timestamp": "2026-12-25T08:17:30.816Z",
+  "node": "v26.15.1",
+  "icu": "78.3",
+  "unicode": "17.0",
+  "textDecoder": [
+    {
+      "label": "utf-8",
+      "supported": true,
+      "fatal": true,
+      "sample": "中",
+      "throws": null
+    },
+    {
+      "label": "utf-16le",
+      "supported": true,
+      "fatal": true,
+      "sample": "中",
+      "throws": null
+    },
+    {
+      "label": "utf-16be",
+      "supported": true,
+      "fatal": true,
+      "sample": "中",
+      "throws": null
+    },
+    {
+      "label": "gbk",
+      "supported": true,
+      "fatal": true,
+      "sample": "书名",
+      "throws": null
+    },
+    {
+      "label": "gb18030",
+      "supported": true,
+      "fatal": true,
+      "sample": "𝄞",
+      "throws": null
+    },
+    {
+      "label": "big5",
+      "supported": true,
+      "fatal": true,
+      "sample": "書名",
+      "throws": null
+    },
+    {
+      "label": "shift_jis",
+      "supported": true,
+      "fatal": true,
+      "sample": "書名",
+      "throws": null
+    },
+    {
+      "label": "euc-jp",
+      "supported": true,
+      "fatal": true,
+      "sample": "書名",
+      "throws": null
+    },
+    {
+      "label": "euc-kr",
+      "supported": true,
+      "fatal": true,
+      "sample": "제목",
+      "throws": null
+    },
+    {
+      "label": "iso-8859-1",
+      "supported": true,
+      "fatal": true,
+      "sample": "€Ÿ",
+      "throws": null
+    },
+    {
+      "label": "windows-1252",
+      "supported": true,
+      "fatal": true,
+      "sample": "€Ÿ",
+      "throws": null
+    },
+    {
+      "label": "windows-1251",
+      "supported": true,
+      "fatal": true,
+      "sample": "Аа",
+      "throws": null
+    },
+    {
+      "label": "x-unknown-enc",
+      "supported": false,
+      "fatal": true,
+      "sample": null,
+      "throws": "RangeError [ERR_ENCODING_NOT_SUPPORTED]: The \"x-unknown-enc\" encoding is not supported"
+    }
+  ],
+  "cssHighlights": false,
+  "note": "Node has no DOM/CSS; CSS.highlights support is measured in the Chromium probe (browser.json)."
+}

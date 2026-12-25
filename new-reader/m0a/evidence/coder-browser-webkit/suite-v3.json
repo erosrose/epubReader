@@ -1,0 +1,4599 @@
+{
+  "suite": "v3",
+  "checks": [
+    {
+      "id": "reflow-zh-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "640px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 7,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "scrollWidth": 4480,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "pagesWithContent": 7
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 7,
+        "expectedPages": 7,
+        "extent": 4480,
+        "pageStride": 640
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.geometry.multiplePages",
+      "pass": true,
+      "detail": {
+        "pageCount": 7
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 7
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 7
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 7
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "pMid": 3,
+        "movedNext": true,
+        "pNext": 4,
+        "movedPrev": true,
+        "pBack": 3
+      }
+    },
+    {
+      "id": "reflow-zh-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.scrolled.noPagination",
+      "pass": true,
+      "detail": {
+        "pagination": null,
+        "hasColumns": false,
+        "injection": false
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.scrolled.columnWidthAuto",
+      "pass": true,
+      "detail": {
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "auto",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.scrolled.measurement",
+      "pass": true,
+      "detail": {
+        "scrollTop": 0,
+        "scrollLeft": 0,
+        "scrollHeight": 2915,
+        "scrollWidth": 640,
+        "clientHeight": 480,
+        "clientWidth": 640,
+        "canScroll": true
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.scrolled.nextScrollsDown",
+      "pass": true,
+      "detail": {
+        "startPage": 0,
+        "steps": 6,
+        "first": {
+          "scrollTop": 480,
+          "page": 1,
+          "totalPages": 7
+        },
+        "last": {
+          "scrollTop": 2435,
+          "page": 5,
+          "totalPages": 7
+        },
+        "atEndNext": false
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.scrolled.prevScrollsUp",
+      "pass": true,
+      "detail": {
+        "backSteps": 6,
+        "last": 0,
+        "atTopPrev": false
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.scrolled.displayPage",
+      "pass": true,
+      "detail": {
+        "scrollTop": 480,
+        "locPage": 1
+      }
+    },
+    {
+      "id": "reflow-zh-scrolled.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "scrolled",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "reflow-en-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "640px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "reflow-en-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "reflow-en-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 5,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "scrollWidth": 3200,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "pagesWithContent": 5
+      }
+    },
+    {
+      "id": "reflow-en-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 5,
+        "expectedPages": 5,
+        "extent": 3200,
+        "pageStride": 640
+      }
+    },
+    {
+      "id": "reflow-en-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "reflow-en-paginated.geometry.multiplePages",
+      "pass": true,
+      "detail": {
+        "pageCount": 5
+      }
+    },
+    {
+      "id": "reflow-en-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "id": "reflow-en-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "reflow-en-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "reflow-en-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 5
+      }
+    },
+    {
+      "id": "reflow-en-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 5
+      }
+    },
+    {
+      "id": "reflow-en-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "reflow-en-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "reflow-en-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "reflow-en-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "reflow-en-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "reflow-en-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "pMid": 2,
+        "movedNext": true,
+        "pNext": 3,
+        "movedPrev": true,
+        "pBack": 2
+      }
+    },
+    {
+      "id": "reflow-en-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "rtl",
+          "columnWidth": "640px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 3,
+        "axis": "horizontal-rtl",
+        "pageStride": 640,
+        "scrollWidth": 1920,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "pagesWithContent": 3
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 3,
+        "expectedPages": 3,
+        "extent": 1920,
+        "pageStride": 640
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.geometry.multiplePages",
+      "pass": true,
+      "detail": {
+        "pageCount": 3
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 3
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 3
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0,
+          1,
+          2
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "pMid": 1,
+        "movedNext": true,
+        "pNext": 2,
+        "movedPrev": true,
+        "pBack": 1
+      }
+    },
+    {
+      "id": "rtl-ar-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "vertical-rl",
+          "direction": "ltr",
+          "columnWidth": "480px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 3,
+        "axis": "vertical",
+        "pageStride": 480,
+        "scrollWidth": 640,
+        "scrollHeight": 1440,
+        "pageWidth": 640,
+        "pagesWithContent": 3
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 3,
+        "expectedPages": 3,
+        "extent": 1440,
+        "pageStride": 480
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.geometry.multiplePages",
+      "pass": true,
+      "detail": {
+        "pageCount": 3
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 3
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 3
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0,
+          1,
+          2
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "pMid": 1,
+        "movedNext": true,
+        "pNext": 2,
+        "movedPrev": true,
+        "pBack": 1
+      }
+    },
+    {
+      "id": "vertical-zh-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "late-font-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "640px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "late-font-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "late-font-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 3,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "scrollWidth": 1920,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "pagesWithContent": 3
+      }
+    },
+    {
+      "id": "late-font-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 3,
+        "expectedPages": 3,
+        "extent": 1920,
+        "pageStride": 640
+      }
+    },
+    {
+      "id": "late-font-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "late-font-paginated.geometry.multiplePages",
+      "pass": true,
+      "detail": {
+        "pageCount": 3
+      }
+    },
+    {
+      "id": "late-font-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "id": "late-font-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "late-font-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "late-font-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 3
+      }
+    },
+    {
+      "id": "late-font-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 3
+      }
+    },
+    {
+      "id": "late-font-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "late-font-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "late-font-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "late-font-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0,
+          1,
+          2
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "late-font-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "late-font-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "pMid": 1,
+        "movedNext": true,
+        "pNext": 2,
+        "movedPrev": true,
+        "pBack": 1
+      }
+    },
+    {
+      "id": "late-font-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "render-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "640px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "render-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "render-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 1,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "scrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "pagesWithContent": 1
+      }
+    },
+    {
+      "id": "render-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 1,
+        "expectedPages": 1,
+        "extent": 640,
+        "pageStride": 640
+      }
+    },
+    {
+      "id": "render-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "render-paginated.geometry.singleShortPage",
+      "pass": true,
+      "detail": {
+        "pageCount": 1,
+        "pagesWithContent": 1
+      }
+    },
+    {
+      "id": "render-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "render-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "render-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "render-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 1
+      }
+    },
+    {
+      "id": "render-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 1
+      }
+    },
+    {
+      "id": "render-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "render-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "render-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "render-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "render-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "render-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "note": "single page",
+        "pageCount": 1
+      }
+    },
+    {
+      "id": "render-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "media-paginated.columns.injected",
+      "pass": true,
+      "detail": {
+        "hasColumns": true,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "640px",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "media-paginated.iframeSize",
+      "pass": true,
+      "detail": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "media-paginated.pagination.measured",
+      "pass": true,
+      "detail": {
+        "pageCount": 7,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "scrollWidth": 4480,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "pagesWithContent": 7
+      }
+    },
+    {
+      "id": "media-paginated.geometry.pageCountMatchesExtent",
+      "pass": true,
+      "detail": {
+        "pageCount": 7,
+        "expectedPages": 7,
+        "extent": 4480,
+        "pageStride": 640
+      }
+    },
+    {
+      "id": "media-paginated.geometry.overflowPagesZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "media-paginated.geometry.multiplePages",
+      "pass": true,
+      "detail": {
+        "pageCount": 7
+      }
+    },
+    {
+      "id": "media-paginated.boundaries.nonEmpty",
+      "pass": true,
+      "detail": {
+        "count": 7
+      }
+    },
+    {
+      "id": "media-paginated.boundaries.allRoundTrip",
+      "pass": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "id": "media-paginated.boundaries.inRange",
+      "pass": true,
+      "detail": {
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "media-paginated.boundaries.coverEveryPage",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "pageCount": 7
+      }
+    },
+    {
+      "id": "media-paginated.cfi.getRangeResolves",
+      "pass": true,
+      "detail": {
+        "total": 7
+      }
+    },
+    {
+      "id": "media-paginated.cfi.displayLandsOnBoundaryPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "media-paginated.cfi.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "media-paginated.cfi.rectInsideCurrentPage",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "media-paginated.nav.nextSequence",
+      "pass": true,
+      "detail": {
+        "forward": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "atLastNext": false
+      }
+    },
+    {
+      "id": "media-paginated.nav.prevSequence",
+      "pass": true,
+      "detail": {
+        "backward": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      }
+    },
+    {
+      "id": "media-paginated.nav.middleRoundTrip",
+      "pass": true,
+      "detail": {
+        "pMid": 3,
+        "movedNext": true,
+        "pNext": 4,
+        "movedPrev": true,
+        "pBack": 3
+      }
+    },
+    {
+      "id": "media-paginated.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.noPagination",
+      "pass": true,
+      "detail": {
+        "pagination": null,
+        "hasColumns": false,
+        "injection": false
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.columnWidthAuto",
+      "pass": true,
+      "detail": {
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "auto",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.measurement",
+      "pass": true,
+      "detail": {
+        "scrollTop": 0,
+        "scrollLeft": 0,
+        "scrollHeight": 2958,
+        "scrollWidth": 640,
+        "clientHeight": 480,
+        "clientWidth": 640,
+        "canScroll": true
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.nextScrollsDown",
+      "pass": true,
+      "detail": {
+        "startPage": 0,
+        "steps": 6,
+        "first": {
+          "scrollTop": 480,
+          "page": 1,
+          "totalPages": 7
+        },
+        "last": {
+          "scrollTop": 2478,
+          "page": 5,
+          "totalPages": 7
+        },
+        "atEndNext": false
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.prevScrollsUp",
+      "pass": true,
+      "detail": {
+        "backSteps": 6,
+        "last": 0,
+        "atTopPrev": false
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.displayPage",
+      "pass": true,
+      "detail": {
+        "scrollTop": 480,
+        "locPage": 1
+      }
+    },
+    {
+      "id": "media-scrolled.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "reflowable",
+          "flow": "scrolled",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "fixed-fixed.layout.effectivePrePaginated",
+      "pass": true,
+      "detail": {
+        "effectiveLayout": "pre-paginated",
+        "declaredLayout": "reflowable",
+        "viewportMeta": {
+          "width": 800,
+          "height": 1200
+        },
+        "layoutBasis": "chapter meta viewport 800x1200 (opf rendition:layout=reflowable)"
+      }
+    },
+    {
+      "id": "fixed-fixed.layout.basis",
+      "pass": true,
+      "detail": {
+        "layoutBasis": "chapter meta viewport 800x1200 (opf rendition:layout=reflowable)"
+      }
+    },
+    {
+      "id": "fixed-fixed.fixed.measured",
+      "pass": true,
+      "detail": {
+        "scale": 0.4,
+        "left": 160,
+        "top": 0,
+        "hostWidth": 640,
+        "hostHeight": 480,
+        "bookWidth": 800,
+        "bookHeight": 1200
+      }
+    },
+    {
+      "id": "fixed-fixed.noColumns",
+      "pass": true,
+      "detail": {
+        "pagination": null,
+        "hasColumns": false,
+        "injection": false,
+        "computed": {
+          "writingMode": "horizontal-tb",
+          "direction": "ltr",
+          "columnWidth": "auto",
+          "columnCount": "auto",
+          "bodyColumnWidth": "auto",
+          "bodyColumnCount": "auto"
+        }
+      }
+    },
+    {
+      "id": "fixed-fixed.nav.disabled",
+      "pass": true,
+      "detail": {
+        "next": false,
+        "prev": false
+      }
+    },
+    {
+      "id": "fixed-fixed.fixed.iframeScaled",
+      "pass": true,
+      "detail": {
+        "transform": "matrix(0.4, 0, 0, 0.4, 0, 0)",
+        "mScale": 0.4,
+        "expectedScale": 0.4,
+        "rect": {
+          "left": 172,
+          "top": 425.265625,
+          "width": 320,
+          "height": 480
+        }
+      }
+    },
+    {
+      "id": "fixed-fixed.fixed.iframeInsideHost",
+      "pass": true,
+      "detail": {
+        "ifr": {
+          "left": 172,
+          "right": 492,
+          "top": 425.265625,
+          "bottom": 905.265625
+        },
+        "host": {
+          "left": 12,
+          "right": 652,
+          "top": 425.265625,
+          "bottom": 905.265625
+        }
+      }
+    },
+    {
+      "id": "fixed-fixed.geometry.anchorTransformedIntoHost",
+      "pass": true,
+      "detail": {
+        "contentRect": {
+          "space": "content-client",
+          "left": 80,
+          "top": 193,
+          "right": 637.52734375,
+          "bottom": 253,
+          "width": 557.52734375,
+          "height": 60
+        },
+        "hostRect": {
+          "space": "host-client",
+          "left": 204,
+          "top": 502.465625,
+          "right": 427.0109375,
+          "bottom": 526.465625,
+          "width": 223.0109375,
+          "height": 24.000000000000057
+        },
+        "matrix": [
+          0.4,
+          0,
+          0,
+          0.4,
+          172,
+          425.265625
+        ]
+      }
+    },
+    {
+      "id": "fixed-fixed.events.layoutChanged",
+      "pass": true,
+      "detail": {
+        "count": 2,
+        "last": {
+          "layout": "pre-paginated",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "id": "late-font-real.before.anchorVisiblePreFont",
+      "pass": true,
+      "detail": {
+        "anchorRect": {
+          "left": 0,
+          "top": 163.171875,
+          "right": 224,
+          "bottom": 184.171875,
+          "width": 224,
+          "height": 21
+        },
+        "location": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/5|0:140",
+          "page": 1,
+          "totalPages": 4,
+          "percentage": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "id": "late-font-real.fonts.faceActivates",
+      "pass": true,
+      "detail": {
+        "faceStatus": "loaded",
+        "before": 0,
+        "after": 1
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.pageCountChanged",
+      "pass": true,
+      "detail": {
+        "before": 4,
+        "after": 8,
+        "delta": 4,
+        "waitedMs": 300
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.overflowZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.boundariesRoundTrip",
+      "pass": true,
+      "detail": {
+        "boundaries": 8
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.anchorCfiStable",
+      "pass": true,
+      "detail": {
+        "before": "cfi-lite:/2/7|0:0",
+        "after": "cfi-lite:/2/7|0:0"
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.locationAnchored",
+      "pass": true,
+      "detail": {
+        "before": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/5|0:140",
+          "page": 1,
+          "totalPages": 4,
+          "percentage": 0.3333333333333333
+        },
+        "after": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/3|0:143",
+          "page": 1,
+          "totalPages": 8,
+          "percentage": 0.14285714285714285
+        }
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "afterLoc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/3|0:143",
+          "page": 1,
+          "totalPages": 8,
+          "percentage": 0.14285714285714285
+        },
+        "afterRedisplay": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/3|0:143",
+          "page": 1,
+          "totalPages": 8,
+          "percentage": 0.14285714285714285
+        }
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.locationCfiVisible",
+      "pass": true,
+      "detail": {
+        "afterLoc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/3|0:143",
+          "page": 1,
+          "totalPages": 8,
+          "percentage": 0.14285714285714285
+        },
+        "rect": {
+          "left": 0,
+          "top": 6.296875,
+          "right": 22,
+          "bottom": 24.296875,
+          "width": 22,
+          "height": 18,
+          "rectCount": 1,
+          "rects": [
+            {
+              "left": 0,
+              "top": 6.296875,
+              "right": 22,
+              "bottom": 24.296875,
+              "width": 22,
+              "height": 18
+            }
+          ],
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "late-font-real.remeasure.redisplayAnchorCfiLandsOnAnchor",
+      "pass": true,
+      "detail": {
+        "anchorAfter": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/5|0:143",
+          "page": 2,
+          "totalPages": 8,
+          "percentage": 0.2857142857142857
+        },
+        "locationPage": 1,
+        "anchorVisibleOnRedisplay": true,
+        "anchorRect": {
+          "left": 0,
+          "top": 317.640625,
+          "right": 411,
+          "bottom": 335.640625,
+          "width": 411,
+          "height": 18
+        }
+      }
+    },
+    {
+      "id": "media-scrolled.media.imagesLoaded",
+      "pass": true,
+      "detail": {
+        "scrollHeight": 2958,
+        "clientHeight": 480,
+        "imgNoSize": {
+          "complete": true,
+          "naturalWidth": 1,
+          "height": 320,
+          "hasSizeAttrs": false
+        },
+        "imgSized": {
+          "complete": true,
+          "naturalWidth": 1,
+          "height": 60
+        },
+        "table": {
+          "width": 545,
+          "scrollWidth": 544,
+          "clientWidth": 545
+        },
+        "floats": {
+          "left": "left",
+          "right": "right",
+          "clear": "both"
+        }
+      }
+    },
+    {
+      "id": "media-scrolled.media.unsizedImageHasNoSizeAttrs",
+      "pass": true,
+      "detail": {
+        "complete": true,
+        "naturalWidth": 1,
+        "height": 320,
+        "hasSizeAttrs": false
+      }
+    },
+    {
+      "id": "media-scrolled.media.wideTableRendered",
+      "pass": true,
+      "detail": {
+        "width": 545,
+        "scrollWidth": 544,
+        "clientWidth": 545
+      }
+    },
+    {
+      "id": "media-scrolled.media.floatsAndClear",
+      "pass": true,
+      "detail": {
+        "left": "left",
+        "right": "right",
+        "clear": "both"
+      }
+    },
+    {
+      "id": "media-scrolled.scrolled.noHorizontalOverflow",
+      "pass": true,
+      "detail": {
+        "scrollHeight": 2958,
+        "clientHeight": 480
+      }
+    },
+    {
+      "id": "media-scrolled.nav.reachEndAndBack",
+      "pass": true,
+      "detail": {
+        "steps": 6,
+        "atEnd": false,
+        "atTop": false,
+        "monotonic": true,
+        "lastTop": 0
+      }
+    },
+    {
+      "id": "media-scrolled.media.sizedImageHeightMutationReflows",
+      "pass": true,
+      "detail": {
+        "beforeH": 60,
+        "afterH": 260
+      }
+    },
+    {
+      "id": "media-scrolled.media.cfiRoundTripAfterMutation",
+      "pass": true,
+      "detail": {
+        "beforeH": 60,
+        "afterH": 260,
+        "cfi": "cfi-lite:/2/2|0:0",
+        "visible": true
+      }
+    },
+    {
+      "id": "spread-ltr.single.defaultPageWidth",
+      "pass": true,
+      "detail": {
+        "pageCount": 5,
+        "pageWidth": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 5
+      }
+    },
+    {
+      "id": "spread-ltr.two.pageWidthHalved",
+      "pass": true,
+      "detail": {
+        "pageWidth": 320,
+        "expectedHalf": 320
+      }
+    },
+    {
+      "id": "spread-ltr.two.spreadCount",
+      "pass": true,
+      "detail": {
+        "spreadPages": 4,
+        "expectedSpreads": 4,
+        "physical": 8
+      }
+    },
+    {
+      "id": "spread-ltr.two.spreadAtLeastTwoPhysicalPages",
+      "pass": true,
+      "detail": {
+        "physical": 8
+      }
+    },
+    {
+      "id": "spread-ltr.two.overflowZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "spread-ltr.two.layoutChangedEmitted",
+      "pass": true,
+      "detail": {
+        "layoutEvents": [
+          "both",
+          "auto",
+          "auto",
+          "landscape",
+          "portrait",
+          "none",
+          "both"
+        ]
+      }
+    },
+    {
+      "id": "spread-ltr.two.boundariesRoundTrip",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "boundaries": 8
+      }
+    },
+    {
+      "id": "spread-ltr.two.spread0ContainsTwoPhysicalPages",
+      "pass": true,
+      "detail": {
+        "cols": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0"
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/4|0:81"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spread-ltr.two.spread0VisualOrder",
+      "pass": true,
+      "detail": {
+        "rects": [
+          {
+            "left": 0,
+            "right": 21,
+            "top": 32.40625,
+            "bottom": 73.40625
+          },
+          {
+            "left": 320,
+            "right": 328,
+            "top": 3.890625,
+            "bottom": 24.890625
+          }
+        ],
+        "expected": "page0 left of page1"
+      }
+    },
+    {
+      "id": "spread-ltr.two.location.totalPagesIsSpreadCount",
+      "pass": true,
+      "detail": {
+        "loc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/1|0:0",
+          "page": 0,
+          "totalPages": 4,
+          "percentage": 0
+        }
+      }
+    },
+    {
+      "id": "spread-ltr.two.nextStepsBySpread",
+      "pass": true,
+      "detail": {
+        "forward": [
+          {
+            "page": 1,
+            "scrollX": 640
+          },
+          {
+            "page": 2,
+            "scrollX": 1280
+          },
+          {
+            "page": 3,
+            "scrollX": 1920
+          }
+        ],
+        "atLast": false,
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "spread-ltr.two.nextScrollStepTwoPageColumns",
+      "pass": true,
+      "detail": {
+        "deltas": [
+          640,
+          640,
+          640
+        ],
+        "expectedDelta": 640
+      }
+    },
+    {
+      "id": "spread-ltr.two.lastSpreadShowsLastTwoPages",
+      "pass": true,
+      "detail": {
+        "endCols": [
+          {
+            "page": 6,
+            "visible": true,
+            "left": 0,
+            "right": 11
+          },
+          {
+            "page": 7,
+            "visible": true,
+            "left": 320,
+            "right": 328
+          }
+        ]
+      }
+    },
+    {
+      "id": "spread-ltr.two.prevStepsBySpread",
+      "pass": true,
+      "detail": {
+        "backward": [
+          2,
+          1,
+          0
+        ],
+        "atFirst": false,
+        "expectedBack": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spread-ltr.two.displayCfiMapsToSpread",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "spread-ltr.two.displayCfiBoundaryVisible",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "spread-ltr.two.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "spread-ltr.two.displayPageStep",
+      "pass": true,
+      "detail": {
+        "loc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/8|0:0",
+          "page": 1,
+          "totalPages": 4,
+          "percentage": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "id": "spread-ltr.modes.resolveSpread",
+      "pass": true,
+      "detail": {
+        "auto@500": {
+          "two": true,
+          "pageWidth": 320,
+          "spreadPages": 4
+        },
+        "auto@1000": {
+          "two": false,
+          "pageWidth": 640,
+          "spreadPages": 5
+        },
+        "landscape": {
+          "two": true,
+          "pageWidth": 320,
+          "spreadPages": 4
+        },
+        "portrait": {
+          "two": false,
+          "pageWidth": 640,
+          "spreadPages": 5
+        },
+        "none": {
+          "two": false,
+          "pageWidth": 640,
+          "spreadPages": 5
+        },
+        "both": {
+          "two": true,
+          "pageWidth": 320,
+          "spreadPages": 4
+        }
+      }
+    },
+    {
+      "id": "spread-ltr.modes.invalidSpreadRejected",
+      "pass": true,
+      "detail": {
+        "invalidSpread": "always"
+      }
+    },
+    {
+      "id": "spread-rtl.single.defaultPageWidth",
+      "pass": true,
+      "detail": {
+        "pageCount": 5,
+        "pageWidth": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 5
+      }
+    },
+    {
+      "id": "spread-rtl.two.pageWidthHalved",
+      "pass": true,
+      "detail": {
+        "pageWidth": 320,
+        "expectedHalf": 320
+      }
+    },
+    {
+      "id": "spread-rtl.two.spreadCount",
+      "pass": true,
+      "detail": {
+        "spreadPages": 4,
+        "expectedSpreads": 4,
+        "physical": 8
+      }
+    },
+    {
+      "id": "spread-rtl.two.spreadAtLeastTwoPhysicalPages",
+      "pass": true,
+      "detail": {
+        "physical": 8
+      }
+    },
+    {
+      "id": "spread-rtl.two.overflowZero",
+      "pass": true,
+      "detail": {
+        "overflowPages": 0
+      }
+    },
+    {
+      "id": "spread-rtl.two.layoutChangedEmitted",
+      "pass": true,
+      "detail": {
+        "layoutEvents": [
+          "both",
+          "auto",
+          "auto",
+          "landscape",
+          "portrait",
+          "none",
+          "both"
+        ]
+      }
+    },
+    {
+      "id": "spread-rtl.two.boundariesRoundTrip",
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "boundaries": 8
+      }
+    },
+    {
+      "id": "spread-rtl.two.spread0ContainsTwoPhysicalPages",
+      "pass": true,
+      "detail": {
+        "cols": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0"
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/4|0:81"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spread-rtl.two.spread0VisualOrder",
+      "pass": true,
+      "detail": {
+        "rects": [
+          {
+            "left": 377,
+            "right": 398,
+            "top": 32.40625,
+            "bottom": 73.40625
+          },
+          {
+            "left": 22,
+            "right": 31,
+            "top": 3.890625,
+            "bottom": 24.890625
+          }
+        ],
+        "expected": "page0 right of page1 (RTL)"
+      }
+    },
+    {
+      "id": "spread-rtl.two.location.totalPagesIsSpreadCount",
+      "pass": true,
+      "detail": {
+        "loc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/1|0:0",
+          "page": 0,
+          "totalPages": 4,
+          "percentage": 0
+        }
+      }
+    },
+    {
+      "id": "spread-rtl.two.nextStepsBySpread",
+      "pass": true,
+      "detail": {
+        "forward": [
+          {
+            "page": 1,
+            "scrollX": -640
+          },
+          {
+            "page": 2,
+            "scrollX": -1280
+          },
+          {
+            "page": 3,
+            "scrollX": -1920
+          }
+        ],
+        "atLast": false,
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "spread-rtl.two.nextScrollStepTwoPageColumns",
+      "pass": true,
+      "detail": {
+        "deltas": [
+          640,
+          640,
+          640
+        ],
+        "expectedDelta": 640
+      }
+    },
+    {
+      "id": "spread-rtl.two.lastSpreadShowsLastTwoPages",
+      "pass": true,
+      "detail": {
+        "endCols": [
+          {
+            "page": 6,
+            "visible": true,
+            "left": 330,
+            "right": 341
+          },
+          {
+            "page": 7,
+            "visible": true,
+            "left": 22,
+            "right": 31
+          }
+        ]
+      }
+    },
+    {
+      "id": "spread-rtl.two.prevStepsBySpread",
+      "pass": true,
+      "detail": {
+        "backward": [
+          2,
+          1,
+          0
+        ],
+        "atFirst": false,
+        "expectedBack": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spread-rtl.two.displayCfiMapsToSpread",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "spread-rtl.two.displayCfiBoundaryVisible",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "spread-rtl.two.locationCfiRoundTrip",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "id": "spread-rtl.two.displayPageStep",
+      "pass": true,
+      "detail": {
+        "loc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/8|0:0",
+          "page": 1,
+          "totalPages": 4,
+          "percentage": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "id": "spread-rtl.modes.resolveSpread",
+      "pass": true,
+      "detail": {
+        "auto@500": {
+          "two": true,
+          "pageWidth": 320,
+          "spreadPages": 4
+        },
+        "auto@1000": {
+          "two": false,
+          "pageWidth": 640,
+          "spreadPages": 5
+        },
+        "landscape": {
+          "two": true,
+          "pageWidth": 320,
+          "spreadPages": 4
+        },
+        "portrait": {
+          "two": false,
+          "pageWidth": 640,
+          "spreadPages": 5
+        },
+        "none": {
+          "two": false,
+          "pageWidth": 640,
+          "spreadPages": 5
+        },
+        "both": {
+          "two": true,
+          "pageWidth": 320,
+          "spreadPages": 4
+        }
+      }
+    },
+    {
+      "id": "spread-rtl.modes.invalidSpreadRejected",
+      "pass": true,
+      "detail": {
+        "invalidSpread": "always"
+      }
+    }
+  ],
+  "passed": 207,
+  "failed": 0,
+  "matrix": [
+    {
+      "id": "reflow-zh-paginated",
+      "fixture": "reflow-zh",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "640px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 2988,
+      "pagination": {
+        "pageCount": 7,
+        "scrollWidth": 4480,
+        "bodyScrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 7,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "中",
+            "roundTrip": true
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/4|0:120",
+            "textOffset": 120,
+            "char": "、",
+            "roundTrip": true
+          },
+          {
+            "page": 2,
+            "cfi": "cfi-lite:/2/7|0:120",
+            "textOffset": 120,
+            "char": "、",
+            "roundTrip": true
+          },
+          {
+            "page": 3,
+            "cfi": "cfi-lite:/2/10|0:120",
+            "textOffset": 120,
+            "char": "、",
+            "roundTrip": true
+          },
+          {
+            "page": 4,
+            "cfi": "cfi-lite:/2/13|0:121",
+            "textOffset": 121,
+            "char": "符",
+            "roundTrip": true
+          },
+          {
+            "page": 5,
+            "cfi": "cfi-lite:/2/16|0:121",
+            "textOffset": 121,
+            "char": "符",
+            "roundTrip": true
+          },
+          {
+            "page": 6,
+            "cfi": "cfi-lite:/2/19|0:121",
+            "textOffset": 121,
+            "char": "符",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 7
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 0,
+            "top": 19.828125,
+            "right": 22,
+            "bottom": 44.828125,
+            "width": 22,
+            "height": 25,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 19.828125,
+                "right": 22,
+                "bottom": 44.828125,
+                "width": 22,
+                "height": 25
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 1,
+          "cfi": "cfi-lite:/2/4|0:120",
+          "locPage": 1,
+          "locCfi": "cfi-lite:/2/4|0:120",
+          "rect": {
+            "left": 18,
+            "top": 3.890625,
+            "right": 36,
+            "bottom": 24.890625,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 3.890625,
+                "right": 36,
+                "bottom": 24.890625,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 2,
+          "cfi": "cfi-lite:/2/7|0:120",
+          "locPage": 2,
+          "locCfi": "cfi-lite:/2/7|0:120",
+          "rect": {
+            "left": 18,
+            "top": 3.890625,
+            "right": 36,
+            "bottom": 24.890625,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 3.890625,
+                "right": 36,
+                "bottom": 24.890625,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 3,
+          "cfi": "cfi-lite:/2/10|0:120",
+          "locPage": 3,
+          "locCfi": "cfi-lite:/2/10|0:120",
+          "rect": {
+            "left": 18,
+            "top": 3.890625,
+            "right": 36,
+            "bottom": 24.890625,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 3.890625,
+                "right": 36,
+                "bottom": 24.890625,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 4,
+          "cfi": "cfi-lite:/2/13|0:121",
+          "locPage": 4,
+          "locCfi": "cfi-lite:/2/13|0:121",
+          "rect": {
+            "left": 18,
+            "top": 3.890625,
+            "right": 36,
+            "bottom": 24.890625,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 3.890625,
+                "right": 36,
+                "bottom": 24.890625,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 5,
+          "cfi": "cfi-lite:/2/16|0:121",
+          "locPage": 5,
+          "locCfi": "cfi-lite:/2/16|0:121",
+          "rect": {
+            "left": 18,
+            "top": 3.890625,
+            "right": 36,
+            "bottom": 24.890625,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 3.890625,
+                "right": 36,
+                "bottom": 24.890625,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 6,
+          "cfi": "cfi-lite:/2/19|0:121",
+          "locPage": 6,
+          "locCfi": "cfi-lite:/2/19|0:121",
+          "rect": {
+            "left": 18,
+            "top": 3.890625,
+            "right": 36,
+            "bottom": 24.890625,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 3.890625,
+                "right": 36,
+                "bottom": 24.890625,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "reflow-zh-scrolled",
+      "fixture": "reflow-zh",
+      "requestedFlow": "scrolled",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": false,
+      "flow": "scrolled",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "auto",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": false,
+      "contentTextLength": 2988,
+      "scrolled": {
+        "scrollTop": 0,
+        "scrollLeft": 0,
+        "scrollHeight": 2915,
+        "scrollWidth": 640,
+        "clientHeight": 480,
+        "clientWidth": 640,
+        "canScroll": true
+      },
+      "scrolledNext": {
+        "startPage": 0,
+        "steps": 6,
+        "last": {
+          "scrollTop": 2435,
+          "page": 5,
+          "totalPages": 7
+        },
+        "atEndNext": false
+      },
+      "scrolledPrev": {
+        "steps": 6,
+        "last": 0,
+        "atTopPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "scrolled",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "scrolled",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "reflow-en-paginated",
+      "fixture": "reflow-en",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "640px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 4843,
+      "pagination": {
+        "pageCount": 5,
+        "scrollWidth": 3200,
+        "bodyScrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 5,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "E",
+            "roundTrip": true
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/6|0:0",
+            "textOffset": 0,
+            "char": "P",
+            "roundTrip": true
+          },
+          {
+            "page": 2,
+            "cfi": "cfi-lite:/2/11|0:0",
+            "textOffset": 0,
+            "char": "P",
+            "roundTrip": true
+          },
+          {
+            "page": 3,
+            "cfi": "cfi-lite:/2/16|0:0",
+            "textOffset": 0,
+            "char": "P",
+            "roundTrip": true
+          },
+          {
+            "page": 4,
+            "cfi": "cfi-lite:/2/21|0:0",
+            "textOffset": 0,
+            "char": "P",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 5
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 0,
+            "top": 28.765625,
+            "right": 23,
+            "bottom": 67.765625,
+            "width": 23,
+            "height": 39,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 28.765625,
+                "right": 23,
+                "bottom": 67.765625,
+                "width": 23,
+                "height": 39
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 1,
+          "cfi": "cfi-lite:/2/6|0:0",
+          "locPage": 1,
+          "locCfi": "cfi-lite:/2/6|0:0",
+          "rect": {
+            "left": 0,
+            "top": 2.75,
+            "right": 10,
+            "bottom": 22.75,
+            "width": 10,
+            "height": 20,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 2.75,
+                "right": 10,
+                "bottom": 22.75,
+                "width": 10,
+                "height": 20
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 2,
+          "cfi": "cfi-lite:/2/11|0:0",
+          "locPage": 2,
+          "locCfi": "cfi-lite:/2/11|0:0",
+          "rect": {
+            "left": 0,
+            "top": 2.75,
+            "right": 10,
+            "bottom": 22.75,
+            "width": 10,
+            "height": 20,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 2.75,
+                "right": 10,
+                "bottom": 22.75,
+                "width": 10,
+                "height": 20
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 3,
+          "cfi": "cfi-lite:/2/16|0:0",
+          "locPage": 3,
+          "locCfi": "cfi-lite:/2/16|0:0",
+          "rect": {
+            "left": 0,
+            "top": 2.75,
+            "right": 10,
+            "bottom": 22.75,
+            "width": 10,
+            "height": 20,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 2.75,
+                "right": 10,
+                "bottom": 22.75,
+                "width": 10,
+                "height": 20
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 4,
+          "cfi": "cfi-lite:/2/21|0:0",
+          "locPage": 4,
+          "locCfi": "cfi-lite:/2/21|0:0",
+          "rect": {
+            "left": 0,
+            "top": 2.75,
+            "right": 10,
+            "bottom": 22.75,
+            "width": 10,
+            "height": 20,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 2.75,
+                "right": 10,
+                "bottom": 22.75,
+                "width": 10,
+                "height": 20
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "rtl-ar-paginated",
+      "fixture": "rtl-ar",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "rtl",
+        "columnWidth": "640px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 1495,
+      "pagination": {
+        "pageCount": 3,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 3,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "ا",
+            "roundTrip": true
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/6|0:81",
+            "textOffset": 81,
+            "char": "إ",
+            "roundTrip": true
+          },
+          {
+            "page": 2,
+            "cfi": "cfi-lite:/2/12|0:0",
+            "textOffset": 0,
+            "char": "ه",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "horizontal-rtl",
+        "pageStride": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 3
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 629,
+            "top": 34.203125,
+            "right": 640,
+            "bottom": 75.203125,
+            "width": 11,
+            "height": 41,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 629,
+                "top": 34.203125,
+                "right": 640,
+                "bottom": 75.203125,
+                "width": 11,
+                "height": 41
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 1,
+          "cfi": "cfi-lite:/2/6|0:81",
+          "locPage": 1,
+          "locCfi": "cfi-lite:/2/6|0:81",
+          "rect": {
+            "left": 634,
+            "top": 14,
+            "right": 640,
+            "bottom": 35,
+            "width": 6,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 634,
+                "top": 14,
+                "right": 640,
+                "bottom": 35,
+                "width": 6,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 2,
+          "cfi": "cfi-lite:/2/12|0:0",
+          "locPage": 2,
+          "locCfi": "cfi-lite:/2/12|0:0",
+          "rect": {
+            "left": 630,
+            "top": 15,
+            "right": 640,
+            "bottom": 36,
+            "width": 10,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 630,
+                "top": 15,
+                "right": 640,
+                "bottom": 36,
+                "width": 10,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0,
+          1,
+          2
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "vertical-zh-paginated",
+      "fixture": "vertical-zh",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "vertical-rl",
+        "direction": "ltr",
+        "columnWidth": "480px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 646,
+      "pagination": {
+        "pageCount": 3,
+        "scrollWidth": 640,
+        "bodyScrollWidth": 1454,
+        "scrollHeight": 1440,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 3,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "竖",
+            "roundTrip": true
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/8|0:0",
+            "textOffset": 0,
+            "char": "竖",
+            "roundTrip": true
+          },
+          {
+            "page": 2,
+            "cfi": "cfi-lite:/2/15|0:27",
+            "textOffset": 27,
+            "char": "于",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "vertical",
+        "pageStride": 480,
+        "spreadTwoPage": false,
+        "spreadPages": 3
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 563,
+            "top": 0,
+            "right": 604,
+            "bottom": 36,
+            "width": 41,
+            "height": 36,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 563,
+                "top": 0,
+                "right": 604,
+                "bottom": 36,
+                "width": 41,
+                "height": 36
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 1,
+          "cfi": "cfi-lite:/2/8|0:0",
+          "locPage": 1,
+          "locCfi": "cfi-lite:/2/8|0:0",
+          "rect": {
+            "left": 613.3125,
+            "top": 0,
+            "right": 634.3125,
+            "bottom": 18,
+            "width": 21,
+            "height": 18,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 613.3125,
+                "top": 0,
+                "right": 634.3125,
+                "bottom": 18,
+                "width": 21,
+                "height": 18
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 2,
+          "cfi": "cfi-lite:/2/15|0:27",
+          "locPage": 2,
+          "locCfi": "cfi-lite:/2/15|0:27",
+          "rect": {
+            "left": 613.3125,
+            "top": 0,
+            "right": 634.3125,
+            "bottom": 18,
+            "width": 21,
+            "height": 18,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 613.3125,
+                "top": 0,
+                "right": 634.3125,
+                "bottom": 18,
+                "width": 21,
+                "height": 18
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0,
+          1,
+          2
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "late-font-paginated",
+      "fixture": "late-font",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "640px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 501,
+      "pagination": {
+        "pageCount": 3,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 3,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "晚",
+            "roundTrip": true
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/6|0:37",
+            "textOffset": 37,
+            "char": "5",
+            "roundTrip": true
+          },
+          {
+            "page": 2,
+            "cfi": "cfi-lite:/2/12|0:37",
+            "textOffset": 37,
+            "char": "1",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 3
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 0,
+            "top": 34.203125,
+            "right": 36,
+            "bottom": 75.203125,
+            "width": 36,
+            "height": 41,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 34.203125,
+                "right": 36,
+                "bottom": 75.203125,
+                "width": 36,
+                "height": 41
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 1,
+          "cfi": "cfi-lite:/2/6|0:37",
+          "locPage": 1,
+          "locCfi": "cfi-lite:/2/6|0:37",
+          "rect": {
+            "left": 22,
+            "top": 4.796875,
+            "right": 32,
+            "bottom": 25.796875,
+            "width": 10,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 22,
+                "top": 4.796875,
+                "right": 32,
+                "bottom": 25.796875,
+                "width": 10,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 2,
+          "cfi": "cfi-lite:/2/12|0:37",
+          "locPage": 2,
+          "locCfi": "cfi-lite:/2/12|0:37",
+          "rect": {
+            "left": 22,
+            "top": 4.796875,
+            "right": 31,
+            "bottom": 25.796875,
+            "width": 9,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 22,
+                "top": 4.796875,
+                "right": 31,
+                "bottom": 25.796875,
+                "width": 9,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0,
+          1,
+          2
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "render-paginated",
+      "fixture": "render",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "640px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 187,
+      "pagination": {
+        "pageCount": 1,
+        "scrollWidth": 640,
+        "bodyScrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 1,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "M",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 1
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 0,
+            "top": 26.453125,
+            "right": 31,
+            "bottom": 63.453125,
+            "width": 31,
+            "height": 37,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 26.453125,
+                "right": 31,
+                "bottom": 63.453125,
+                "width": 31,
+                "height": 37
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "media-paginated",
+      "fixture": "media",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": true,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "640px",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": true,
+      "contentTextLength": 2757,
+      "pagination": {
+        "pageCount": 7,
+        "scrollWidth": 4480,
+        "bodyScrollWidth": 640,
+        "scrollHeight": 480,
+        "pageWidth": 640,
+        "gap": 0,
+        "pagesWithContent": 7,
+        "boundaries": [
+          {
+            "page": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "textOffset": 0,
+            "char": "媒",
+            "roundTrip": true
+          },
+          {
+            "page": 1,
+            "cfi": "cfi-lite:/2/4|0:0",
+            "textOffset": 0,
+            "char": "未",
+            "roundTrip": true
+          },
+          {
+            "page": 2,
+            "cfi": "cfi-lite:/2/8|0:36",
+            "textOffset": 36,
+            "char": "格",
+            "roundTrip": true
+          },
+          {
+            "page": 3,
+            "cfi": "cfi-lite:/2/9/5|0:31",
+            "textOffset": 31,
+            "char": "续",
+            "roundTrip": true
+          },
+          {
+            "page": 4,
+            "cfi": "cfi-lite:/2/14|0:0",
+            "textOffset": 0,
+            "char": "第",
+            "roundTrip": true
+          },
+          {
+            "page": 5,
+            "cfi": "cfi-lite:/2/20|0:0",
+            "textOffset": 0,
+            "char": "第",
+            "roundTrip": true
+          },
+          {
+            "page": 6,
+            "cfi": "cfi-lite:/2/26|0:0",
+            "textOffset": 0,
+            "char": "第",
+            "roundTrip": true
+          }
+        ],
+        "overflowPages": 0,
+        "axis": "horizontal-ltr",
+        "pageStride": 640,
+        "spreadTwoPage": false,
+        "spreadPages": 7
+      },
+      "boundariesChecked": [
+        {
+          "page": 0,
+          "cfi": "cfi-lite:/2/1|0:0",
+          "locPage": 0,
+          "locCfi": "cfi-lite:/2/1|0:0",
+          "rect": {
+            "left": 0,
+            "top": 34.203125,
+            "right": 36,
+            "bottom": 75.203125,
+            "width": 36,
+            "height": 41,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 34.203125,
+                "right": 36,
+                "bottom": 75.203125,
+                "width": 36,
+                "height": 41
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 1,
+          "cfi": "cfi-lite:/2/4|0:0",
+          "locPage": 1,
+          "locCfi": "cfi-lite:/2/4|0:0",
+          "rect": {
+            "left": 0,
+            "top": 4.796875,
+            "right": 18,
+            "bottom": 25.796875,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 4.796875,
+                "right": 18,
+                "bottom": 25.796875,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 2,
+          "cfi": "cfi-lite:/2/8|0:36",
+          "locPage": 2,
+          "locCfi": "cfi-lite:/2/8|0:36",
+          "rect": {
+            "left": 18,
+            "top": 4.796875,
+            "right": 36,
+            "bottom": 25.796875,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 4.796875,
+                "right": 36,
+                "bottom": 25.796875,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 3,
+          "cfi": "cfi-lite:/2/9/5|0:31",
+          "locPage": 3,
+          "locCfi": "cfi-lite:/2/9/5|0:31",
+          "rect": {
+            "left": 18,
+            "top": 4.796875,
+            "right": 36,
+            "bottom": 25.796875,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 18,
+                "top": 4.796875,
+                "right": 36,
+                "bottom": 25.796875,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 4,
+          "cfi": "cfi-lite:/2/14|0:0",
+          "locPage": 4,
+          "locCfi": "cfi-lite:/2/14|0:0",
+          "rect": {
+            "left": 0,
+            "top": 4.796875,
+            "right": 18,
+            "bottom": 25.796875,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 4.796875,
+                "right": 18,
+                "bottom": 25.796875,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 5,
+          "cfi": "cfi-lite:/2/20|0:0",
+          "locPage": 5,
+          "locCfi": "cfi-lite:/2/20|0:0",
+          "rect": {
+            "left": 0,
+            "top": 4.796875,
+            "right": 18,
+            "bottom": 25.796875,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 4.796875,
+                "right": 18,
+                "bottom": 25.796875,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        },
+        {
+          "page": 6,
+          "cfi": "cfi-lite:/2/26|0:0",
+          "locPage": 6,
+          "locCfi": "cfi-lite:/2/26|0:0",
+          "rect": {
+            "left": 0,
+            "top": 4.796875,
+            "right": 18,
+            "bottom": 25.796875,
+            "width": 18,
+            "height": 21,
+            "rectCount": 1,
+            "rects": [
+              {
+                "left": 0,
+                "top": 4.796875,
+                "right": 18,
+                "bottom": 25.796875,
+                "width": 18,
+                "height": 21
+              }
+            ],
+            "visible": true
+          },
+          "visible": true
+        }
+      ],
+      "cfiRoundTrip": {
+        "allRange": true,
+        "allPage": true,
+        "allVisible": true,
+        "allCfi": true
+      },
+      "navForward": {
+        "pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "atLastNext": false
+      },
+      "navBackward": {
+        "pages": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "atFirstPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "media-scrolled",
+      "fixture": "media",
+      "requestedFlow": "scrolled",
+      "effectiveLayout": "reflowable",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+      "viewportMeta": null,
+      "hasColumns": false,
+      "flow": "scrolled",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "auto",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 640,
+        "clientHeight": 480
+      },
+      "hasColumnsInjection": false,
+      "contentTextLength": 2757,
+      "scrolled": {
+        "scrollTop": 0,
+        "scrollLeft": 0,
+        "scrollHeight": 2958,
+        "scrollWidth": 640,
+        "clientHeight": 480,
+        "clientWidth": 640,
+        "canScroll": true
+      },
+      "scrolledNext": {
+        "startPage": 0,
+        "steps": 6,
+        "last": {
+          "scrollTop": 2478,
+          "page": 5,
+          "totalPages": 7
+        },
+        "atEndNext": false
+      },
+      "scrolledPrev": {
+        "steps": 6,
+        "last": 0,
+        "atTopPrev": false
+      },
+      "events": [
+        {
+          "layout": "reflowable",
+          "flow": "scrolled",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "reflowable",
+          "flow": "scrolled",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    },
+    {
+      "id": "fixed-fixed",
+      "fixture": "fixed",
+      "requestedFlow": "paginated",
+      "effectiveLayout": "pre-paginated",
+      "declaredLayout": "reflowable",
+      "layoutBasis": "chapter meta viewport 800x1200 (opf rendition:layout=reflowable)",
+      "viewportMeta": {
+        "width": 800,
+        "height": 1200
+      },
+      "hasColumns": false,
+      "flow": "paginated",
+      "bookDirection": "ltr",
+      "computed": {
+        "writingMode": "horizontal-tb",
+        "direction": "ltr",
+        "columnWidth": "auto",
+        "columnCount": "auto",
+        "bodyColumnWidth": "auto",
+        "bodyColumnCount": "auto"
+      },
+      "iframeSize": {
+        "clientWidth": 800,
+        "clientHeight": 1200
+      },
+      "hasColumnsInjection": false,
+      "contentTextLength": 67,
+      "fixed": {
+        "scale": 0.4,
+        "left": 160,
+        "top": 0,
+        "hostWidth": 640,
+        "hostHeight": 480,
+        "bookWidth": 800,
+        "bookHeight": 1200
+      },
+      "iframeTransform": {
+        "transform": "matrix(0.4, 0, 0, 0.4, 0, 0)",
+        "transformOrigin": "0px 0px",
+        "position": "absolute",
+        "rect": {
+          "left": 172,
+          "top": 425.265625,
+          "width": 320,
+          "height": 480
+        },
+        "hostRect": {
+          "left": 12,
+          "top": 425.265625,
+          "width": 640,
+          "height": 480
+        }
+      },
+      "fixedGeometry": {
+        "contentRects": [
+          {
+            "space": "content-client",
+            "left": 80,
+            "top": 193,
+            "right": 637.52734375,
+            "bottom": 253,
+            "width": 557.52734375,
+            "height": 60
+          }
+        ],
+        "hostRects": [
+          {
+            "space": "host-client",
+            "left": 204,
+            "top": 502.465625,
+            "right": 427.0109375,
+            "bottom": 526.465625,
+            "width": 223.0109375,
+            "height": 24.000000000000057
+          }
+        ],
+        "box": {
+          "left": 204,
+          "top": 502.465625,
+          "right": 427.0109375,
+          "bottom": 526.465625
+        },
+        "transform": [
+          0.4,
+          0,
+          0,
+          0.4,
+          172,
+          425.265625
+        ],
+        "scaleOk": true,
+        "inside": true
+      },
+      "events": [
+        {
+          "layout": "pre-paginated",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        },
+        {
+          "layout": "pre-paginated",
+          "flow": "paginated",
+          "spread": "none",
+          "direction": "ltr"
+        }
+      ]
+    }
+  ],
+  "lateFontReal": {
+    "id": "late-font-real",
+    "before": {
+      "pageCount": 4,
+      "spreadPages": 4,
+      "pageWidth": 640,
+      "location": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/5|0:140",
+        "page": 1,
+        "totalPages": 4,
+        "percentage": 0.3333333333333333
+      },
+      "anchorCfi": "cfi-lite:/2/7|0:0",
+      "anchorPage": 1,
+      "anchorVisible": false,
+      "anchorRect": {
+        "left": 0,
+        "top": 163.171875,
+        "right": 224,
+        "bottom": 184.171875,
+        "width": 224,
+        "height": 21
+      },
+      "fontsLoadedBefore": 0,
+      "anchorHostRect": {
+        "left": 640,
+        "top": 317.640625,
+        "right": 1051,
+        "bottom": 335.640625,
+        "width": 411,
+        "height": 18
+      },
+      "anchorHostFirst": {
+        "left": 640,
+        "top": 317.640625,
+        "right": 1051,
+        "bottom": 335.640625,
+        "width": 411,
+        "height": 18
+      },
+      "anchorNodeText": "M0A_LATEFONT_ANCHOR The quick brown fox jumps over the lazy ",
+      "anchorHostIndex": 7
+    },
+    "after": {
+      "pageCount": 8,
+      "spreadPages": 8,
+      "pageWidth": 640,
+      "location": {
+        "index": 0,
+        "href": "OEBPS/chapter.xhtml",
+        "cfi": "cfi-lite:/2/3|0:143",
+        "page": 1,
+        "totalPages": 8,
+        "percentage": 0.14285714285714285
+      },
+      "anchorCfi": "cfi-lite:/2/7|0:0",
+      "anchorVisible": false,
+      "anchorRect": {
+        "left": 640,
+        "top": 317.640625,
+        "right": 1051,
+        "bottom": 335.640625,
+        "width": 411,
+        "height": 18
+      },
+      "fontsLoadedAfter": 1,
+      "waitedMs": 300,
+      "loadingDoneFired": 0
+    },
+    "delta": {
+      "pageCountDelta": 4,
+      "locationCfiSame": false,
+      "anchorCfiStable": true,
+      "anchorPageBefore": 1,
+      "anchorPageAfter": 1
+    },
+    "ok": true
+  },
+  "mediaScrolled": {
+    "id": "media-scrolled",
+    "geom": {
+      "scrollHeight": 2958,
+      "clientHeight": 480,
+      "imgNoSize": {
+        "complete": true,
+        "naturalWidth": 1,
+        "height": 320,
+        "hasSizeAttrs": false
+      },
+      "imgSized": {
+        "complete": true,
+        "naturalWidth": 1,
+        "height": 60
+      },
+      "table": {
+        "width": 545,
+        "scrollWidth": 544,
+        "clientWidth": 545
+      },
+      "floats": {
+        "left": "left",
+        "right": "right",
+        "clear": "both"
+      }
+    },
+    "nav": {
+      "steps": 6,
+      "atEnd": false,
+      "atTop": false,
+      "monotonic": true,
+      "lastTop": 0
+    },
+    "sizedImage": {
+      "beforeH": 60,
+      "afterH": 260,
+      "cfi": "cfi-lite:/2/2|0:0",
+      "visible": true
+    }
+  },
+  "spread": {
+    "cells": [
+      {
+        "id": "spread-ltr",
+        "fixture": "spread",
+        "single": {
+          "pageCount": 5,
+          "pageWidth": 640,
+          "spreadTwoPage": false,
+          "spreadPages": 5
+        },
+        "two": {
+          "pageCount": 8,
+          "pageWidth": 320,
+          "spreadTwoPage": true,
+          "spreadPages": 4,
+          "overflowPages": 0,
+          "boundaries": 8
+        },
+        "spread0": {
+          "loc": {
+            "index": 0,
+            "href": "OEBPS/chapter.xhtml",
+            "cfi": "cfi-lite:/2/1|0:0",
+            "page": 0,
+            "totalPages": 4,
+            "percentage": 0
+          },
+          "cols": [
+            {
+              "page": 0,
+              "cfi": "cfi-lite:/2/1|0:0"
+            },
+            {
+              "page": 1,
+              "cfi": "cfi-lite:/2/4|0:81"
+            }
+          ],
+          "rects": [
+            {
+              "left": 0,
+              "right": 21,
+              "top": 32.40625,
+              "bottom": 73.40625
+            },
+            {
+              "left": 320,
+              "right": 328,
+              "top": 3.890625,
+              "bottom": 24.890625
+            }
+          ],
+          "orderOk": true
+        },
+        "endCols": [
+          {
+            "page": 6,
+            "visible": true,
+            "left": 0,
+            "right": 11
+          },
+          {
+            "page": 7,
+            "visible": true,
+            "left": 320,
+            "right": 328
+          }
+        ],
+        "nav": {
+          "forward": [
+            {
+              "page": 1,
+              "scrollX": 640
+            },
+            {
+              "page": 2,
+              "scrollX": 1280
+            },
+            {
+              "page": 3,
+              "scrollX": 1920
+            }
+          ],
+          "atLast": false,
+          "backward": [
+            2,
+            1,
+            0
+          ],
+          "atFirst": false
+        },
+        "mapping": [
+          {
+            "physical": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "locPage": 0,
+            "expectedSpread": 0,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/1|0:0"
+          },
+          {
+            "physical": 1,
+            "cfi": "cfi-lite:/2/4|0:81",
+            "locPage": 0,
+            "expectedSpread": 0,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/1|0:0"
+          },
+          {
+            "physical": 2,
+            "cfi": "cfi-lite:/2/8|0:0",
+            "locPage": 1,
+            "expectedSpread": 1,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/8|0:0"
+          },
+          {
+            "physical": 3,
+            "cfi": "cfi-lite:/2/11|0:82",
+            "locPage": 1,
+            "expectedSpread": 1,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/8|0:0"
+          },
+          {
+            "physical": 4,
+            "cfi": "cfi-lite:/2/15|0:0",
+            "locPage": 2,
+            "expectedSpread": 2,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/15|0:0"
+          },
+          {
+            "physical": 5,
+            "cfi": "cfi-lite:/2/18|0:82",
+            "locPage": 2,
+            "expectedSpread": 2,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/15|0:0"
+          },
+          {
+            "physical": 6,
+            "cfi": "cfi-lite:/2/22|0:0",
+            "locPage": 3,
+            "expectedSpread": 3,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/22|0:0"
+          },
+          {
+            "physical": 7,
+            "cfi": "cfi-lite:/2/25|0:82",
+            "locPage": 3,
+            "expectedSpread": 3,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/22|0:0"
+          }
+        ],
+        "modes": {
+          "auto@500": {
+            "two": true,
+            "pageWidth": 320,
+            "spreadPages": 4
+          },
+          "auto@1000": {
+            "two": false,
+            "pageWidth": 640,
+            "spreadPages": 5
+          },
+          "landscape": {
+            "two": true,
+            "pageWidth": 320,
+            "spreadPages": 4
+          },
+          "portrait": {
+            "two": false,
+            "pageWidth": 640,
+            "spreadPages": 5
+          },
+          "none": {
+            "two": false,
+            "pageWidth": 640,
+            "spreadPages": 5
+          },
+          "both": {
+            "two": true,
+            "pageWidth": 320,
+            "spreadPages": 4
+          }
+        }
+      },
+      {
+        "id": "spread-rtl",
+        "fixture": "spread-rtl",
+        "single": {
+          "pageCount": 5,
+          "pageWidth": 640,
+          "spreadTwoPage": false,
+          "spreadPages": 5
+        },
+        "two": {
+          "pageCount": 8,
+          "pageWidth": 320,
+          "spreadTwoPage": true,
+          "spreadPages": 4,
+          "overflowPages": 0,
+          "boundaries": 8
+        },
+        "spread0": {
+          "loc": {
+            "index": 0,
+            "href": "OEBPS/chapter.xhtml",
+            "cfi": "cfi-lite:/2/1|0:0",
+            "page": 0,
+            "totalPages": 4,
+            "percentage": 0
+          },
+          "cols": [
+            {
+              "page": 0,
+              "cfi": "cfi-lite:/2/1|0:0"
+            },
+            {
+              "page": 1,
+              "cfi": "cfi-lite:/2/4|0:81"
+            }
+          ],
+          "rects": [
+            {
+              "left": 377,
+              "right": 398,
+              "top": 32.40625,
+              "bottom": 73.40625
+            },
+            {
+              "left": 22,
+              "right": 31,
+              "top": 3.890625,
+              "bottom": 24.890625
+            }
+          ],
+          "orderOk": true
+        },
+        "endCols": [
+          {
+            "page": 6,
+            "visible": true,
+            "left": 330,
+            "right": 341
+          },
+          {
+            "page": 7,
+            "visible": true,
+            "left": 22,
+            "right": 31
+          }
+        ],
+        "nav": {
+          "forward": [
+            {
+              "page": 1,
+              "scrollX": -640
+            },
+            {
+              "page": 2,
+              "scrollX": -1280
+            },
+            {
+              "page": 3,
+              "scrollX": -1920
+            }
+          ],
+          "atLast": false,
+          "backward": [
+            2,
+            1,
+            0
+          ],
+          "atFirst": false
+        },
+        "mapping": [
+          {
+            "physical": 0,
+            "cfi": "cfi-lite:/2/1|0:0",
+            "locPage": 0,
+            "expectedSpread": 0,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/1|0:0"
+          },
+          {
+            "physical": 1,
+            "cfi": "cfi-lite:/2/4|0:81",
+            "locPage": 0,
+            "expectedSpread": 0,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/1|0:0"
+          },
+          {
+            "physical": 2,
+            "cfi": "cfi-lite:/2/8|0:0",
+            "locPage": 1,
+            "expectedSpread": 1,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/8|0:0"
+          },
+          {
+            "physical": 3,
+            "cfi": "cfi-lite:/2/11|0:82",
+            "locPage": 1,
+            "expectedSpread": 1,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/8|0:0"
+          },
+          {
+            "physical": 4,
+            "cfi": "cfi-lite:/2/15|0:0",
+            "locPage": 2,
+            "expectedSpread": 2,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/15|0:0"
+          },
+          {
+            "physical": 5,
+            "cfi": "cfi-lite:/2/18|0:82",
+            "locPage": 2,
+            "expectedSpread": 2,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/15|0:0"
+          },
+          {
+            "physical": 6,
+            "cfi": "cfi-lite:/2/22|0:0",
+            "locPage": 3,
+            "expectedSpread": 3,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/22|0:0"
+          },
+          {
+            "physical": 7,
+            "cfi": "cfi-lite:/2/25|0:82",
+            "locPage": 3,
+            "expectedSpread": 3,
+            "visible": true,
+            "locCfi": "cfi-lite:/2/22|0:0"
+          }
+        ],
+        "modes": {
+          "auto@500": {
+            "two": true,
+            "pageWidth": 320,
+            "spreadPages": 4
+          },
+          "auto@1000": {
+            "two": false,
+            "pageWidth": 640,
+            "spreadPages": 5
+          },
+          "landscape": {
+            "two": true,
+            "pageWidth": 320,
+            "spreadPages": 4
+          },
+          "portrait": {
+            "two": false,
+            "pageWidth": 640,
+            "spreadPages": 5
+          },
+          "none": {
+            "two": false,
+            "pageWidth": 640,
+            "spreadPages": 5
+          },
+          "both": {
+            "two": true,
+            "pageWidth": 320,
+            "spreadPages": 4
+          }
+        }
+      }
+    ]
+  }
+}

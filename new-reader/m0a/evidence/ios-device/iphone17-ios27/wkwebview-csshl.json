@@ -1,0 +1,644 @@
+{
+  "schema": "m0a-ios-device-probe/v1",
+  "mode": "wkwebview",
+  "auto": true,
+  "env": {
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+    "platform": "iPhone",
+    "language": "zh-CN",
+    "languages": [
+      "zh-CN"
+    ],
+    "hardwareConcurrency": 4,
+    "deviceMemory": null,
+    "maxTouchPoints": 5,
+    "touchSupport": true,
+    "dpr": 3,
+    "screen": {
+      "width": 402,
+      "height": 874,
+      "availWidth": 402,
+      "availHeight": 874
+    },
+    "inner": {
+      "width": 402,
+      "height": 778
+    },
+    "visualViewportPresent": true,
+    "standalone": false,
+    "hasHighlight": true,
+    "hasHighlightRegistry": true,
+    "hasWKMessageHandlers": true,
+    "webkitObject": false,
+    "uaData": null,
+    "mode": "wkwebview",
+    "href": "http://192.0.2.10:60131/ios-probe/index.html?mode=wkwebview&auto=1&device=iphone17-ios27&browser=wkwebview-csshl",
+    "time": "2026-12-25T09:59:23.204Z"
+  },
+  "items": {
+    "textdecoder": {
+      "id": "textdecoder",
+      "pass": true,
+      "nativePass": 14,
+      "nativeTotal": 17,
+      "apiPass": 19,
+      "apiTotal": 19,
+      "rows": [
+        {
+          "label": "utf-8",
+          "native": {
+            "ok": true,
+            "encoding": "utf-8",
+            "error": null
+          },
+          "nativeDecoded": "Café 中文",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "utf-8",
+            "codec": "utf-8",
+            "nativeLabel": "utf-8",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "Café 中文",
+          "apiMatch": true,
+          "expected": "Café 中文"
+        },
+        {
+          "label": "utf-16le",
+          "native": {
+            "ok": true,
+            "encoding": "utf-16le",
+            "error": null
+          },
+          "nativeDecoded": "Café 中文",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "utf-16le",
+            "codec": "utf-16le",
+            "nativeLabel": "utf-16le",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "Café 中文",
+          "apiMatch": true,
+          "expected": "Café 中文"
+        },
+        {
+          "label": "utf-16be",
+          "native": {
+            "ok": true,
+            "encoding": "utf-16be",
+            "error": null
+          },
+          "nativeDecoded": "Café 中文",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "utf-16be",
+            "codec": "utf-16be",
+            "nativeLabel": "utf-16be",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "Café 中文",
+          "apiMatch": true,
+          "expected": "Café 中文"
+        },
+        {
+          "label": "gbk",
+          "native": {
+            "ok": true,
+            "encoding": "gbk",
+            "error": null
+          },
+          "nativeDecoded": "中文测试",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "gbk",
+            "codec": "gb18030",
+            "nativeLabel": "gbk",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "中文测试",
+          "apiMatch": true,
+          "expected": "中文测试"
+        },
+        {
+          "label": "gb18030",
+          "native": {
+            "ok": true,
+            "encoding": "gb18030",
+            "error": null
+          },
+          "nativeDecoded": "中文测试 𠀀",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "gb18030",
+            "codec": "gb18030",
+            "nativeLabel": "gb18030",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "中文测试 𠀀",
+          "apiMatch": true,
+          "expected": "中文测试 𠀀"
+        },
+        {
+          "label": "big5",
+          "native": {
+            "ok": true,
+            "encoding": "big5",
+            "error": null
+          },
+          "nativeDecoded": "繁體中文",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "big5",
+            "codec": "big5",
+            "nativeLabel": "big5",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "繁體中文",
+          "apiMatch": true,
+          "expected": "繁體中文"
+        },
+        {
+          "label": "shift_jis",
+          "native": {
+            "ok": true,
+            "encoding": "shift_jis",
+            "error": null
+          },
+          "nativeDecoded": "日本語",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "shift_jis",
+            "codec": "shift_jis",
+            "nativeLabel": "shift_jis",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "日本語",
+          "apiMatch": true,
+          "expected": "日本語"
+        },
+        {
+          "label": "euc-jp",
+          "native": {
+            "ok": true,
+            "encoding": "euc-jp",
+            "error": null
+          },
+          "nativeDecoded": "日本語",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "euc-jp",
+            "codec": "euc-jp",
+            "nativeLabel": "euc-jp",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "日本語",
+          "apiMatch": true,
+          "expected": "日本語"
+        },
+        {
+          "label": "euc-kr",
+          "native": {
+            "ok": true,
+            "encoding": "euc-kr",
+            "error": null
+          },
+          "nativeDecoded": "한국어",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "euc-kr",
+            "codec": "euc-kr",
+            "nativeLabel": "euc-kr",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "한국어",
+          "apiMatch": true,
+          "expected": "한국어"
+        },
+        {
+          "label": "iso-8859-1",
+          "native": {
+            "ok": true,
+            "encoding": "windows-1252",
+            "error": null
+          },
+          "nativeDecoded": "Café",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "iso-8859-1",
+            "codec": "iso-8859-1",
+            "nativeLabel": null,
+            "custom": "iso-8859-1",
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "Café",
+          "apiMatch": true,
+          "expected": "Café"
+        },
+        {
+          "label": "windows-1252",
+          "native": {
+            "ok": true,
+            "encoding": "windows-1252",
+            "error": null
+          },
+          "nativeDecoded": "Café € –",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "windows-1252",
+            "codec": "windows-1252",
+            "nativeLabel": "windows-1252",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "Café € –",
+          "apiMatch": true,
+          "expected": "Café € –"
+        },
+        {
+          "label": "cp437",
+          "native": {
+            "ok": false,
+            "encoding": null,
+            "error": "Bad value"
+          },
+          "nativeDecoded": null,
+          "nativeMatch": null,
+          "apiResolved": {
+            "declaredLabel": "cp437",
+            "codec": "cp437",
+            "nativeLabel": null,
+            "custom": "cp437",
+            "fallbackUsed": true,
+            "warnings": [
+              "label \"cp437\" unsupported natively; controlled cp437 table fallback"
+            ]
+          },
+          "apiError": null,
+          "apiDecoded": "café",
+          "apiMatch": true,
+          "expected": "café"
+        },
+        {
+          "label": "cp932",
+          "native": {
+            "ok": false,
+            "encoding": null,
+            "error": "Bad value"
+          },
+          "nativeDecoded": null,
+          "nativeMatch": null,
+          "apiResolved": {
+            "declaredLabel": "cp932",
+            "codec": "shift_jis",
+            "nativeLabel": "shift_jis",
+            "custom": null,
+            "fallbackUsed": true,
+            "warnings": [
+              "label \"cp932\" unsupported natively; controlled fallback to \"shift_jis\""
+            ]
+          },
+          "apiError": null,
+          "apiDecoded": "日本語",
+          "apiMatch": true,
+          "expected": "日本語"
+        },
+        {
+          "label": "eucjp",
+          "native": {
+            "ok": false,
+            "encoding": null,
+            "error": "Bad value"
+          },
+          "nativeDecoded": null,
+          "nativeMatch": null,
+          "apiResolved": {
+            "declaredLabel": "eucjp",
+            "codec": "euc-jp",
+            "nativeLabel": "euc-jp",
+            "custom": null,
+            "fallbackUsed": true,
+            "warnings": [
+              "label \"eucjp\" unsupported natively; controlled fallback to \"euc-jp\""
+            ]
+          },
+          "apiError": null,
+          "apiDecoded": "日本語",
+          "apiMatch": true,
+          "expected": "日本語"
+        },
+        {
+          "label": "gb2312",
+          "native": {
+            "ok": true,
+            "encoding": "gbk",
+            "error": null
+          },
+          "nativeDecoded": "中文测试",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "gb2312",
+            "codec": "gb18030",
+            "nativeLabel": "gbk",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "中文测试",
+          "apiMatch": true,
+          "expected": "中文测试"
+        },
+        {
+          "label": "x-sjis",
+          "native": {
+            "ok": true,
+            "encoding": "shift_jis",
+            "error": null
+          },
+          "nativeDecoded": "日本語",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "x-sjis",
+            "codec": "shift_jis",
+            "nativeLabel": "shift_jis",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "日本語",
+          "apiMatch": true,
+          "expected": "日本語"
+        },
+        {
+          "label": "ks_c_5601-1987",
+          "native": {
+            "ok": true,
+            "encoding": "euc-kr",
+            "error": null
+          },
+          "nativeDecoded": "한국어",
+          "nativeMatch": true,
+          "apiResolved": {
+            "declaredLabel": "ks_c_5601-1987",
+            "codec": "euc-kr",
+            "nativeLabel": "euc-kr",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "한국어",
+          "apiMatch": true,
+          "expected": "한국어"
+        },
+        {
+          "label": "windows-1251",
+          "native": {
+            "ok": true,
+            "encoding": "windows-1251",
+            "error": null
+          },
+          "nativeDecoded": null,
+          "nativeMatch": null,
+          "apiResolved": {
+            "declaredLabel": "windows-1251",
+            "codec": "windows-1251",
+            "nativeLabel": "windows-1251",
+            "custom": null,
+            "fallbackUsed": false,
+            "warnings": []
+          },
+          "apiError": null,
+          "apiDecoded": "Привет",
+          "apiMatch": true,
+          "expected": null
+        },
+        {
+          "label": "x-unknown-enc",
+          "native": {
+            "ok": false,
+            "encoding": null,
+            "error": "Bad value"
+          },
+          "nativeDecoded": null,
+          "nativeMatch": null,
+          "apiResolved": null,
+          "apiError": {
+            "name": "UnsupportedEncodingError",
+            "message": "Unknown encoding label \"x-unknown-enc\""
+          },
+          "apiDecoded": null,
+          "apiMatch": true,
+          "expected": null,
+          "apiDecodeError": {
+            "name": "UnsupportedEncodingError",
+            "code": "UNSUPPORTED_ENCODING",
+            "message": "Unknown encoding label \"x-unknown-enc\""
+          }
+        }
+      ],
+      "extra": {
+        "fourByte": {
+          "decoded": "𠀀",
+          "expected": "𠀀"
+        },
+        "iso0x80": {
+          "strictIso": "",
+          "strictIsoExpected": "",
+          "windows1252": "€",
+          "windows1252Expected": "€"
+        },
+        "gbkFourByte": {
+          "decoded": "",
+          "codePoints": [
+            "80"
+          ]
+        }
+      }
+    },
+    "cssHighlights": {
+      "id": "cssHighlights",
+      "hasCtor": true,
+      "hasRegistry": true,
+      "registryKind": "[object HighlightRegistry]",
+      "apiSupportsCssHighlights": true,
+      "registered": true,
+      "registeredByStyle": "rgb(255, 255, 255)",
+      "removed": true,
+      "path": "css-highlight",
+      "pass": true,
+      "rangeRects": 1
+    },
+    "render": {
+      "id": "render",
+      "pass": true,
+      "sandbox": "allow-same-origin",
+      "sandboxExactlyAllowSameOrigin": true,
+      "sandboxNoScripts": true,
+      "inBookScriptRan": {
+        "parent": "undefined",
+        "win": "undefined"
+      },
+      "inBookScriptDidNotRun": true,
+      "pColor": "rgb(200, 30, 30)",
+      "publisherCss": true,
+      "bgUrl": "url(\"blob:http://192.0.2.10:60131/5a2f129e-a7b1-48c7-aaeb-f1a7267125de\")",
+      "bgBlob": true,
+      "img": {
+        "complete": true,
+        "naturalWidth": 1
+      },
+      "selfClosingSpanText": true,
+      "digest": {
+        "before": {
+          "nodeCount": 15,
+          "elementCount": 9,
+          "textNodeCount": 6,
+          "textLength": 187,
+          "textHash": "8476b4a8a1f330fc",
+          "structureHash": "40a00d26d31edddc",
+          "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+        },
+        "sameTheme": true,
+        "sameFlow": true
+      },
+      "flowChanged": "scrolled"
+    },
+    "encodedEpubs": {
+      "id": "encodedEpubs",
+      "pass": true,
+      "books": [
+        {
+          "name": "enc-gbk",
+          "title": "编码样本 GBK 中文测试",
+          "titleMatch": true,
+          "declared": "gbk",
+          "codec": "gb18030",
+          "source": "xml-decl",
+          "replacementCount": 0,
+          "hasReplacementChar": false,
+          "spine": 1,
+          "anchorFound": true,
+          "pass": true
+        },
+        {
+          "name": "enc-shift-jis",
+          "title": "エンコーディング見本 Shift_JIS 日本語",
+          "titleMatch": true,
+          "declared": "shift_jis",
+          "codec": "shift_jis",
+          "source": "xml-decl",
+          "replacementCount": 0,
+          "hasReplacementChar": false,
+          "spine": 1,
+          "anchorFound": true,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "before": {
+      "label": "before-pinch",
+      "vv": {
+        "scale": 1,
+        "width": 402,
+        "height": 778,
+        "offsetLeft": 0,
+        "offsetTop": 0,
+        "pageLeft": 0,
+        "pageTop": 0,
+        "devicePixelRatio": 3,
+        "innerWidth": 402,
+        "innerHeight": 778,
+        "screenWidth": 402,
+        "screenHeight": 874
+      },
+      "transform": {
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          26,
+          688.765625
+        ],
+        "hostViewport": {
+          "width": 402,
+          "height": 778
+        }
+      },
+      "selectionContentRect": {
+        "left": 8,
+        "top": 68.547,
+        "right": 132,
+        "bottom": 89.547,
+        "width": 124,
+        "height": 21
+      },
+      "selectionHostRect": {
+        "left": 34,
+        "top": 757.313,
+        "right": 158,
+        "bottom": 778.313,
+        "width": 124,
+        "height": 21
+      },
+      "layoutAnchor": null,
+      "visualAnchor": null,
+      "backToLayout": null,
+      "visibleRect": {
+        "space": "host-client",
+        "left": 0,
+        "top": 0,
+        "right": 402,
+        "bottom": 778,
+        "width": 402,
+        "height": 778
+      },
+      "anchorRoundTripError": null
+    },
+    "after": null,
+    "pinchObserved": null
+  },
+  "pass": true,
+  "at": "2026-12-25T09:59:24.843Z",
+  "_receivedAt": "2026-12-25T09:59:24.707Z",
+  "_remoteAddress": "192.0.2.10",
+  "_device": "iphone17-ios27",
+  "_browser": "wkwebview-csshl",
+  "_serverMode": "wkwebview"
+}

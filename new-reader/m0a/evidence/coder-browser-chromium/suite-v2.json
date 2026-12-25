@@ -1,0 +1,274 @@
+{
+  "suite": "v2",
+  "checks": [
+    {
+      "id": "iframe.exists",
+      "pass": true,
+      "detail": {
+        "attached": true
+      }
+    },
+    {
+      "id": "iframe.sandboxExactlyAllowSameOrigin",
+      "pass": true,
+      "detail": {
+        "sandbox": "allow-same-origin"
+      }
+    },
+    {
+      "id": "iframe.sandboxNoScripts",
+      "pass": true,
+      "detail": {
+        "sandbox": "allow-same-origin"
+      }
+    },
+    {
+      "id": "inBookScriptDidNotRun",
+      "pass": true,
+      "detail": {
+        "parentFlag": "undefined",
+        "windowFlag": "undefined",
+        "parentValue": null,
+        "windowValue": null,
+        "title": "M0A Render",
+        "scriptElements": 1
+      }
+    },
+    {
+      "id": "publisherCss.pColor",
+      "pass": true,
+      "detail": {
+        "p1Color": "rgb(200, 30, 30)"
+      }
+    },
+    {
+      "id": "publisherCss.h1Color",
+      "pass": true,
+      "detail": {
+        "h1Color": "rgb(10, 20, 30)"
+      }
+    },
+    {
+      "id": "publisherCss.backgroundUrlRewrittenToBlob",
+      "pass": true,
+      "detail": {
+        "backgroundImage": "url(\"blob:http://127.0.0.1:57644/b4b003ad-c06c-4d4d-a2e9-1d28b9c4c9a7\")"
+      }
+    },
+    {
+      "id": "resource.imgLoaded",
+      "pass": true,
+      "detail": {
+        "src": "blob:http://127.0.0.1:57644/b4b003ad-c06c-4d4d-a2e9-1d28b9c4c9a7",
+        "complete": true,
+        "naturalWidth": 1
+      }
+    },
+    {
+      "id": "xhtml.selfClosingSpanTextKept",
+      "pass": true,
+      "detail": {
+        "snippet": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。"
+      }
+    },
+    {
+      "id": "xhtml.anchorTextPresent",
+      "pass": true,
+      "detail": {
+        "hasAnchor": true
+      }
+    },
+    {
+      "id": "xhtml.onclickAttrInert",
+      "pass": true,
+      "detail": {
+        "onclick": "parent.__m0a_script_ran = true;"
+      }
+    },
+    {
+      "id": "digest.setFlow(scrolled)",
+      "pass": true,
+      "detail": {
+        "nodeCount": 15,
+        "textNodeCount": 6,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9"
+      }
+    },
+    {
+      "id": "digest.setFlow(paginated)",
+      "pass": true,
+      "detail": {
+        "nodeCount": 15,
+        "textNodeCount": 6,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9"
+      }
+    },
+    {
+      "id": "digest.themes.select(sepia)",
+      "pass": true,
+      "detail": {
+        "nodeCount": 15,
+        "textNodeCount": 6,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9"
+      }
+    },
+    {
+      "id": "digest.themes.setFontSize(20)",
+      "pass": true,
+      "detail": {
+        "nodeCount": 15,
+        "textNodeCount": 6,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9"
+      }
+    },
+    {
+      "id": "digest.themes.select(default)",
+      "pass": true,
+      "detail": {
+        "nodeCount": 15,
+        "textNodeCount": 6,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9"
+      }
+    },
+    {
+      "id": "theme.sepiaAppliedWithoutDomMutation",
+      "pass": true,
+      "detail": {
+        "bgColor": "rgb(244, 236, 216)",
+        "color": "rgb(59, 47, 47)",
+        "same": true
+      }
+    },
+    {
+      "id": "rendition.reflowablePaginated",
+      "pass": true,
+      "detail": {
+        "effectiveLayout": "reflowable",
+        "declaredLayout": "reflowable",
+        "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+        "flow": "paginated",
+        "hasColumns": true,
+        "lastLocation": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/1|0:0",
+          "page": 0,
+          "totalPages": 1,
+          "percentage": 0
+        }
+      }
+    },
+    {
+      "id": "dispose.idempotentConcurrent",
+      "pass": true,
+      "detail": {
+        "statuses": [
+          "fulfilled",
+          "fulfilled"
+        ],
+        "iframeDetached": true
+      }
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "snapshots": [
+    {
+      "step": "before",
+      "digest": {
+        "nodeCount": 15,
+        "elementCount": 9,
+        "textNodeCount": 6,
+        "textLength": 187,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9",
+        "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+      }
+    },
+    {
+      "step": "setFlow(scrolled)",
+      "digest": {
+        "nodeCount": 15,
+        "elementCount": 9,
+        "textNodeCount": 6,
+        "textLength": 187,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9",
+        "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+      },
+      "same": true
+    },
+    {
+      "step": "setFlow(paginated)",
+      "digest": {
+        "nodeCount": 15,
+        "elementCount": 9,
+        "textNodeCount": 6,
+        "textLength": 187,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9",
+        "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+      },
+      "same": true
+    },
+    {
+      "step": "themes.select(sepia)",
+      "digest": {
+        "nodeCount": 15,
+        "elementCount": 9,
+        "textNodeCount": 6,
+        "textLength": 187,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9",
+        "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+      },
+      "same": true
+    },
+    {
+      "step": "themes.setFontSize(20)",
+      "digest": {
+        "nodeCount": 15,
+        "elementCount": 9,
+        "textNodeCount": 6,
+        "textLength": 187,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9",
+        "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+      },
+      "same": true
+    },
+    {
+      "step": "themes.select(default)",
+      "digest": {
+        "nodeCount": 15,
+        "elementCount": 9,
+        "textNodeCount": 6,
+        "textLength": 187,
+        "textHash": "8476b4a8a1f330fc",
+        "structureHash": "a92979779a5a91d9",
+        "textSample": "M0A 原生渲染纵切正文第一段：原生 XHTML 与 CSS 由浏览器排版。M0A_ANCHOR 锚点测试文本。背景图段落，用于验证 CSS url() 重写。自闭合标签后的文本parent.__m0a_script_ran = true;"
+      },
+      "same": true
+    }
+  ],
+  "state": {
+    "effectiveLayout": "reflowable",
+    "declaredLayout": "reflowable",
+    "layoutBasis": "opf rendition:layout=reflowable; no viewport meta",
+    "flow": "paginated",
+    "hasColumns": true,
+    "lastLocation": {
+      "index": 0,
+      "href": "OEBPS/chapter.xhtml",
+      "cfi": "cfi-lite:/2/1|0:0",
+      "page": 0,
+      "totalPages": 1,
+      "percentage": 0
+    }
+  }
+}

@@ -1,0 +1,788 @@
+{
+  "suite": "v7",
+  "checks": [
+    {
+      "id": "lifecycle.fixture.multiPage",
+      "pass": true,
+      "detail": {
+        "pageCount": 5
+      }
+    },
+    {
+      "id": "context.created",
+      "pass": true,
+      "detail": {
+        "hasCtx": true,
+        "text": "nglish"
+      }
+    },
+    {
+      "id": "context.fields",
+      "pass": true,
+      "detail": {
+        "id": "sel-0-1",
+        "revision": 1,
+        "aborted": false,
+        "text": "nglish",
+        "textOk": true,
+        "cfiRange": {
+          "value": "cfi-lite:/2/1|0:1..cfi-lite:/2/1|0:7",
+          "expected": "cfi-lite:/2/1|0:1..cfi-lite:/2/1|0:7"
+        },
+        "anchor": {
+          "startCfi": "cfi-lite:/2/1|0:1",
+          "endCfi": "cfi-lite:/2/1|0:7",
+          "href": "OEBPS/chapter.xhtml",
+          "sectionIndex": "spine-0",
+          "spansPages": false
+        },
+        "startCfi": "cfi-lite:/2/1|0:1",
+        "endCfi": "cfi-lite:/2/1|0:7",
+        "isCollapsed": false,
+        "pointerType": "mouse",
+        "direction": "forward",
+        "flow": "paginated",
+        "layout": "reflowable",
+        "isAlive": true,
+        "hasHitTestAt": true,
+        "clearFn": true
+      }
+    },
+    {
+      "id": "context.rangeClone",
+      "pass": true,
+      "detail": {
+        "isRange": true,
+        "start": 1,
+        "end": 7,
+        "text": "nglish"
+      }
+    },
+    {
+      "id": "context.geometry",
+      "pass": true,
+      "detail": {
+        "rects": [
+          {
+            "space": "host-client",
+            "left": 34.671875,
+            "top": 116.5625,
+            "right": 121.625,
+            "bottom": 156.5625,
+            "width": 86.953125,
+            "height": 40
+          }
+        ],
+        "boundingBox": {
+          "space": "host-client",
+          "left": 34.671875,
+          "top": 116.5625,
+          "right": 121.625,
+          "bottom": 156.5625,
+          "width": 86.953125,
+          "height": 40
+        },
+        "anchorPoint": {
+          "x": 78.1484375,
+          "y": 116.5625,
+          "space": "host-client"
+        }
+      }
+    },
+    {
+      "id": "context.transform",
+      "pass": true,
+      "detail": {
+        "transform": {
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            12,
+            88.796875
+          ],
+          "hostViewport": {
+            "width": 1024,
+            "height": 768
+          }
+        }
+      }
+    },
+    {
+      "id": "context.changeEvent",
+      "pass": true,
+      "detail": {
+        "firstEvent": "selection:change",
+        "sameCtx": true
+      }
+    },
+    {
+      "id": "context.backward.direction",
+      "pass": true,
+      "detail": {
+        "direction": "backward",
+        "revision": 2,
+        "oldRevision": 1,
+        "rangeStart": 1,
+        "rangeEnd": 7
+      }
+    },
+    {
+      "id": "context.backward.oldInvalidated",
+      "pass": true,
+      "detail": {
+        "aborted": true,
+        "isAlive": false,
+        "range": null,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:change"
+        ],
+        "invalidated": {
+          "id": "sel-0-1",
+          "reason": "selection-clear"
+        }
+      }
+    },
+    {
+      "id": "context.collapsedClears",
+      "pass": true,
+      "detail": {
+        "cleared": true,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change"
+        ]
+      }
+    },
+    {
+      "id": "invalidate.pageTurn",
+      "pass": true,
+      "detail": {
+        "moved": true,
+        "aborted": true,
+        "isAlive": false,
+        "range": null,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close",
+          "rendition:displayed"
+        ],
+        "invalidated": {
+          "id": "sel-0-3",
+          "reason": "page-change"
+        },
+        "close": {
+          "reason": "page-change"
+        },
+        "loc": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/6|0:0",
+          "page": 1,
+          "totalPages": 5,
+          "percentage": 0.25
+        }
+      }
+    },
+    {
+      "id": "invalidate.pageTurn.locMoved",
+      "pass": true,
+      "detail": {
+        "page": 1
+      }
+    },
+    {
+      "id": "invalidate.reflowFontSize",
+      "pass": true,
+      "detail": {
+        "aborted": true,
+        "isAlive": false,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close",
+          "rendition:displayed"
+        ],
+        "reason": "page-change",
+        "close": {
+          "reason": "page-change"
+        }
+      }
+    },
+    {
+      "id": "invalidate.reflowFlow",
+      "pass": true,
+      "detail": {
+        "flowAtCreate": "paginated",
+        "aborted": true,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "rendition:displayed"
+        ]
+      }
+    },
+    {
+      "id": "actions.duplicateThrows",
+      "pass": true,
+      "detail": {
+        "code": "UNSUPPORTED_FORMAT",
+        "message": "selection.registerAction: duplicate action id copy"
+      }
+    },
+    {
+      "id": "actions.invalidThrows",
+      "pass": true,
+      "detail": {
+        "invalidId": "UNSUPPORTED_FORMAT",
+        "invalidLabel": "UNSUPPORTED_FORMAT",
+        "invalidNull": "UNSUPPORTED_FORMAT"
+      }
+    },
+    {
+      "id": "actions.duplicateKeepsOriginal",
+      "pass": true,
+      "detail": {
+        "list": [
+          "copy"
+        ]
+      }
+    },
+    {
+      "id": "actions.replaceAndHandleDispose",
+      "pass": true,
+      "detail": {
+        "afterOldDispose": [
+          "Copy v2"
+        ],
+        "afterNewDispose": []
+      }
+    },
+    {
+      "id": "actions.listAndUnregister",
+      "pass": true,
+      "detail": {
+        "listIds": [
+          "keep",
+          "zero",
+          "hidden",
+          "shown"
+        ]
+      }
+    },
+    {
+      "id": "menu.open",
+      "pass": true,
+      "detail": {
+        "open1": true,
+        "isOpen": true,
+        "actions": [
+          "zero",
+          "shown",
+          "keep"
+        ],
+        "source": "selection"
+      }
+    },
+    {
+      "id": "menu.close",
+      "pass": true,
+      "detail": {
+        "isOpen": false,
+        "events": [
+          "selection:menu:close"
+        ],
+        "close": {
+          "reason": "outside"
+        }
+      }
+    },
+    {
+      "id": "menu.setEnabled",
+      "pass": true,
+      "detail": {
+        "open2": true,
+        "openDisabled": false,
+        "isOpen": false,
+        "events": []
+      }
+    },
+    {
+      "id": "menu.reopenAfterEnabled",
+      "pass": true,
+      "detail": {
+        "openAgain": true,
+        "isOpen": true
+      }
+    },
+    {
+      "id": "action.closeOnRunFalse",
+      "pass": true,
+      "detail": {
+        "keepRan": 1,
+        "isOpen": true,
+        "events": [
+          "selection:action:invoke",
+          "selection:menu:open"
+        ],
+        "refreshed": true
+      }
+    },
+    {
+      "id": "action.throws",
+      "pass": true,
+      "detail": {
+        "boomResult": {
+          "rejected": false,
+          "code": null,
+          "message": null
+        },
+        "isOpen": false,
+        "events": [
+          "selection:action:invoke",
+          "selection:action:error",
+          "selection:menu:close"
+        ],
+        "close": {
+          "reason": "action"
+        }
+      }
+    },
+    {
+      "id": "action.noRun",
+      "pass": true,
+      "detail": {
+        "isOpen": false,
+        "events": [
+          "selection:action:invoke",
+          "selection:menu:close"
+        ]
+      }
+    },
+    {
+      "id": "action.async.closeOnRunDefault",
+      "pass": true,
+      "detail": {
+        "started": true,
+        "duringOpen": true,
+        "ctxAliveDuring": true,
+        "sameCtx": true,
+        "isOpen": false,
+        "events": [
+          "selection:action:invoke",
+          "selection:menu:close"
+        ]
+      }
+    },
+    {
+      "id": "context.hitTestAt.annotation",
+      "pass": true,
+      "detail": {
+        "hit": "v7-ann",
+        "point": {
+          "sectionIndex": "spine-0",
+          "href": "OEBPS/chapter.xhtml",
+          "x": 62.2578125,
+          "y": 44.9375,
+          "space": "content-client"
+        }
+      }
+    },
+    {
+      "id": "action.async.invalidatedMidRun",
+      "pass": true,
+      "detail": {
+        "started": true,
+        "openBeforeTurn": true,
+        "aliveBeforeTurn": true,
+        "moved": true,
+        "abortVisibleInRun": true,
+        "openAfterTurn": false,
+        "eventsBeforeRelease": [
+          "selection:action:invoke",
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close",
+          "rendition:displayed"
+        ],
+        "invalidated": {
+          "id": "sel-0-6",
+          "reason": "page-change"
+        },
+        "close": {
+          "reason": "page-change"
+        }
+      }
+    },
+    {
+      "id": "action.async.noUpdateAfterInvalidate",
+      "pass": true,
+      "detail": {
+        "afterSettle": {
+          "open": false,
+          "context": null,
+          "hit": null,
+          "runAlive": false
+        },
+        "eventsAfterRelease": []
+      }
+    },
+    {
+      "id": "invoke.noLiveContextRejects",
+      "pass": true,
+      "detail": {
+        "rejected": true,
+        "code": "ABORTED",
+        "message": "selection.invoke: no live selection context"
+      }
+    },
+    {
+      "id": "invoke.unknownRejects",
+      "pass": true,
+      "detail": {
+        "rejected": true,
+        "code": "UNSUPPORTED_FORMAT",
+        "message": "selection.invoke: unknown action id no-such-action"
+      }
+    },
+    {
+      "id": "invoke.inlineAction",
+      "pass": true,
+      "detail": {
+        "inlineRes": {
+          "rejected": false,
+          "code": null,
+          "message": null
+        },
+        "inlineRan": 1
+      }
+    },
+    {
+      "id": "menu.openWithoutSelection",
+      "pass": true,
+      "detail": {
+        "openNone": false,
+        "isOpen": false
+      }
+    },
+    {
+      "id": "clear.iframePointerDownKeepsSelection",
+      "pass": true,
+      "detail": {
+        "isAlive": true,
+        "sameCtx": true,
+        "isOpen": true
+      }
+    },
+    {
+      "id": "clear.blankClick",
+      "pass": true,
+      "detail": {
+        "aborted": true,
+        "isAlive": false,
+        "range": null,
+        "context": null,
+        "isOpen": false,
+        "nativeRangeCount": 0,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close"
+        ],
+        "invalidated": {
+          "id": "sel-0-1",
+          "reason": "selection-clear"
+        },
+        "close": {
+          "reason": "selection-clear"
+        }
+      }
+    },
+    {
+      "id": "clear.nativeRemoveAllRanges",
+      "pass": true,
+      "detail": {
+        "cleared": true,
+        "aborted": true,
+        "isAlive": false,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close"
+        ],
+        "invalidated": {
+          "id": "sel-0-2",
+          "reason": "selection-clear"
+        },
+        "close": {
+          "reason": "selection-clear"
+        }
+      }
+    },
+    {
+      "id": "clear.ctxClear",
+      "pass": true,
+      "detail": {
+        "aborted": true,
+        "isAlive": false,
+        "range": null,
+        "context": null,
+        "isOpen": false,
+        "nativeRangeCount": 0,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close"
+        ],
+        "invalidated": {
+          "id": "sel-0-3",
+          "reason": "selection-clear"
+        },
+        "close": {
+          "reason": "selection-clear"
+        }
+      }
+    },
+    {
+      "id": "clear.staleCtxClearNoop",
+      "pass": true,
+      "detail": {
+        "events": []
+      }
+    },
+    {
+      "id": "serial.nextNextDisplay",
+      "pass": true,
+      "detail": {
+        "vals1": [
+          true,
+          true,
+          null
+        ],
+        "order1": [
+          {
+            "op": "next1",
+            "v": true,
+            "page": 1
+          },
+          {
+            "op": "next2",
+            "v": true,
+            "page": 2
+          },
+          {
+            "op": "display0",
+            "page": 0
+          }
+        ],
+        "displayed": [
+          1,
+          2,
+          0
+        ],
+        "evCount": 3,
+        "finalPage": 0
+      }
+    },
+    {
+      "id": "serial.nextPrevNext",
+      "pass": true,
+      "detail": {
+        "vals2": [
+          true,
+          true,
+          true
+        ],
+        "order2": [
+          {
+            "op": "next",
+            "v": true,
+            "page": 1
+          },
+          {
+            "op": "prev",
+            "v": true,
+            "page": 0
+          },
+          {
+            "op": "next",
+            "v": true,
+            "page": 1
+          }
+        ],
+        "displayed2": [
+          1,
+          0,
+          1
+        ],
+        "finalPage": 1
+      }
+    },
+    {
+      "id": "serial.nextDisplayCfi",
+      "pass": true,
+      "detail": {
+        "target": "cfi-lite:/2/21|0:0",
+        "vals3": [
+          {
+            "op": "next",
+            "v": true,
+            "page": 1
+          },
+          {
+            "op": "displayCfi",
+            "page": 4
+          }
+        ],
+        "displayed": [
+          1,
+          4
+        ],
+        "final": {
+          "index": 0,
+          "href": "OEBPS/chapter.xhtml",
+          "cfi": "cfi-lite:/2/21|0:0",
+          "page": 4,
+          "totalPages": 5,
+          "percentage": 1
+        },
+        "pageCount": 5
+      }
+    },
+    {
+      "id": "serial.queueSurvivesOperations",
+      "pass": true,
+      "detail": {
+        "page": 1,
+        "cfi": "cfi-lite:/2/6|0:0"
+      }
+    },
+    {
+      "id": "dispose.invalidatesSelection",
+      "pass": true,
+      "detail": {
+        "aborted": true,
+        "isAlive": false,
+        "range": null,
+        "events": [
+          "selection:clear",
+          "selection:invalidated",
+          "selection:change",
+          "selection:menu:close"
+        ],
+        "invalidated": {
+          "id": "sel-0-1",
+          "reason": "dispose"
+        },
+        "close": {
+          "reason": "destroy"
+        }
+      }
+    },
+    {
+      "id": "dispose.postDisposeDisposed",
+      "pass": true,
+      "detail": {
+        "display": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "next": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "prev": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "currentLocation": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "getRange": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "selectionOpen": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "selectionInvoke": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "annotationsAdd": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "setSpread": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "setDirection": {
+          "rejected": true,
+          "code": "DISPOSED"
+        },
+        "setFlow": {
+          "rejected": true,
+          "code": "DISPOSED"
+        }
+      }
+    },
+    {
+      "id": "dispose.duringQueuedNav",
+      "pass": true,
+      "detail": {
+        "results": [
+          {
+            "rejected": true,
+            "code": "DISPOSED",
+            "message": "Reader has been disposed"
+          },
+          {
+            "rejected": true,
+            "code": "DISPOSED",
+            "message": "Reader has been disposed"
+          },
+          {
+            "rejected": true,
+            "code": "DISPOSED",
+            "message": "Reader has been disposed"
+          },
+          {
+            "rejected": true,
+            "code": "DISPOSED",
+            "message": "Reader has been disposed"
+          }
+        ],
+        "displayedAfterDispose": 0,
+        "pageBefore": 0,
+        "pageAfter": 0
+      }
+    },
+    {
+      "id": "dispose.idempotent",
+      "pass": true,
+      "detail": {
+        "rejected": false,
+        "code": null,
+        "message": null
+      }
+    }
+  ],
+  "passed": 47,
+  "failed": 0
+}

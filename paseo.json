@@ -1,0 +1,11 @@
+{
+  "worktree": {
+    "setup": "cd new-reader/m0a && pnpm install --frozen-lockfile"
+  },
+  "scripts": {
+    "test": { "command": "cd new-reader/m0a && node --test tests/*.test.mjs" },
+    "typecheck": { "command": "cd new-reader/m0a && ./node_modules/.bin/tsc -p tsconfig.type-tests.json --noEmit" },
+    "browser:chromium": { "command": "cd new-reader/m0a && node scripts/run-browser-checks.mjs --browser=chromium --suite=all --evidence=evidence" },
+    "browser:webkit": { "command": "cd new-reader/m0a && node scripts/run-browser-checks.mjs --browser=webkit --suite=all --evidence=evidence" }
+  }
+}
